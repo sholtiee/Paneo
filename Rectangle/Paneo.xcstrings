@@ -109,6 +109,24 @@
         }
       }
     },
+    "Activation | Включение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включение"
+          }
+        }
+      }
+    },
     "Active | Активно" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -289,6 +307,24 @@
         }
       }
     },
+    "After dusk | После заката" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After dusk"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После заката"
+          }
+        }
+      }
+    },
     "Agent.en.md | Agent.ru.md" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -393,6 +429,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Настроить доступ…"
+          }
+        }
+      }
+    },
+    "Allow automatic system changes | Разрешить автоматические изменения системы" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow automatic system changes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить автоматические изменения системы"
           }
         }
       }
@@ -631,6 +685,24 @@
         }
       }
     },
+    "Appearance | Оформление" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформление"
+          }
+        }
+      }
+    },
     "Application | Приложение" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -721,6 +793,42 @@
         }
       }
     },
+    "Apply profile | Применить профиль" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply profile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применить профиль"
+          }
+        }
+      }
+    },
+    "Apply system settings | Применять системные настройки" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply system settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применять системные настройки"
+          }
+        }
+      }
+    },
     "Apply | Применить" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -753,6 +861,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Назначенные"
+          }
+        }
+      }
+    },
+    "At | Время" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время"
           }
         }
       }
@@ -879,6 +1005,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Под курсором"
+          }
+        }
+      }
+    },
+    "Binary dawn | Двойной рассвет" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binary dawn"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двойной рассвет"
           }
         }
       }
@@ -1131,6 +1275,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отмена"
+          }
+        }
+      }
+    },
+    "Cannot import this profile. Check the file and local wallpapers. | Не удалось импортировать профиль. Проверьте файл и локальные обои." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot import this profile. Check the file and local wallpapers."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось импортировать профиль. Проверьте файл и локальные обои."
           }
         }
       }
@@ -2017,6 +2179,24 @@
         }
       }
     },
+    "Delete profile? | Удалить профиль?" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete profile?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить профиль?"
+          }
+        }
+      }
+    },
     "Delete | Удалить" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2175,6 +2355,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сбросить"
+          }
+        }
+      }
+    },
+    "Disconnected display | Отключённый дисплей" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnected display"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключённый дисплей"
           }
         }
       }
@@ -2539,6 +2737,24 @@
         }
       }
     },
+    "Enable changes in System to include these options. | Чтобы применить эти параметры, разрешите изменения в разделе «Система»." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable changes in System to include these options."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы применить эти параметры, разрешите изменения в разделе «Система»."
+          }
+        }
+      }
+    },
     "End, seconds (0 = full) | Конец, с (0 — до конца)" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2557,6 +2773,24 @@
         }
       }
     },
+    "Energy saver | Энергосбережение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy saver"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Энергосбережение"
+          }
+        }
+      }
+    },
     "Equals | Совпадает" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2571,6 +2805,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Совпадает"
+          }
+        }
+      }
+    },
+    "Every day | Ежедневно" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every day"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ежедневно"
           }
         }
       }
@@ -2625,6 +2877,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ошибка экспорта"
+          }
+        }
+      }
+    },
+    "Export… | Экспортировать…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать…"
           }
         }
       }
@@ -3097,6 +3367,24 @@
         }
       }
     },
+    "Gaming | Игры" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaming"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игры"
+          }
+        }
+      }
+    },
     "General | Основные" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3457,6 +3745,42 @@
         }
       }
     },
+    "Imported. Review the system options and automation before enabling them. | Профиль добавлен. Проверьте параметры системы и автоматизацию перед включением." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imported. Review the system options and automation before enabling them."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профиль добавлен. Проверьте параметры системы и автоматизацию перед включением."
+          }
+        }
+      }
+    },
+    "Import… | Импортировать…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортировать…"
+          }
+        }
+      }
+    },
     "Import… | Перенести…" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3673,6 +3997,24 @@
         }
       }
     },
+    "Keyboard shortcut | Сочетание клавиш" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyboard shortcut"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сочетание клавиш"
+          }
+        }
+      }
+    },
     "Keyboard shortcuts | Сочетания клавиш" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3687,6 +4029,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сочетания клавиш"
+          }
+        }
+      }
+    },
+    "Kinetic pool | Кинетика" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kinetic pool"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кинетика"
           }
         }
       }
@@ -3763,6 +4123,24 @@
         }
       }
     },
+    "Last used:  | Последний профиль: " : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last used: "
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последний профиль: "
+          }
+        }
+      }
+    },
     "Launch closed apps and restore minimized windows | Открывать приложения и разворачивать свёрнутые окна" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3795,6 +4173,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Предпросмотр раскладки"
+          }
+        }
+      }
+    },
+    "Layout skipped. Check window access and the saved layout. | Раскладка пропущена. Проверьте доступ к окнам и сохранённую раскладку." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout skipped. Check window access and the saved layout."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскладка пропущена. Проверьте доступ к окнам и сохранённую раскладку."
           }
         }
       }
@@ -3867,6 +4263,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оставлять место для вкладок"
+          }
+        }
+      }
+    },
+    "Leave unchanged | Не менять" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave unchanged"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не менять"
           }
         }
       }
@@ -4717,6 +5131,24 @@
         }
       }
     },
+    "New profile | Новый профиль" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New profile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый профиль"
+          }
+        }
+      }
+    },
     "New scene from template… | Новая сцена из шаблона…" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5005,6 +5437,24 @@
         }
       }
     },
+    "Off | Выключено" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключено"
+          }
+        }
+      }
+    },
     "Offset from center | Смещение от центра" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5131,6 +5581,24 @@
         }
       }
     },
+    "Original desktop background | Исходный фон рабочего стола" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original desktop background"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходный фон рабочего стола"
+          }
+        }
+      }
+    },
     "Panel actions | Действия на панели" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5217,6 +5685,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приостановить"
+          }
+        }
+      }
+    },
+    "Pause all | Приостановить все" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause all"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приостановить все"
           }
         }
       }
@@ -5581,6 +6067,60 @@
         }
       }
     },
+    "Profile options | Действия с профилем" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile options"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действия с профилем"
+          }
+        }
+      }
+    },
+    "Profile | Профиль" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профиль"
+          }
+        }
+      }
+    },
+    "Profiles | Профили" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiles"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профили"
+          }
+        }
+      }
+    },
     "Quality | Качество" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5815,6 +6355,24 @@
         }
       }
     },
+    "Relax | Отдых" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relax"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отдых"
+          }
+        }
+      }
+    },
     "Reload from disk | Перезагрузить с диска" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5959,6 +6517,42 @@
         }
       }
     },
+    "Rename profile | Переименовать профиль" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename profile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переименовать профиль"
+          }
+        }
+      }
+    },
+    "Rename… | Переименовать…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переименовать…"
+          }
+        }
+      }
+    },
     "Repeat last action | Повторить действие" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5973,6 +6567,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повторить действие"
+          }
+        }
+      }
+    },
+    "Replace saved settings? | Заменить сохранённые настройки?" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace saved settings?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заменить сохранённые настройки?"
           }
         }
       }
@@ -6027,6 +6639,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сбросить параметры сцены"
+          }
+        }
+      }
+    },
+    "Reset this profile? | Сбросить этот профиль?" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset this profile?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить этот профиль?"
+          }
+        }
+      }
+    },
+    "Reset | Сбросить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить"
           }
         }
       }
@@ -6117,6 +6765,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перезапустить Paneo"
+          }
+        }
+      }
+    },
+    "Restore defaults… | Вернуть исходные настройки…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore defaults…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть исходные настройки…"
           }
         }
       }
@@ -6661,6 +7327,24 @@
         }
       }
     },
+    "Save current appearance as a profile | Сохранить текущее оформление как профиль" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save current appearance as a profile"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить текущее оформление как профиль"
+          }
+        }
+      }
+    },
     "Save current layout | Сохранить раскладку" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -6697,6 +7381,24 @@
         }
       }
     },
+    "Save the current wallpapers and the system options selected in Paneo. | Будут сохранены текущие обои и выбранные в Paneo системные параметры." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the current wallpapers and the system options selected in Paneo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Будут сохранены текущие обои и выбранные в Paneo системные параметры."
+          }
+        }
+      }
+    },
     "Save | Сохранить" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -6711,6 +7413,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранить"
+          }
+        }
+      }
+    },
+    "Saved display settings | Сохранённые настройки дисплеев" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved display settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранённые настройки дисплеев"
           }
         }
       }
@@ -7921,6 +8641,42 @@
         }
       }
     },
+    "System changes revert after 15 seconds without confirmation. | Без подтверждения изменения системы отменятся через 15 секунд." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System changes revert after 15 seconds without confirmation."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без подтверждения изменения системы отменятся через 15 секунд."
+          }
+        }
+      }
+    },
+    "System settings skipped. | Параметры системы пропущены." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System settings skipped."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметры системы пропущены."
+          }
+        }
+      }
+    },
     "System window tiling | Системная привязка окон" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -8173,6 +8929,24 @@
         }
       }
     },
+    "This will also clear the shortcut, layout and automation. | Сочетание клавиш, раскладка и автоматизация тоже будут сброшены." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This will also clear the shortcut, layout and automation."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сочетание клавиш, раскладка и автоматизация тоже будут сброшены."
+          }
+        }
+      }
+    },
     "Threshold:  | Расстояние: " : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -8205,6 +8979,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Бросок"
+          }
+        }
+      }
+    },
+    "Tidal silk | Шёлковые волны" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidal silk"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шёлковые волны"
           }
         }
       }
@@ -8641,6 +9433,24 @@
         }
       }
     },
+    "Unavailable | Недоступно" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unavailable"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступно"
+          }
+        }
+      }
+    },
     "Undo adjustments | Отменить изменения" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -8781,6 +9591,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вверх"
+          }
+        }
+      }
+    },
+    "Update from current settings… | Обновить из текущих настроек…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update from current settings…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновить из текущих настроек…"
+          }
+        }
+      }
+    },
+    "Update | Обновить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновить"
           }
         }
       }
@@ -9019,6 +9865,42 @@
         }
       }
     },
+    "Wallpaper unavailable. | Обои недоступны." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpaper unavailable."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обои недоступны."
+          }
+        }
+      }
+    },
+    "Wallpaper | Обои" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpaper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обои"
+          }
+        }
+      }
+    },
     "Wallpapers | Обои" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -9033,6 +9915,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Обои"
+          }
+        }
+      }
+    },
+    "When connected | При подключении" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When connected"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При подключении"
           }
         }
       }
@@ -9087,6 +9987,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ширина"
+          }
+        }
+      }
+    },
+    "Window access is required only for this layout. | Доступ к окнам нужен только для применения раскладки." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Window access is required only for this layout."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к окнам нужен только для применения раскладки."
           }
         }
       }
@@ -9177,6 +10095,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Края экрана"
+          }
+        }
+      }
+    },
+    "Window layout | Раскладка окон" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Window layout"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раскладка окон"
           }
         }
       }
@@ -9303,6 +10239,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Окна"
+          }
+        }
+      }
+    },
+    "Work | Работа" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работа"
           }
         }
       }
