@@ -10,6 +10,8 @@ struct WallpapersView: View {
     @State private var settings = WallpaperSettings()
     @State private var manifest: SceneManifest?
     @State private var screen = ""
+    @State private var mode = WallpaperMode.mirror
+    @State private var group = Set<String>()
     @State private var previewError = ""
     @State private var previewPaused = false
     @State private var revision = 0
@@ -23,7 +25,17 @@ struct WallpapersView: View {
     }
 
     private var screenIDs: [String] {
-        screen.isEmpty ? service.displays.map(\.id) : [screen]
+        if screen == "group" { return service.displays.map(\.id).filter(group.contains) }
+        return screen.isEmpty ? service.displays.map(\.id) : [screen]
+    }
+
+    private var plan: WallpaperGeometry {
+        let selected = screenIDs.compactMap { id in service.displays.first(where: { $0.id == id }) }
+        return WallpaperGeometry(displays: selected, mode: selected.count > 1 ? mode : .individual)
+    }
+
+    private var canvas: CGSize {
+        plan.displays.isEmpty ? CGSize(width: 800, height: 450) : plan.size
     }
 
     private var active: WallpaperTarget? {
@@ -61,14 +73,21 @@ struct WallpapersView: View {
         .dropDestination(for: URL.self) { urls, _ in add(urls); return !urls.isEmpty }
         .onAppear {
             previewPaused = reduceMotion
-            if service.displays.count > 1 { screen = service.displays.first?.id ?? "" }
+            if service.displays.count > 1 {
+                group = Set(service.displays.map(\.id))
+                if let target = service.library.targets.first(where: { $0.displays.count > 1 }) {
+                    group = Set(target.displays)
+                    screen = group == Set(service.displays.map(\.id)) ? "" : "group"
+                } else { screen = service.displays.first?.id ?? "" }
+            }
             selectCurrent()
         }
         .onChange(of: selection) { _, _ in loadSelection() }
         .onChange(of: screen) { _, _ in selectCurrent() }
         .onChange(of: reduceMotion) { _, enabled in if enabled { previewPaused = true } }
         .onChange(of: service.displays) { _, values in
-            if !values.contains(where: { $0.id == screen }) { screen = "" }
+            if screen != "group", !values.contains(where: { $0.id == screen }) { screen = "" }
+            if group.isEmpty { group = Set(values.map(\.id)) }
         }
         .onChange(of: service.library.items.map(\.id)) { _, ids in
             if !ids.contains(where: { $0 == selection }) { selection = ids.first }
@@ -80,10 +99,22 @@ struct WallpapersView: View {
             Image(systemName: "display").foregroundStyle(.secondary)
             Picker(paneText("Display", "Дисплей"), selection: $screen) {
                 Text(paneText("All displays", "Все дисплеи")).tag("")
+                if service.displays.count > 2 || screen == "group" {
+                    Text(paneText("Display group", "Группа дисплеев")).tag("group")
+                }
                 ForEach(service.displays) { display in Text(display.name).tag(display.id) }
             }
             .labelsHidden().frame(maxWidth: 210)
             Spacer()
+            if screen == "group" {
+                Menu(paneText("Choose", "Выбрать")) {
+                    ForEach(service.displays) { display in
+                        Toggle(display.name, isOn: Binding(get: { group.contains(display.id) }, set: { enabled in
+                            if enabled { group.insert(display.id) } else { group.remove(display.id) }
+                        }))
+                    }
+                }.fixedSize()
+            }
             if !service.library.targets.isEmpty {
                 Button {
                     service.togglePause()
@@ -167,8 +198,15 @@ struct WallpapersView: View {
     private func inspector(_ item: WallpaperItem) -> some View {
         Form {
             Section {
-                WallpaperPreview(item: item, revision: revision, paused: previewPaused) { previewError = $0 }
-                    .aspectRatio(16/9, contentMode: .fit).frame(maxHeight: 208)
+                if screenIDs.count > 1 {
+                    Picker(paneText("Across displays", "На дисплеях"), selection: $mode) {
+                        Text(paneText("Duplicate", "Дублировать")).tag(WallpaperMode.mirror)
+                        Text(paneText("Panorama", "Панорама")).tag(WallpaperMode.panorama)
+                    }.pickerStyle(.segmented).labelsHidden()
+                }
+                WallpaperPreview(item: item, canvas: canvas, revision: revision, paused: previewPaused) { previewError = $0 }
+                    .aspectRatio(canvas.width / canvas.height, contentMode: .fit).frame(maxHeight: 208)
+                    .overlay { if plan.mode == .panorama { PanoramaOverlay(plan: plan) } }
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     .accessibilityLabel(paneText("Wallpaper preview", "Предпросмотр обоев"))
                     .frame(maxWidth: .infinity)
@@ -225,7 +263,7 @@ struct WallpapersView: View {
                 var target = playlist
                 target.id = UUID()
                 target.displays = screenIDs
-                target.mode = screenIDs.count > 1 ? .mirror : .individual
+                target.mode = plan.mode
                 target.playlist = [item.id] + playlist.playlist.filter { $0 != item.id }
                 service.apply(item: item, target: target)
                 notice = ""
@@ -237,6 +275,7 @@ struct WallpapersView: View {
 
     private func selectCurrent() {
         if let target = active {
+            mode = target.mode == .panorama ? .panorama : .mirror
             selection = target.playlist.first
         } else if selection == nil { selection = service.library.items.first?.id }
         loadSelection()
@@ -320,5 +359,26 @@ private struct PlaylistControls: View {
                 }
             }
         }
+    }
+}
+/// Preview the exact monitor crops, including unused gaps in the display layout.
+private struct PanoramaOverlay: View {
+    let plan: WallpaperGeometry
+
+    var body: some View {
+        Canvas { context, size in
+            var gaps = Path(CGRect(origin: .zero, size: size))
+            let sx = size.width / plan.size.width, sy = size.height / plan.size.height
+            for display in plan.displays {
+                let viewport = plan.viewport(for: display)
+                let rect = CGRect(x: viewport.minX * sx, y: (plan.size.height - viewport.maxY) * sy,
+                                  width: viewport.width * sx, height: viewport.height * sy)
+                gaps.addRect(rect)
+                context.stroke(Path(rect), with: .color(.white.opacity(0.65)), lineWidth: 1)
+            }
+            context.fill(gaps, with: .color(.black.opacity(0.75)), style: FillStyle(eoFill: true))
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

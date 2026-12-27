@@ -22,6 +22,7 @@ struct WallpaperPoster: View {
 
 struct WallpaperPreview: NSViewRepresentable {
     let item: WallpaperItem
+    let canvas: CGSize
     let revision: Int
     let paused: Bool
     let update: (String) -> Void
@@ -33,6 +34,7 @@ struct WallpaperPreview: NSViewRepresentable {
         var pending: WallpaperPlayer?
         var task: Task<Void, Never>?
         var last: WallpaperItem?
+        var canvas = CGSize.zero
         var revision = 0
         var paused = false
         var visible = true
@@ -53,7 +55,8 @@ struct WallpaperPreview: NSViewRepresentable {
         func configure(_ preview: WallpaperPreview) {
             paused = preview.paused
             active?.setPaused(paused || !visible, muted: true)
-            guard last != preview.item || revision != preview.revision else { return }
+            guard last != preview.item || revision != preview.revision || canvas != preview.canvas else { return }
+            canvas = preview.canvas
             if last?.id != preview.item.id {
                 active?.stop()
                 active = nil
@@ -66,13 +69,17 @@ struct WallpaperPreview: NSViewRepresentable {
             task = Task { [weak self] in
                 try? await Task.sleep(nanoseconds: 180_000_000)
                 guard !Task.isCancelled, let self else { return }
-                let player = WallpaperPlayer(item: preview.item, size: CGSize(width: 800, height: 450), scale: 1)
+                var source = preview.item
+                source.settings.resolution = 0
+                let renderScale = min(1, 960 / preview.canvas.width, 540 / preview.canvas.height)
+                let player = WallpaperPlayer(item: source, size: preview.canvas, scale: renderScale)
                 self.pending = player
                 player.cursor = { [weak self] in
                     guard let view = self?.surface, let window = view.window else { return nil }
                     let local = view.convert(window.mouseLocationOutsideOfEventStream, from: nil)
                     guard view.bounds.contains(local) else { return nil }
-                    return CGPoint(x: 800 * local.x / view.bounds.width, y: 450 * (1 - local.y / view.bounds.height))
+                    return CGPoint(x: preview.canvas.width * local.x / view.bounds.width,
+                                   y: preview.canvas.height * (1 - local.y / view.bounds.height))
                 }
                 player.onFrame = { [weak self, weak player] image in
                     guard let self, let player else { return }
