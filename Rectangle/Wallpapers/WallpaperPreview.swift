@@ -25,11 +25,13 @@ struct WallpaperPreview: NSViewRepresentable {
     let canvas: CGSize
     let revision: Int
     let paused: Bool
+    let reloaded: () -> Void
     let update: (String) -> Void
 
     @MainActor
     final class Coordinator {
         weak var surface: WallpaperSurface?
+        let watcher = SceneWatcher()
         var active: WallpaperPlayer?
         var pending: WallpaperPlayer?
         var task: Task<Void, Never>?
@@ -53,6 +55,8 @@ struct WallpaperPreview: NSViewRepresentable {
         }
 
         func configure(_ preview: WallpaperPreview) {
+            let source = preview.item
+            watcher.watch(source.kind == .scene && !source.example ? source.url : nil, changed: preview.reloaded)
             paused = preview.paused
             active?.setPaused(paused || !visible, muted: true)
             guard last != preview.item || revision != preview.revision || canvas != preview.canvas else { return }
@@ -103,6 +107,7 @@ struct WallpaperPreview: NSViewRepresentable {
         }
 
         func stop() {
+            watcher.stop()
             if let observer { NotificationCenter.default.removeObserver(observer) }
             task?.cancel()
             active?.stop()

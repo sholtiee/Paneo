@@ -21,6 +21,7 @@ final class WallpaperPlayer {
     private var gifIndex = -1
     private var movie: WallpaperMovie?
     private var scene: SceneSession?
+    private var revision: ScenePackage?
     private var load: Task<Void, Never>?
     private var timer: Timer?
     private var watchdog: DispatchWorkItem?
@@ -53,6 +54,7 @@ final class WallpaperPlayer {
                     let package = try await Task.detached(priority: .userInitiated) { try ScenePackage(item.url) }.value
                     try Task.checkCancellation()
                     let parameters = try JSONEncoder().encode(package.manifest.values(item.settings.parameters))
+                    if !item.example { self?.revision = package }
                     self?.scene = SceneSession(source: package.source, parameters: parameters)
                 }
                 self?.updateClock()
@@ -147,6 +149,10 @@ final class WallpaperPlayer {
                 case .success(let frame):
                     let first = !self.hasFrame
                     self.hasFrame = true
+                    if let package = self.revision {
+                        self.revision = nil
+                        Task { [id = self.item.id] in try? await SceneHistory.shared.record(package, for: id) }
+                    }
                     self.watchdog?.cancel()
                     self.onFrame?(frame)
                     if first { self.updateClock() }

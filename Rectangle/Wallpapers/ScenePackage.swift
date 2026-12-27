@@ -83,6 +83,7 @@ struct ScenePackage {
     let manifest: SceneManifest
     let source: String
     let preview: Data
+    let manifestBytes: Data
 
     static let limits = ["manifest.json": 65536, "scene.js": 524288, "preview.png": 2097152]
 
@@ -94,9 +95,17 @@ struct ScenePackage {
         func read(_ name: String) throws -> Data {
             try Self.read(url.appendingPathComponent(name), limit: Self.limits[name] ?? 0)
         }
-        manifest = try JSONDecoder().decode(SceneManifest.self, from: read("manifest.json"))
-        preview = try read("preview.png")
-        guard manifest.valid, let text = String(data: try read("scene.js"), encoding: .utf8), !text.contains("\0"),
+        try self.init(manifest: read("manifest.json"), script: read("scene.js"), poster: read("preview.png"))
+    }
+
+    init(manifest bytes: Data, script: Data, poster: Data) throws {
+        guard bytes.count <= 65536, script.count <= 524288, poster.count <= 2097152 else {
+            throw WallpaperError.invalidPackage
+        }
+        manifestBytes = bytes
+        manifest = try JSONDecoder().decode(SceneManifest.self, from: bytes)
+        preview = poster
+        guard manifest.valid, let text = String(data: script, encoding: .utf8), !text.isEmpty, !text.contains("\0"),
               let image = CGImageSourceCreateWithData(preview as CFData, nil), CGImageSourceGetType(image) as String? == UTType.png.identifier,
               let info = CGImageSourceCopyPropertiesAtIndex(image, 0, nil) as? [CFString: Any],
               let w = info[kCGImagePropertyPixelWidth] as? Int, let h = info[kCGImagePropertyPixelHeight] as? Int,
