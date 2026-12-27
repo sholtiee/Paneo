@@ -5,11 +5,9 @@ if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 dotnet build windows/Paneo/Paneo.csproj -c Release -o $stage
 if ($LASTEXITCODE) { throw 'WPF build failed' }
 $required = @('Paneo.exe', 'Paneo.Core.dll', 'Newtonsoft.Json.dll', 'Paneo.exe.config')
-if (Test-Path 'windows/Renderer/build.cmd') {
-    & ./windows/Renderer/build.cmd $stage
-    if ($LASTEXITCODE) { throw 'Native build failed' }
-    $required += @('Paneo.Renderer.exe', 'Paneo.Scene.exe')
-}
+& ./windows/Renderer/build.cmd $stage
+if ($LASTEXITCODE) { throw 'Native build failed' }
+$required += @('Paneo.Renderer.exe', 'Paneo.Scene.exe', 'Notices/QuickJS-LICENSE.txt', 'Scenes/Agent.en.md', 'Scenes/Agent.ru.md')
 Copy-Item LICENSE "$stage/LICENSE.txt"
 Copy-Item windows/README.md $stage
 Copy-Item WINDOWS-TESTING.md $stage
@@ -31,7 +29,7 @@ foreach ($file in $required) {
             [BitConverter]::ToUInt16($bin, $pe + 4) -ne 0x8664) { throw "Expected x64 PE: $file" }
     }
 }
-$zip = 'Paneo-0.2.0-win-x64.zip'
+$zip = 'Paneo-0.2.0-Windows-x64.zip'
 Compress-Archive -Path "$stage/*" -DestinationPath "dist/$zip" -Force
 $hash = (Get-FileHash "dist/$zip" -Algorithm SHA256).Hash.ToLowerInvariant()
 "$hash  $zip" | Set-Content dist/SHA256SUMS.windows -Encoding ascii

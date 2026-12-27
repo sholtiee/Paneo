@@ -20,7 +20,7 @@ enum WallpaperFiles {
         if isArchive, try file.resourceValues(forKeys: [.isDirectoryKey]).isDirectory != true {
             let contents = try SceneArchive(url: file).contents()
             let directory = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                                         appropriateFor: nil, create: true).appendingPathComponent("Paneo/Scenes")
+                                                         appropriateFor: nil, create: true).appendingPathComponent(Bundle.main.bundleIdentifier ?? "Paneo").appendingPathComponent("Scenes")
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             let root = try ScenePackage.create(files: contents, named: UUID().uuidString, in: directory)
             return try WallpaperItem.load(root)

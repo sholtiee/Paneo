@@ -30,7 +30,7 @@ struct Deadline {
 @implementation Scene {
     PaneoScene *_scene;
 }
-- (void)dealloc { if (_scene) paneo_scene_destroy(_scene); }
+- (void)dealloc { if (_scene) { Deadline deadline; paneo_scene_destroy(_scene); } }
 
 - (void)load:(NSData *)source parameters:(NSData *)params seed:(uint32_t)seed reply:(void (^)(NSString *))reply {
     if (_scene || !source.length || source.length>524288 || !params.length || params.length>65536) {

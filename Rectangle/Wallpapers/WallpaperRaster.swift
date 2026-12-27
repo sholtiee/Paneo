@@ -50,6 +50,7 @@ struct WallpaperRaster {
             ctx.setAlpha(opacity)
             if shape == "line" {
                 ctx.setStrokeColor(ink)
+                guard try number(5) >= 0 else { throw WallpaperError.invalidFrame }
                 ctx.setLineWidth(try number(5))
                 ctx.move(to: point)
                 ctx.addLine(to: try CGPoint(x: number(3), y: number(4)))
@@ -58,9 +59,12 @@ struct WallpaperRaster {
                 ctx.setFillColor(ink)
                 if shape == "circle" {
                     let r = try number(3)
+                    guard r >= 0 else { throw WallpaperError.invalidFrame }
                     ctx.fillEllipse(in: CGRect(x: point.x - r, y: point.y - r, width: 2 * r, height: 2 * r))
                 } else {
-                    ctx.fill(try CGRect(origin: point, size: CGSize(width: number(3), height: number(4))))
+                    let w = try number(3), h = try number(4)
+                    guard w >= 0, h >= 0 else { throw WallpaperError.invalidFrame }
+                    ctx.fill(CGRect(origin: point, size: CGSize(width: w, height: h)))
                 }
             }
         }

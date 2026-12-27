@@ -86,10 +86,12 @@ final class WallpaperCoordinator: ObservableObject {
         windows.removeAll()
     }
 
+    #if DEBUG
     func previewExample(onDesktop url: URL) {
         do {
             let item = try WallpaperItem.load(url)
             stop()
+            error = ""
             demo = true
             let target = WallpaperTarget(displays: WallpaperDisplay.connected().map(\.id), mode: .mirror, playlist: [item.id])
             library = WallpaperLibrary(items: [item], targets: [target], policy: WallpaperPolicy(pauseFullscreen: false, pauseLowPower: false))
@@ -97,6 +99,8 @@ final class WallpaperCoordinator: ObservableObject {
             start()
         } catch { self.error = error.localizedDescription }
     }
+
+    #endif
 
     func profileData() -> Data { (try? JSONEncoder().encode(library)) ?? Data() }
 

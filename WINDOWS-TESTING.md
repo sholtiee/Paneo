@@ -10,7 +10,7 @@
 
 **NOT RUN — ОБЯЗАТЕЛЬНО ПРОВЕРИТЬ НА WINDOWS**
 
-1. Сверь SHA-256 ZIP через `Get-FileHash .\Paneo-0.2.0-win-x64.zip -Algorithm SHA256` с `SHA256SUMS.windows`. Распакуй весь архив в новую локальную папку с пробелами и кириллицей. Проверь Paneo.exe, Paneo.Core.dll, Newtonsoft.Json.dll, Paneo.exe.config, Paneo.Renderer.exe, Paneo.Scene.exe, Scenes/Examples, три файла Scenes/Template и лицензии.
+1. Сверь SHA-256 ZIP через `Get-FileHash .\Paneo-0.2.0-Windows-x64.zip -Algorithm SHA256` с `SHA256SUMS.windows`. Распакуй весь архив в новую локальную папку с пробелами и кириллицей. Проверь Paneo.exe, Paneo.Core.dll, Newtonsoft.Json.dll, Paneo.exe.config, Paneo.Renderer.exe, Paneo.Scene.exe, Scenes/Examples, три файла Scenes/Template и лицензии.
 2. Запусти Paneo.exe двойным щелчком, затем повторно. Закрой окно крестиком, открой из трея. Проверь тип экрана и версию Framework 4.8/4.8.1. При блокировке запуска политикой зафиксируй текст и остановись, не отключай защиту.
 3. **Эталон:** один экземпляр, одно окно и значок, нет консоли, запроса прав администратора или сетевой загрузки. Четыре встроенных примера доступны. Крестик оставляет приложение в трее.
 4. **Восстановление:** выйди через трей, сохрани каталог проверки для дальнейших шагов.

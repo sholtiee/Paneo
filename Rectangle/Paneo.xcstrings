@@ -2431,6 +2431,24 @@
         }
       }
     },
+    "Display disconnected | Экран отключён" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display disconnected"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экран отключён"
+          }
+        }
+      }
+    },
     "Display group | Группа дисплеев" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3111,6 +3129,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Найти раздел"
+          }
+        }
+      }
+    },
+    "Find wallpaper | Поиск обоев" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find wallpaper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск обоев"
           }
         }
       }
@@ -4501,6 +4537,24 @@
         }
       }
     },
+    "Loading… | Загрузка…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка…"
+          }
+        }
+      }
+    },
     "Long throw directions | Направления дальнего броска" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5833,6 +5887,24 @@
         }
       }
     },
+    "Playback error | Ошибка воспроизведения" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback error"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибка воспроизведения"
+          }
+        }
+      }
+    },
     "Playback | Воспроизведение" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5973,6 +6045,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Предпросмотр"
+          }
+        }
+      }
+    },
+    "Preview reloaded. Apply to update the desktop. | Просмотр обновлён. Нажмите «Применить», чтобы изменить фон." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview reloaded. Apply to update the desktop."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотр обновлён. Нажмите «Применить», чтобы изменить фон."
           }
         }
       }
@@ -6769,6 +6859,24 @@
         }
       }
     },
+    "Restore code… | Вернуть код…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore code…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть код…"
+          }
+        }
+      }
+    },
     "Restore defaults… | Вернуть исходные настройки…" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -6895,6 +7003,24 @@
         }
       }
     },
+    "Restore the last working version? | Вернуть рабочую версию?" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore the last working version?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть рабочую версию?"
+          }
+        }
+      }
+    },
     "Restore the original macOS preferences? | Вернуть исходные настройки macOS?" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -6909,6 +7035,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вернуть исходные настройки macOS?"
+          }
+        }
+      }
+    },
+    "Restore working version… | Вернуть рабочую версию…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore working version…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть рабочую версию…"
           }
         }
       }
@@ -7651,24 +7795,6 @@
         }
       }
     },
-    "Search | Поиск" : {
-      "extractionState" : "manual",
-      "generatesSymbol" : false,
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поиск"
-          }
-        }
-      }
-    },
     "Second Fifth | Вторая пятая" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -7899,6 +8025,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Значки приложений"
+          }
+        }
+      }
+    },
+    "Show backup | Показать копию" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show backup"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать копию"
           }
         }
       }
@@ -8785,6 +8929,24 @@
         }
       }
     },
+    "The script, manifest and poster will be replaced. A backup will be kept. | Скрипт, манифест и постер будут заменены. Сохраним резервную копию." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The script, manifest and poster will be replaced. A backup will be kept."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрипт, манифест и постер будут заменены. Сохраним резервную копию."
+          }
+        }
+      }
+    },
     "The selected start must be before the end of the clip. | Начало должно быть раньше конца клипа." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -8889,6 +9051,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Этот Mac"
+          }
+        }
+      }
+    },
+    "This is already the last working version. | Уже используется последняя рабочая версия." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is already the last working version."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уже используется последняя рабочая версия."
           }
         }
       }
@@ -10257,6 +10437,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Работа"
+          }
+        }
+      }
+    },
+    "Working version restored. | Рабочая версия восстановлена." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Working version restored."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочая версия восстановлена."
           }
         }
       }

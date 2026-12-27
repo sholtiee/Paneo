@@ -101,7 +101,7 @@ struct SettingsShell: View {
                         Image(systemName: "photo.on.rectangle").foregroundStyle(.secondary)
                         VStack(alignment:.leading,spacing:2) {
                             Text(PaneSection.wallpapers.name).font(.callout.weight(.medium))
-                            Text(wallpaper.paused ? paneText("Paused","Пауза") : paneText("Active","Активно"))
+                            Text(playbackStatus)
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -145,6 +145,21 @@ struct SettingsShell: View {
         .onReceive(NotificationCenter.default.publisher(for:.paneoSection)) { n in
             if let p = n.object as? PaneSection { search = ""; expanded = true; page = p }
         }
+    }
+
+    private var playbackStatus: String {
+        if wallpaper.paused { return paneText("Paused","Пауза") }
+        if wallpaper.current.isEmpty {
+            if !wallpaper.error.isEmpty { return paneText("Playback error","Ошибка воспроизведения") }
+            let ids = Set(wallpaper.displays.map(\.id))
+            if wallpaper.library.targets.allSatisfy({ ids.isDisjoint(with:$0.displays) }) {
+                return paneText("Display disconnected","Экран отключён")
+            }
+            return paneText("Loading…","Загрузка…")
+        }
+        let statuses = wallpaper.current.keys.compactMap { wallpaper.reasons[$0] }
+        if statuses.count == wallpaper.current.count, let reason = statuses.first { return reason }
+        return paneText("Active","Активно")
     }
 
     private func rows(_ values:[PaneSection]) -> some View {
