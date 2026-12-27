@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "com.paneo.fireflies",
+  "name": "After dusk",
+  "nameRu": "После заката",
+  "description": "Short-lived lights rise between reeds and scatter around the pointer.",
+  "descriptionRu": "Огоньки поднимаются из травы и разлетаются вокруг курсора.",
+  "entry": "scene.js",
+  "preview": "preview.png",
+  "parameters": [
+    {
+      "id": "count",
+      "type": "number",
+      "label": "Fireflies",
+      "labelRu": "Светлячки",
+      "min": 25,
+      "max": 180,
+      "step": 5,
+      "default": 100
+    },
+    {
+      "id": "wind",
+      "type": "number",
+      "label": "Wind",
+      "labelRu": "Ветер",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "id": "light",
+      "type": "color",
+      "label": "Glow",
+      "labelRu": "Свечение",
+      "default": "#FFDF86"
+    },
+    {
+      "id": "reeds",
+      "type": "boolean",
+      "label": "Reeds",
+      "labelRu": "Трава",
+      "default": true
+    },
+    {
+      "id": "cursor",
+      "type": "boolean",
+      "label": "React to pointer",
+      "labelRu": "Реагировать на курсор",
+      "default": true
+    }
+  ]
+}

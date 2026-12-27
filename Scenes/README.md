@@ -94,3 +94,29 @@ clustered bodies at θ=0.25 (≤1%). It also checks unequal-mass impacts,
 wall friction/spin, particle expiry, and 30/60/120/144 Hz playback with
 identical steady input. These are fixture tolerances, not accuracy
 guarantees for arbitrary parameter sets or bitwise parity across CPUs.
+
+## Creating scenes
+
+Copy [Template](Template) into your own directory. The instructions for an
+author or coding agent are in [English](Agent.en.md) and [Russian](Agent.ru.md).
+See [Orbits](Examples/Orbits) for gravity, [Billiards](Examples/Billiards)
+for continuous contact, [Silk](Examples/Silk) for springs, and
+[Fireflies](Examples/Fireflies) for finite-life particles.
+
+Python 3.8+ is required for package verification. Native tests and the
+author utility are enabled by default for a standalone CMake build.
+If previously disabled, configure with
+`-DBUILD_TESTING=ON -DPANEO_BUILD_SCENE_RUNNER=ON` and rebuild.
+
+```sh
+python3 Scenes/check.py Scenes/Template
+python3 Scenes/check.py Scenes/Examples/Orbits --runner .build/scenes/paneo_scene_runner --frames 121 --frame
+python3 Scenes/check.py Scenes/Template --pack .build/template.paneowallpaper
+```
+
+The check without a runner validates the directory, settings and preview
+without evaluating JS. Use `--runner` **only on your own source**: the
+offline development executable does not provide the app's OS sandbox.
+Use `--preview` to replace the thumbnail with the final frame (optional
+Pillow 9.1+). `--pack` writes a new archive outside the input directory
+and refuses to overwrite an existing file.
