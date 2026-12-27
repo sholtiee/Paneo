@@ -4,18 +4,31 @@
 
 ## Сборка и тестирование
 
-Для сборки нужен Xcode 27 с macOS SDK 27 (локально проверено на Xcode 27.3). По умолчанию скрипты используют `/Applications/Xcode.app`. Для другой установки задайте `DEVELOPER_DIR` в текущей оболочке. При первой сборке SwiftPM загрузит [зафиксированные версии зависимостей](../Paneo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved). Для проверки каталогов нужен Python 3.
+Для сборки нужны CMake 3.20+ и Xcode 27 с macOS SDK 27 (локально проверено на Xcode 27.3). По умолчанию скрипты используют `/Applications/Xcode.app`. Для другой установки задайте `DEVELOPER_DIR` в текущей оболочке. При первой сборке SwiftPM загрузит [зафиксированные версии зависимостей](../Paneo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved). Для проверки каталогов нужен Python 3.
 
 ```sh
 ./script/build_and_run.sh --verify
 ./script/test.sh
 python3 script/refresh_matrix.py --check
+python3 script/localization.py --check
+python3 script/package_scenes.py
+python3 script/package_scenes.py --check
 ./script/package.sh --local
 ```
 
 Для отладки у `build_and_run.sh` есть режимы `--debug`, `--logs` и `--telemetry`. Релизный и отладочный домены разделены. Итоги тестов сохраняются в DerivedData, визуальные снимки — в `work/screens`. Не публикуйте локальные снимки: на них могут быть видны значки запущенных программ.
 
 Если добавили команду или настройку, обновите [каталоги](Parity.md) командой `python3 script/refresh_matrix.py`. Проверьте изменения в `docs/Actions.csv` и `docs/Preferences.csv` и включите их в тот же коммит.
+
+После правок двуязычных подписей выполните <code>python3 script/localization.py --update</code>. Для запуска только синтетики движка и работы с JS см. [Scenes](../Scenes/README.md). [Сборка WPF, C++ и тесты](../windows/README.md) выполняются отдельно. Сборочный агент не заменяет проверки [на Windows](../WINDOWS-TESTING.md).
+
+### Проверка воспроизведения на Mac
+
+По умолчанию тест проверяет встроенные сцены в буфере, без изменения рабочего стола. Чтобы проверить реальные окна, поместите короткие локальные ролики с движением без звука <code>motion.mp4</code> (H.264) и <code>motion.gif</code> в отдельную папку. Выполните:
+
+<pre>TEST_RUNNER_PANEO_TEST_MEDIA=/absolute/path/to/fixtures ./script/test.sh -only-testing:PaneoTests/DesktopPlaybackTests</pre>
+
+На несколько секунд за значками появятся «Двойной рассвет», GIF и видео. Тест проверит смену кадров, паузу, продолжение и закрытие окон. Системные параметры и URL исходного фона не перезаписываются. Проверяйте строки <code>LIVE</code> в журнале.
 
 ## Проверка с отдельным окном
 
