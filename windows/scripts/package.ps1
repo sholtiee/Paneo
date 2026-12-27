@@ -12,6 +12,7 @@ if (Test-Path 'windows/Renderer/build.cmd') {
 }
 Copy-Item LICENSE "$stage/LICENSE.txt"
 Copy-Item windows/README.md $stage
+Copy-Item WINDOWS-TESTING.md $stage
 Copy-Item windows/LICENSE-Newtonsoft.txt $stage
 if (Test-Path 'Scenes/Examples') {
     New-Item "$stage/Scenes" -ItemType Directory -Force | Out-Null
