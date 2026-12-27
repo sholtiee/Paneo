@@ -106,6 +106,7 @@ internal sealed partial class Shell
                 var field = Choice(new[] { L("System", "Системное") }.Concat(options), initial + 1, i =>
                 {
                     if (i > 0) TestAppearance(new Dictionary<string, string> { [key] = values[i - 1] });
+                    else if (initial >= 0) Navigate(current);
                 });
                 field.IsEnabled = !log.Testing && (key == "AutoHide" || state.ExperimentalAppearance);
                 return Wrap(title, field);

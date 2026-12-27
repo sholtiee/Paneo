@@ -34,6 +34,10 @@ internal sealed partial class Shell
             i => { picked = i == 0 ? null : displays[i - 1]; Preview(); });
         var windowChoice = Choice(windows.Select(w => w.ToString()), 0, i => { active = windows[i]; Preview(); }, 330);
 
+        Named(windowChoice, L("Window", "Окно"));
+        Named(displayChoice, L("Monitor", "Монитор"));
+        Named(commands, L("Commands", "Команды"));
+
         void Preview()
         {
             var cmd = (commands.SelectedItem as ListBoxItem)?.Tag as Command;
@@ -88,7 +92,7 @@ internal sealed partial class Shell
             e.Handled = true;
             if (commands.SelectedItem != null) commands.ScrollIntoView(commands.SelectedItem);
         };
-        Add(Card(Wrap(windowChoice, displayChoice, Btn("↻", () => Navigate(current))),
+        Add(Card(Wrap(windowChoice, displayChoice, Named(Btn("↻", () => Navigate(current)), L("Refresh", "Обновить"))),
             windows.Count == 0 ? Label(L("Open a window, then refresh.", "Откройте окно и обновите список.")) : null, view),
             Card(Wrap(Label(L("Search", "Найти")), search, favorite, Btn(L("Apply", "Применить"), Apply, true)), commands));
         Filter(null);
@@ -111,7 +115,7 @@ internal sealed partial class Shell
                 var candidate = field.Text.Trim();
                 if (candidate == "") state.Hotkeys.Remove(entry.id);
                 else state.Hotkeys[entry.id] = candidate;
-                var error = Register();
+                var error = Register(entry.id);
                 if (error != "")
                 {
                     if (key == null) state.Hotkeys.Remove(entry.id);
@@ -129,7 +133,7 @@ internal sealed partial class Shell
 
     void LayoutPage()
     {
-        var field = Entry(L("My layout", "Моя раскладка"), 230);
+        var field = Named(Entry(L("My layout", "Моя раскладка"), 230), L("Layout name", "Имя раскладки"));
         Add(Card(Label(L("Save positions of visible windows. Matches use app names and window order, without storing titles.",
             "Сохраните позиции видимых окон. Сопоставление по приложению и порядку окон, без записи заголовков.")),
             Wrap(field, Btn(L("Capture", "Сделать снимок"), () =>

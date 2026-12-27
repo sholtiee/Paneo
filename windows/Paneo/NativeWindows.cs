@@ -36,6 +36,7 @@ internal static class Windows
     [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr hwnd);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out int pid);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, StringBuilder s, int count);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr hwnd, StringBuilder s, int count);
     [DllImport("user32.dll")] static extern IntPtr GetWindowLongPtrW(IntPtr hwnd, int index);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd, out Rect bounds);
     [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr hwnd, int id, out Rect bounds, int size);
@@ -63,6 +64,18 @@ internal static class Windows
             GetWindowThreadProcessId(h, out int pid);
             if (pid == Owner || pid <= 4) return true;
             var text = new StringBuilder(512);
+            if (GetClassName(h, text, text.Capacity) == 0) return true;
+            switch (text.ToString())
+            {
+                case "Progman":
+                case "WorkerW":
+                case "Shell_TrayWnd":
+                case "Shell_SecondaryTrayWnd":
+                case "Windows.UI.Core.CoreWindow":
+                case "XamlExplorerHostIslandWindow":
+                    return true;
+            }
+            text.Clear();
             if (GetWindowText(h, text, text.Capacity) == 0) return true;
             try
             {

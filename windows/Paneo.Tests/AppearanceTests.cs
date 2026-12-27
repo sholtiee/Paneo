@@ -8,10 +8,12 @@ partial class Tests
     {
         internal readonly Dictionary<string, string> Fields = new Dictionary<string, string>();
         internal Action BeforeWrite;
+        internal bool IgnoreWrites;
         public string Read(string key) => Fields.TryGetValue(key, out string value) ? value : null;
         public void Write(string key, string value)
         {
             BeforeWrite?.Invoke();
+            if (IgnoreWrites) return;
             if (value == null) Fields.Remove(key);
             else Fields[key] = value;
         }
@@ -40,5 +42,30 @@ partial class Tests
         log.Apply(shell, "size", "72", Save);
         shell.Write("size", "36");
         Check(log.Restore(shell, false, Save).Count == 1 && shell.Read("size") == "36", "Honor external edits");
+        shell.Write("AutoHide", "0");
+        shell.IgnoreWrites = true;
+        bool refused = false;
+        try { log.Apply(shell, "AutoHide", "1", Save); }
+        catch (InvalidOperationException) { refused = true; }
+        Check(refused && log.Testing, "A successful call without state change is rejected");
+        shell.IgnoreWrites = false;
+        log.Restore(shell, true, Save);
+        Check(log.Changes.Count == 0, "Failed attempt leaves no pending mutation");
+        log.Apply(shell, "AutoHide", "1", Save);
+        log.Apply(shell, "icons", "1", Save);
+        shell.BeforeWrite = () => throw new UnauthorizedAccessException("Denied");
+        Check(log.Restore(shell, true, Save).Count == 2, "Transient restoration failures are reported");
+        shell.BeforeWrite = null;
+        log = Files.Parse<ChangeLog>(disk);
+        Check(log.Testing && log.Restore(shell, true, Save).Count == 0 && shell.Read("AutoHide") == "0" &&
+            shell.Read("icons") == null, "A later process can retry an interrupted multi-setting rollback");
+        shell.Write("size", "32");
+        for (int n = 0; n < 100; n++)
+        {
+            log.Apply(shell, "size", n % 2 == 0 ? "48" : "64", Save);
+            log.Confirm(Save);
+        }
+        log.Restore(shell, false, Save);
+        Check(shell.Read("size") == "32", "Repeated previews keep the first baseline");
     }
 }
