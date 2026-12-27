@@ -56,7 +56,7 @@ internal sealed partial class Shell
                     var item = Import(dir);
                     item.Example = true;
                 }
-                catch (Exception ex) { Notify(ex.Message); }
+                catch (Exception ex) { Notify(Detail(ex.Message)); }
             }
             state.ExamplesInstalled = true; Save();
         }
@@ -77,7 +77,7 @@ internal sealed partial class Shell
         if (state.LastGood != null && state.LastGood.Groups.Count != 0)
         {
             try { Play(Files.Copy(state.LastGood)); }
-            catch (Exception ex) { Notify(ex.Message); }
+            catch (Exception ex) { Notify(Detail(ex.Message)); }
         }
     }
 
@@ -137,7 +137,7 @@ internal sealed partial class Shell
         }
         catch (Exception ex)
         {
-            Notify(L("Check the playlist, times and overlapping monitors: ", "Проверьте плейлист, время и пересечение мониторов: ") + ex.Message);
+            Notify(L("Check the playlist, times and overlapping monitors: ", "Проверьте плейлист, время и пересечение мониторов: ") + Detail(ex.Message));
         }
     }
 
@@ -146,7 +146,7 @@ internal sealed partial class Shell
         if (preview.Poll() && previewStatus != null)
         {
             if (draftInPreview && preview.State == "playing") draft?.Presented();
-            previewStatus.Text = preview.State == "error" ? L("Preview error: ", "Ошибка просмотра: ") + preview.Error :
+            previewStatus.Text = preview.State == "error" ? L("Preview error: ", "Ошибка просмотра: ") + Detail(preview.Error) :
                 preview.State == "loading" ? L("Loading…", "Загрузка…") :
                 preview.State == "paused" ? L("Paused", "Пауза") :
                 draftInPreview ? L("Draft · preview only", "Черновик · только предпросмотр") : L("Preview · muted", "Предпросмотр · без звука");
@@ -158,7 +158,7 @@ internal sealed partial class Shell
             if (renderer.State == "stopped") awaitingResult = false;
             if (renderer.State == "error")
             {
-                Notify(L("Wallpaper error: ", "Ошибка обоев: ") + renderer.Error);
+                Notify(L("Wallpaper error: ", "Ошибка обоев: ") + Detail(renderer.Error));
                 var fallback = recovery.Recover(playing);
                 awaitingResult = false;
                 if (fallback != null)

@@ -7,6 +7,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Input;
 using System.Windows.Threading;
 using Paneo.Core;
 using Forms = System.Windows.Forms;
@@ -38,7 +39,7 @@ internal sealed partial class Shell : Window
         {
             var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             var shell = new Shell();
-            app.DispatcherUnhandledException += (_, e) => { shell.Notify(e.Exception.Message); e.Handled = true; };
+            app.DispatcherUnhandledException += (_, e) => { shell.Notify(shell.Detail(e.Exception.Message)); e.Handled = true; };
             shell.timer.Tick += (_, __) => { if (activate.WaitOne(0)) shell.Reveal(); };
             shell.Show();
             if (args.Contains("--tray") || shell.state.StartHidden) shell.Hide();
@@ -52,15 +53,20 @@ internal sealed partial class Shell : Window
         state = Files.Load<Settings>(Preferences);
         if (state.Version != 1) throw new InvalidDataException(Preferences);
         Title = "Paneo";
-        Width = 1080; Height = 760; MinWidth = 750; MinHeight = 530;
+        Width = Math.Min(1080, SystemParameters.WorkArea.Width);
+        Height = Math.Min(760, SystemParameters.WorkArea.Height);
+        MinWidth = 545; MinHeight = 400;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
-        FontSize = 14; Background = Surface; Foreground = Ink;
+        FontSize = 14;
+        LoadTheme();
         var grid = new DockPanel();
-        var side = new Border { Width = 213, Background = Solid("#E8EFF8"), Padding = new Thickness(14),
-            Child = new ScrollViewer { Content = menu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } };
-        DockPanel.SetDock(side, Dock.Left);
-        grid.Children.Add(side);
+        rail.Child = new ScrollViewer { Content = menu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false };
+        scroll.Focusable = false;
+        PreviewKeyDown += NavigationKeys;
+        SizeChanged += (_, e) => { if (compact != ThemePreference.Compact(e.NewSize.Width)) ArrangeRail(e.NewSize.Width); };
+        DockPanel.SetDock(rail, Dock.Left);
+        grid.Children.Add(rail);
         DockPanel.SetDock(notice, Dock.Bottom);
         grid.Children.Add(notice);
         body.Margin = new Thickness(28, 24, 28, 24);
@@ -104,7 +110,7 @@ internal sealed partial class Shell : Window
     }
 
     string L(string en, string ru) => state.Local(en, ru);
-    void Notify(string message) { notice.Text = message; notice.Foreground = Ink; }
+    void Notify(string message) => notice.Text = message;
     void Save() => Files.Save(Preferences, state);
 
     void Refresh()
@@ -120,6 +126,7 @@ internal sealed partial class Shell : Window
 
     void Navigate(int index)
     {
+        bool returningToMenu = menu.IsKeyboardFocusWithin;
         LeaveDesktop();
         current = index;
         menu.Children.Clear();
@@ -131,6 +138,7 @@ internal sealed partial class Shell : Window
             int target = i;
             var b = Btn("", () => Navigate(target), current == target);
             Named(b, pages[i].name);
+            b.ToolTip = pages[i].name;
             b.Content = Row(new TextBlock { FontFamily = new FontFamily("Segoe MDL2 Assets"), Text = pages[i].icon, Margin = new Thickness(0, 3, 10, 0) },
                 new TextBlock { Text = pages[i].name });
             b.HorizontalContentAlignment = HorizontalAlignment.Left;
@@ -138,10 +146,12 @@ internal sealed partial class Shell : Window
             if (current != target) b.Background = Brushes.Transparent;
             menu.Children.Add(b);
         }
+        ArrangeRail(ActualWidth > 0 ? ActualWidth : Width);
         body.Children.Clear();
         body.Children.Add(Label(pages[current].name, 26, true));
         pages[current].build();
         scroll.ScrollToTop();
+        if (returningToMenu) FocusMenu(current);
     }
 
     void TrayMenu()
@@ -157,9 +167,9 @@ internal sealed partial class Shell : Window
 
     void PreferencesPage()
     {
-        Add(Card(Label(L("Language", "Язык"), 16, true),
-            Choice(new[] { "System / Системный", "English", "Русский" }, Array.IndexOf(new[] { "system", "en", "ru" }, state.Language),
-                i => { state.Language = new[] { "system", "en", "ru" }[i]; Save(); Refresh(); }),
+        Add(ThemeControls(), Card(Label(L("Language", "Язык"), 16, true),
+            Choice(new[] { L("System", "Системный"), "English", "Русский" }, Array.IndexOf(new[] { "system", "en", "ru" }, state.Language),
+                i => { state.Language = new[] { "system", "en", "ru" }[i]; Save(); Notify(""); Refresh(); }),
             Toggle(L("Start minimized to tray", "Запускать в области уведомлений"), state.StartHidden,
                 v => { state.StartHidden = v; Save(); })));
         Add(Card(Label("Paneo 0.2.0  ·  Windows x64", 16, true),

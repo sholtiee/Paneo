@@ -4,6 +4,8 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Paneo/ThemePreference.cs" Link="ThemePreference.cs" />
+    <None Include="../Paneo/Controls.xaml" Link="Controls.xaml" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../Paneo.Core/Paneo.Core.csproj" />
   </ItemGroup>
 </Project>
