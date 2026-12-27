@@ -1,0 +1,25 @@
+# macOS and Xcode
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.xcresult
+*.xcarchive
+DerivedData/
+.build/
+build/
+
+# Local packages, probe reports and window screenshots
+/dist/
+/work/
+__pycache__/
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.provisionprofile
+*.keychain-db

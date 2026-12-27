@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.csv text eol=lf
+*.png binary
+
+# Keep generated catalogs and reference material out of GitHub language stats.
+*.xcstrings linguist-generated=true
+docs/*.csv linguist-generated=true
+Vendor/** linguist-vendored=true
