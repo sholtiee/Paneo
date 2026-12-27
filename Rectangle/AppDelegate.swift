@@ -91,6 +91,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         checkTimer?.invalidate()
         PaneCommands.shared.stop()
         MapPanel.shared.dismiss()
+        WallpaperCoordinator.shared.stop()
+        DesktopSettingsStore.shared.cancel()
     }
     func applicationDidChangeScreenParameters(_ notification: Notification) {
         let oldCount = previousScreens
@@ -108,6 +110,32 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor @objc func runPinned(_ sender:NSMenuItem) {
         guard let item = sender.representedObject as? PaneCommand else { return }
         PaneCommands.shared.run(item)
+    }
+
+    @MainActor @objc private func openWallpapers() {
+        openPreferences(self)
+        DispatchQueue.main.async { Notification.Name.paneoSection.post(object: PaneSection.wallpapers) }
+    }
+    @MainActor @objc private func pauseWallpapers() { WallpaperCoordinator.shared.togglePause() }
+    @MainActor @objc private func restoreWallpaper() { WallpaperCoordinator.shared.clearAll() }
+
+    @MainActor private func addWallpaperItems(_ menu: NSMenu) {
+        for old in menu.items.filter({ $0.tag == 7106 }) { menu.removeItem(old) }
+        let service = WallpaperCoordinator.shared
+        let group = NSMenuItem(title: PaneSection.wallpapers.name, action: nil, keyEquivalent: "")
+        group.tag = 7106
+        group.image = NSImage(systemSymbolName: PaneSection.wallpapers.icon, accessibilityDescription: nil)
+        let submenu = NSMenu(title: group.title)
+        func add(_ name: String, _ action: Selector) {
+            submenu.addItem(withTitle:name,action:action,keyEquivalent:"").target = self
+        }
+        add(paneText("Choose wallpaper…","Выбрать обои…"),#selector(openWallpapers))
+        if !service.library.targets.isEmpty {
+            add(service.paused ? paneText("Resume","Продолжить") : paneText("Pause","Приостановить"),#selector(pauseWallpapers))
+            add(paneText("Restore original background","Вернуть прежний фон"),#selector(restoreWallpaper))
+        }
+        group.submenu = submenu
+        menu.insertItem(group,at:min(1,menu.numberOfItems))
     }
 
     @MainActor private func addPaneoItems(_ menu:NSMenu) {
@@ -149,11 +177,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         guard NSClassFromString("XCTestCase") == nil, ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--paneo-preview") {
+            startDesktopPreview()
+            return
+        }
+        #endif
+        DesktopSettingsStore.shared.start()
+        WallpaperCoordinator.shared.start()
         Defaults.loadFromSupportDir()
         migrateShowEighthsInMenu()
 
         checkVersion()
         mainStatusMenu.delegate = self
+        unauthorizedMenu.delegate = self
         statusItem.refreshVisibility()
         checkLaunchOnLogin()
 
@@ -345,6 +382,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: NSMenuDelegate {
 
     @MainActor func menuWillOpen(_ menu: NSMenu) {
+        if menu == unauthorizedMenu {
+            addWallpaperItems(menu)
+            return
+        }
         if menu != mainStatusMenu {
             updateWindowActionMenuItems(menu: menu)
             updateTodoModeMenuItems(menu: menu)
@@ -353,6 +394,7 @@ extension AppDelegate: NSMenuDelegate {
 
         PaneMenuOptions.shared.restore()
         addPaneoItems(menu)
+        addWallpaperItems(menu)
         let appNotAllowed = AppControlAccess.frontmostAppNotAllowed()
         appNotAllowedMenuItem.representedObject = appNotAllowed
         appNotAllowedMenuItem.isHidden = appNotAllowed == nil
