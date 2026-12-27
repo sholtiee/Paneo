@@ -41,13 +41,13 @@ struct WallpaperGeometry {
         return CGRect(origin: .zero, size: display.frame.size)
     }
 
-    static func placed(_ image: CGSize, in size: CGSize, fit: WallpaperFit) -> CGRect {
+    static func placed(_ image: CGSize, in size: CGSize, fit: WallpaperFit, position: CGPoint = CGPoint(x:0.5,y:0.5)) -> CGRect {
         guard image.width > 0, image.height > 0 else { return .zero }
         if fit == .stretch { return CGRect(origin: .zero, size: size) }
         let x = size.width / image.width, y = size.height / image.height
         let ratio = fit == .fill ? max(x, y) : min(x, y)
         let w = image.width * ratio, h = image.height * ratio
-        return CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h)
+        return CGRect(x: (size.width - w) * position.x, y: (size.height - h) * (1 - position.y), width: w, height: h)
     }
 }
 
@@ -56,6 +56,7 @@ final class WallpaperSurface: NSView {
     private let picture = CALayer()
     private var imageSize = CGSize.zero
     private var fit = WallpaperFit.fill
+    private var alignment = CGPoint(x:0.5,y:0.5)
     private var panorama: (size: CGSize, origin: CGPoint)?
 
     func configure(_ plan: WallpaperGeometry, display: WallpaperDisplay) {
@@ -79,7 +80,7 @@ final class WallpaperSurface: NSView {
 
     private func positionImage() {
         let origin = panorama?.origin ?? .zero
-        let rect = WallpaperGeometry.placed(imageSize, in: panorama?.size ?? bounds.size, fit: fit)
+        let rect = WallpaperGeometry.placed(imageSize, in: panorama?.size ?? bounds.size, fit: fit, position: alignment)
             .offsetBy(dx: -origin.x, dy: -origin.y)
         guard rect != picture.frame else { return }
         CATransaction.begin()
@@ -109,6 +110,7 @@ final class WallpaperSurface: NSView {
             DispatchQueue.main.asyncAfter(deadline: .now() + fade) { previous.removeFromSuperlayer() }
         }
         fit = settings.fit
+        alignment = settings.position
         imageSize = CGSize(width: image.width, height: image.height)
         positionImage()
         CATransaction.begin()

@@ -82,6 +82,15 @@ struct WallpaperControls: View {
                 Picker(paneText("Scaling", "Масштаб"), selection: $settings.fit) {
                     ForEach(WallpaperFit.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
+                if settings.fit != .stretch {
+                    DisclosureGroup(paneText("Position in frame","Положение в кадре")) {
+                        WallpaperAdjustment(paneText("Horizontal","По горизонтали"),
+                            Binding(get: { settings.alignmentX ?? 0.5 }, set: { settings.alignmentX = $0 }), 0...1)
+                        WallpaperAdjustment(paneText("Vertical","По вертикали"),
+                            Binding(get: { settings.alignmentY ?? 0.5 }, set: { settings.alignmentY = $0 }), 0...1)
+                        Button(paneText("Center image","По центру")) { settings.alignmentX = nil; settings.alignmentY = nil }
+                    }
+                }
             }
             WallpaperAdjustment(paneText("Speed", "Скорость"), $settings.speed, 0.25...4, 0.05)
             if kind != .scene {

@@ -33,6 +33,15 @@ final class WallpaperPanoramaTests: XCTestCase {
         XCTAssertEqual(plan.cursor(CGPoint(x: -1080, y: 640), fit: .stretch), CGPoint(x: 0, y: 450))
     }
 
+    func testCroppedEdgesRemainAnchoredAcrossTheWholePanorama() {
+        let image = CGSize(width: 3840, height: 1080)
+        let viewport = CGSize(width: 1920, height: 1080)
+        XCTAssertEqual(WallpaperGeometry.placed(image, in: viewport, fit: .fill, position: .zero).minX, 0)
+        XCTAssertEqual(WallpaperGeometry.placed(image, in: viewport, fit: .fill, position: CGPoint(x: 1,y: 0)).maxX, 1920)
+        XCTAssertEqual(WallpaperGeometry.placed(image, in: viewport, fit: .fit, position: .zero).maxY, 1080)
+        XCTAssertEqual(WallpaperGeometry.placed(image, in: viewport, fit: .fit, position: CGPoint(x: 0,y: 1)).minY, 0)
+    }
+
     func testOneCoveredDisplayDoesNotFreezeTheOtherHalf() {
         var policy = WallpaperEnvironment()
         policy.covered = ["main"]

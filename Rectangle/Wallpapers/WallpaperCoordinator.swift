@@ -169,11 +169,16 @@ final class WallpaperCoordinator: ObservableObject {
         save()
     }
 
-    func add(_ item: WallpaperItem) -> UUID {
-        if let existing = library.items.first(where: { $0.url == item.url }) { return existing.id }
-        library.items.append(item)
+    func add(_ items: [WallpaperItem]) throws -> UUID? {
+        var next = library
+        var known = Set(next.items.map(\.url))
+        for item in items where known.insert(item.url).inserted { next.items.append(item) }
+        guard next.valid, try JSONEncoder().encode(next).count <= 8 * 1024 * 1024 else {
+            throw WallpaperError.invalidSettings
+        }
+        library = next
         save()
-        return item.id
+        return next.items.first { $0.url == items.first?.url }?.id
     }
 
     func apply(item: WallpaperItem, target: WallpaperTarget) {
