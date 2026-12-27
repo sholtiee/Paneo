@@ -1,0 +1,59 @@
+/// RectangleStatusItem.swift
+
+import Cocoa
+
+class RectangleStatusItem {
+    static let instance = RectangleStatusItem()
+
+    private var nsStatusItem: NSStatusItem?
+    private var added: Bool = false
+    public var statusMenu: NSMenu? {
+        didSet {
+            nsStatusItem?.menu = statusMenu
+        }
+    }
+    private var isVisibleObserver: NSKeyValueObservation?
+
+    private init() {}
+
+    public func refreshVisibility() {
+        if Defaults.hideMenuBarIcon.enabled {
+            remove()
+        } else {
+            add()
+        }
+    }
+
+    public func openMenu() {
+        if !added {
+            add()
+        }
+        nsStatusItem?.button?.performClick(self)
+        refreshVisibility()
+    }
+
+    private func add() {
+        guard !added else { return }
+        added = true
+        nsStatusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        nsStatusItem?.menu = self.statusMenu
+        nsStatusItem?.button?.image = NSImage(systemSymbolName: "rectangle.split.2x1", accessibilityDescription: "Paneo")
+        nsStatusItem?.behavior = .removalAllowed
+        isVisibleObserver = nsStatusItem?.observe(\.isVisible, options: [.old, .new]) { nsStatusItem, change in
+            if change.oldValue == true && change.newValue == false {
+                Notification.Name.menuBarIconHidden.post()
+                Defaults.hideMenuBarIcon.enabled = true
+            }
+        }
+        nsStatusItem?.isVisible = true
+    }
+
+    private func remove() {
+        added = false
+        guard let nsStatusItem = nsStatusItem else { return }
+        isVisibleObserver = nil
+        NSStatusBar.system.removeStatusItem(nsStatusItem)
+        self.nsStatusItem = nil
+    }
+
+}
