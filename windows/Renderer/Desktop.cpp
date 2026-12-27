@@ -4,6 +4,7 @@
 #include <shellapi.h>
 #include <wtsapi32.h>
 #include <dwmapi.h>
+#include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Data.Json.h>
 #include "Video.h"
 #include "Surface.h"
