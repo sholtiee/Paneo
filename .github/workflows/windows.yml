@@ -1,0 +1,31 @@
+name: Windows
+on:
+  push:
+    branches: ['release/0.2.0']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Synthetic tests (no GUI or Windows settings)
+        run: dotnet run --project windows/Paneo.Tests -c Release
+      - name: Build Windows x64 archive
+        run: ./windows/scripts/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Paneo-Windows-x64
+          path: |
+            dist/Paneo-0.2.0-win-x64.zip
+            dist/SHA256SUMS.windows
+          if-no-files-found: error
