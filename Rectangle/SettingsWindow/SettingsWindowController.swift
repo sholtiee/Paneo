@@ -4,13 +4,14 @@ import MASShortcut
 import Combine
 
 enum PaneSection: String, CaseIterable, Identifiable {
-    case desktop, layouts, commands, wallpapers, system, snap, gestures, stash, behavior, menu, general, diagnostics
+    case desktop, layouts, commands, wallpapers, profiles, system, snap, gestures, stash, behavior, menu, general, diagnostics
     var id: String { rawValue }
     var needsWindows: Bool {
         [.desktop,.layouts,.commands,.snap,.gestures,.stash,.behavior].contains(self)
     }
     var name: String {
         switch self {
+        case .profiles: return paneText("Profiles","Профили")
         case .wallpapers: return paneText("Wallpapers","Обои")
         case .system: return paneText("System","Система")
         case .diagnostics: return paneText("Diagnostics","Диагностика")
@@ -27,6 +28,7 @@ enum PaneSection: String, CaseIterable, Identifiable {
     }
     var icon: String {
         switch self {
+        case .profiles: return "square.stack.3d.up"
         case .wallpapers: return "photo.on.rectangle.angled"
         case .system: return "paintpalette"
         case .diagnostics: return "waveform.path.ecg"
@@ -81,7 +83,7 @@ struct SettingsShell: View {
                         rows([.desktop,.layouts,.commands])
                     }
                     Section(paneText("Personalization","Оформление")) {
-                        rows([.wallpapers,.system])
+                        rows([.wallpapers,.profiles,.system])
                     }
                     Section(paneText("Window controls","Управление окнами"), isExpanded: $expanded) {
                         rows([.snap,.gestures,.stash,.behavior])
@@ -151,6 +153,7 @@ struct SettingsShell: View {
     @ViewBuilder private var content: some View {
         switch page ?? .desktop {
         case .wallpapers: WallpapersView()
+        case .profiles: ProfilesView()
         case .system: SystemSettingsView()
         case .diagnostics: DiagnosticsView(enabled: enabled, conflict: conflict)
         case .desktop: DisplaySettings(page:$page,enabled:enabled && !conflict)

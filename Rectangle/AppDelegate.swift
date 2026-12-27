@@ -91,6 +91,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         checkTimer?.invalidate()
         PaneCommands.shared.stop()
         MapPanel.shared.dismiss()
+        AppearanceProfiles.shared.stop()
         WallpaperCoordinator.shared.stop()
         DesktopSettingsStore.shared.cancel()
     }
@@ -116,6 +117,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         openPreferences(self)
         DispatchQueue.main.async { Notification.Name.paneoSection.post(object: PaneSection.wallpapers) }
     }
+    @MainActor @objc private func useProfile(_ sender: NSMenuItem) {
+        if let id = sender.representedObject as? UUID { AppearanceProfiles.shared.apply(id) }
+    }
     @MainActor @objc private func pauseWallpapers() { WallpaperCoordinator.shared.togglePause() }
     @MainActor @objc private func restoreWallpaper() { WallpaperCoordinator.shared.clearAll() }
 
@@ -133,6 +137,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if !service.library.targets.isEmpty {
             add(service.paused ? paneText("Resume","Продолжить") : paneText("Pause","Приостановить"),#selector(pauseWallpapers))
             add(paneText("Restore original background","Вернуть прежний фон"),#selector(restoreWallpaper))
+        }
+        let profiles = AppearanceProfiles.shared.profiles
+        if !profiles.isEmpty {
+            let item = NSMenuItem(title: PaneSection.profiles.name, action: nil, keyEquivalent: "")
+            let choices = NSMenu(title: item.title)
+            for profile in profiles {
+                let action = choices.addItem(withTitle: profile.title, action: #selector(useProfile(_:)), keyEquivalent: "")
+                action.target = self
+                action.representedObject = profile.id
+            }
+            item.submenu = choices
+            submenu.addItem(item)
         }
         group.submenu = submenu
         menu.insertItem(group,at:min(1,menu.numberOfItems))
@@ -185,6 +201,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         DesktopSettingsStore.shared.start()
         WallpaperCoordinator.shared.start()
+        AppearanceProfiles.shared.start()
         Defaults.loadFromSupportDir()
         migrateShowEighthsInMenu()
 
