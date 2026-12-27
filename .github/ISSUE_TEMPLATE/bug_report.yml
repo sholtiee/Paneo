@@ -1,0 +1,31 @@
+name: Ошибка в Paneo
+description: Окно переместилось не туда, команда не сработала или приложение завершилось.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версии Paneo и macOS
+      placeholder: "Paneo 0.1.0, Debug, macOS 27.3, Apple Silicon"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести
+      description: Укажите приложение и команду, сочетание клавиш или жест.
+      placeholder: |
+        1. Открыть окно Finder на внешнем дисплее.
+        2. Нажать ⌃⌥←.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Какой результат вы ожидали и что произошло?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Условия
+      description: Укажите расположение экранов, масштаб, положение Dock и доступ Paneo к приложению. Перед публикацией скройте личные данные на скриншотах и в логах.

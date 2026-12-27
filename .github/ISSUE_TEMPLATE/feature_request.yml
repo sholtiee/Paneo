@@ -1,0 +1,17 @@
+name: Предложение
+description: Предложить команду, раскладку или изменение поведения Paneo.
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Какую задачу вы решаете?
+      description: Опишите, какие окна и дисплеи используете и что приходится делать вручную.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Как должен работать Paneo?
+      description: Приведите пример действия и желаемого результата.
+    validations:
+      required: true
