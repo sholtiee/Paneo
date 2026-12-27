@@ -91,6 +91,24 @@
         }
       }
     },
+    "Across displays | На дисплеях" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Across displays"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На дисплеях"
+          }
+        }
+      }
+    },
     "Active | Активно" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -105,6 +123,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Активно"
+          }
+        }
+      }
+    },
+    "Add a movie, GIF or scene. | Добавьте видео, GIF или сцену." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a movie, GIF or scene."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте видео, GIF или сцену."
           }
         }
       }
@@ -145,6 +181,42 @@
         }
       }
     },
+    "Add after selected wallpaper | Добавить после выбранных обоев" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add after selected wallpaper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить после выбранных обоев"
+          }
+        }
+      }
+    },
+    "Add files or scene… | Добавить файлы или сцену…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add files or scene…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить файлы или сцену…"
+          }
+        }
+      }
+    },
     "Add step | Добавить шаг" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -163,6 +235,24 @@
         }
       }
     },
+    "Add wallpaper | Добавить обои" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add wallpaper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить обои"
+          }
+        }
+      }
+    },
     "Add window rule | Добавить правило" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -177,6 +267,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Добавить правило"
+          }
+        }
+      }
+    },
+    "Add… | Добавить…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить…"
+          }
+        }
+      }
+    },
+    "Agent.en.md | Agent.ru.md" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent.en.md"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent.ru.md"
           }
         }
       }
@@ -487,6 +613,24 @@
         }
       }
     },
+    "Appearance | Внешний вид" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Внешний вид"
+          }
+        }
+      }
+    },
     "Application | Приложение" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -519,6 +663,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приложения"
+          }
+        }
+      }
+    },
+    "Applied | Применено" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applied"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применено"
+          }
+        }
+      }
+    },
+    "Applied | Установлено" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applied"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлено"
           }
         }
       }
@@ -573,6 +753,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Назначенные"
+          }
+        }
+      }
+    },
+    "Auto | Авто" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Авто"
+          }
+        }
+      }
+    },
+    "Auto-pause all wallpapers | Автопауза всех обоев" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-pause all wallpapers"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автопауза всех обоев"
+          }
+        }
+      }
+    },
+    "Automatically hide Dock | Автоматически скрывать Dock" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatically hide Dock"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически скрывать Dock"
           }
         }
       }
@@ -645,6 +879,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Под курсором"
+          }
+        }
+      }
+    },
+    "Blur | Размытие" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размытие"
           }
         }
       }
@@ -793,6 +1045,24 @@
         }
       }
     },
+    "Brightness | Яркость" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brightness"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Яркость"
+          }
+        }
+      }
+    },
     "Bring matching windows forward | Выводить окна на передний план" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -861,6 +1131,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отмена"
+          }
+        }
+      }
+    },
+    "Cannot play this file. Check its format or codec. | Не удаётся воспроизвести файл. Проверьте формат или кодек." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot play this file. Check its format or codec."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся воспроизвести файл. Проверьте формат или кодек."
           }
         }
       }
@@ -991,6 +1279,42 @@
         }
       }
     },
+    "Changes reverted. | Изменения отменены." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes reverted."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменения отменены."
+          }
+        }
+      }
+    },
+    "Check manifest.json, scene.js and preview.png in the package root. | Проверьте manifest.json, scene.js и preview.png в корне пакета." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check manifest.json, scene.js and preview.png in the package root."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте manifest.json, scene.js и preview.png в корне пакета."
+          }
+        }
+      }
+    },
     "Check the name, values and title rules. | Проверьте название, размеры и условия." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1005,6 +1329,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверьте название, размеры и условия."
+          }
+        }
+      }
+    },
+    "Check the wallpaper settings and playlist. | Проверьте параметры обоев и плейлист." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the wallpaper settings and playlist."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте параметры обоев и плейлист."
+          }
+        }
+      }
+    },
+    "Choose a local movie, GIF or scene package. | Выберите локальное видео, GIF или пакет сцены." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a local movie, GIF or scene package."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите локальное видео, GIF или пакет сцены."
           }
         }
       }
@@ -1117,6 +1477,60 @@
         }
       }
     },
+    "Choose videos, GIFs or a scene folder or archive. | Выберите видео, GIF, папку или архив сцены." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose videos, GIFs or a scene folder or archive."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите видео, GIF, папку или архив сцены."
+          }
+        }
+      }
+    },
+    "Choose wallpaper… | Выбрать обои…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose wallpaper…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать обои…"
+          }
+        }
+      }
+    },
+    "Choose | Выбрать" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать"
+          }
+        }
+      }
+    },
     "Clear search | Очистить поиск" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1189,6 +1603,24 @@
         }
       }
     },
+    "Columns | Столбцы" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Columns"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбцы"
+          }
+        }
+      }
+    },
     "Command sequence | Последовательность" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1243,6 +1675,24 @@
         }
       }
     },
+    "Connect the selected display to continue. | Подключите выбранный дисплей." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect the selected display to continue."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключите выбранный дисплей."
+          }
+        }
+      }
+    },
     "Contains | Содержит" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1261,20 +1711,38 @@
         }
       }
     },
-    "Control | Управление" : {
+    "Contrast | Контраст" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Control"
+            "value" : "Contrast"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Управление"
+            "value" : "Контраст"
+          }
+        }
+      }
+    },
+    "Copy instructions for agent | Скопировать задание агенту" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy instructions for agent"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать задание агенту"
           }
         }
       }
@@ -1333,6 +1801,24 @@
         }
       }
     },
+    "Could not recover preference history. Changes are disabled. | Не удалось восстановить историю настроек. Изменения отключены." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not recover preference history. Changes are disabled."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось восстановить историю настроек. Изменения отключены."
+          }
+        }
+      }
+    },
     "Could not save these layouts. | Не удалось сохранить раскладки." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1365,6 +1851,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Создать позицию"
+          }
+        }
+      }
+    },
+    "Create editable scene folder | Создать папку для редактирования" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create editable scene folder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать папку для редактирования"
           }
         }
       }
@@ -1495,6 +1999,24 @@
         }
       }
     },
+    "Default folder view | Вид папок по умолчанию" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default folder view"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вид папок по умолчанию"
+          }
+        }
+      }
+    },
     "Delete | Удалить" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1531,6 +2053,24 @@
         }
       }
     },
+    "Desktop & Finder | Рабочий стол и Finder" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desktop & Finder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочий стол и Finder"
+          }
+        }
+      }
+    },
     "Desktop map | Карта рабочего стола" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1549,6 +2089,60 @@
         }
       }
     },
+    "Desktop, Dock and Stage Manager | Рабочий стол, Dock и Постановщик" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desktop, Dock and Stage Manager"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочий стол, Dock и Постановщик"
+          }
+        }
+      }
+    },
+    "Diagnostics | Диагностика" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostics"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диагностика"
+          }
+        }
+      }
+    },
+    "Dimming | Затемнение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimming"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Затемнение"
+          }
+        }
+      }
+    },
     "Directions | Направления" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1563,6 +2157,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Направления"
+          }
+        }
+      }
+    },
+    "Discard | Сбросить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить"
+          }
+        }
+      }
+    },
+    "Dismiss | Закрыть" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
           }
         }
       }
@@ -1599,6 +2229,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отключение дисплея"
+          }
+        }
+      }
+    },
+    "Display group | Группа дисплеев" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display group"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группа дисплеев"
           }
         }
       }
@@ -1765,6 +2413,24 @@
         }
       }
     },
+    "Duplicate | Дублировать" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дублировать"
+          }
+        }
+      }
+    },
     "Duplicate | Создать копию" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1819,6 +2485,42 @@
         }
       }
     },
+    "Edit manifest | Открыть манифест" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit manifest"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть манифест"
+          }
+        }
+      }
+    },
+    "Edit script | Открыть скрипт в редакторе" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit script"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть скрипт в редакторе"
+          }
+        }
+      }
+    },
     "Edit | Изменить" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1837,6 +2539,24 @@
         }
       }
     },
+    "End, seconds (0 = full) | Конец, с (0 — до конца)" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End, seconds (0 = full)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конец, с (0 — до конца)"
+          }
+        }
+      }
+    },
     "Equals | Совпадает" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1851,6 +2571,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Совпадает"
+          }
+        }
+      }
+    },
+    "Experimental preferences | Экспериментальные настройки" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental preferences"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспериментальные настройки"
           }
         }
       }
@@ -1909,6 +2647,24 @@
         }
       }
     },
+    "Fade, seconds | Переход, с" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fade, seconds"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переход, с"
+          }
+        }
+      }
+    },
     "Far ·  | Дальше · " : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -1923,6 +2679,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дальше · "
+          }
+        }
+      }
+    },
+    "Favorite | В избранное" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorite"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В избранное"
           }
         }
       }
@@ -2017,6 +2791,78 @@
         }
       }
     },
+    "Fill by dragging to the top | Заполнять экран у верхнего края" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill by dragging to the top"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заполнять экран у верхнего края"
+          }
+        }
+      }
+    },
+    "Fill | Заполнить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заполнить"
+          }
+        }
+      }
+    },
+    "Find a section | Найти раздел" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find a section"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найти раздел"
+          }
+        }
+      }
+    },
+    "Finished | Завершено" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finished"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено"
+          }
+        }
+      }
+    },
     "First Fifth | Первая пятая" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2071,6 +2917,24 @@
         }
       }
     },
+    "Fit | Вписать" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fit"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вписать"
+          }
+        }
+      }
+    },
     "Fourth Fifth | Четвёртая пятая" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2103,6 +2967,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Четыре столбца"
+          }
+        }
+      }
+    },
+    "Frame already pending | Кадр ещё не готов" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frame already pending"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кадр ещё не готов"
+          }
+        }
+      }
+    },
+    "Frame rate | Частота кадров" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frame rate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частота кадров"
           }
         }
       }
@@ -2143,6 +3043,60 @@
         }
       }
     },
+    "Full-screen app | Полноэкранное приложение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full-screen app"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полноэкранное приложение"
+          }
+        }
+      }
+    },
+    "Full-screen apps | Полноэкранные приложения" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full-screen apps"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полноэкранные приложения"
+          }
+        }
+      }
+    },
+    "Gallery | Галерея" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gallery"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Галерея"
+          }
+        }
+      }
+    },
     "General | Основные" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2157,6 +3111,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Основные"
+          }
+        }
+      }
+    },
+    "Genie | Джинн" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Джинн"
           }
         }
       }
@@ -2341,6 +3313,42 @@
         }
       }
     },
+    "Icon size | Размер значков" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon size"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размер значков"
+          }
+        }
+      }
+    },
+    "Icons | Значки" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icons"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значки"
+          }
+        }
+      }
+    },
     "If a saved display is unavailable, the window stays on its current display. | Если сохранённый дисплей недоступен, окно останется на текущем дисплее." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2521,6 +3529,42 @@
         }
       }
     },
+    "Instructions copied | Задание скопировано" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instructions copied"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задание скопировано"
+          }
+        }
+      }
+    },
+    "Interval, seconds (5–86400) | Интервал, с (5–86400)" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interval, seconds (5–86400)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Интервал, с (5–86400)"
+          }
+        }
+      }
+    },
     "Invalid or unsupported configuration. | Неверная или неподдерживаемая конфигурация." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2575,6 +3619,24 @@
         }
       }
     },
+    "Keep these system settings? | Сохранить параметры системы?" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep these system settings?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить параметры системы?"
+          }
+        }
+      }
+    },
     "Keep | Как есть" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -2589,6 +3651,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как есть"
+          }
+        }
+      }
+    },
+    "Keep | Сохранить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить"
           }
         }
       }
@@ -2989,6 +4069,24 @@
         }
       }
     },
+    "List | Список" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Список"
+          }
+        }
+      }
+    },
     "Long throw directions | Направления дальнего броска" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3025,6 +4123,96 @@
         }
       }
     },
+    "Loop | Зациклить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loop"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зациклить"
+          }
+        }
+      }
+    },
+    "Low Power Mode | Энергосбережение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low Power Mode"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Энергосбережение"
+          }
+        }
+      }
+    },
+    "Magnification | Увеличение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnification"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увеличение"
+          }
+        }
+      }
+    },
+    "Magnified size | Размер при увеличении" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnified size"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размер при увеличении"
+          }
+        }
+      }
+    },
+    "Make editable copy… | Создать копию для редактирования…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make editable copy…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать копию для редактирования…"
+          }
+        }
+      }
+    },
     "Manually | Вручную" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3039,6 +4227,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вручную"
+          }
+        }
+      }
+    },
+    "Margins between tiled windows | Отступы между окнами" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Margins between tiled windows"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отступы между окнами"
           }
         }
       }
@@ -3169,6 +4375,24 @@
         }
       }
     },
+    "Minimize effect | Эффект сворачивания" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimize effect"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эффект сворачивания"
+          }
+        }
+      }
+    },
     "Minimize window | Свернуть окно" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3295,6 +4519,24 @@
         }
       }
     },
+    "Move up | Поднять" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поднять"
+          }
+        }
+      }
+    },
     "Move | Перемещение" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3345,6 +4587,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Несколько окон"
+          }
+        }
+      }
+    },
+    "Mute while other audio plays | Приглушать при звуке из других приложений" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute while other audio plays"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приглушать при звуке из других приложений"
+          }
+        }
+      }
+    },
+    "My scene | Моя сцена" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My scene"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Моя сцена"
           }
         }
       }
@@ -3439,6 +4717,24 @@
         }
       }
     },
+    "New scene from template… | Новая сцена из шаблона…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New scene from template…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая сцена из шаблона…"
+          }
+        }
+      }
+    },
     "Next Display Centered | По центру следующего экрана" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3511,6 +4807,24 @@
         }
       }
     },
+    "Next wallpaper | Следующие обои" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next wallpaper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующие обои"
+          }
+        }
+      }
+    },
     "Next | Следующий" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3561,6 +4875,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нет активного окна"
+          }
+        }
+      }
+    },
+    "No frame received. Reload the wallpaper. | Нет ответа от проигрывателя. Перезагрузите обои." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No frame received. Reload the wallpaper."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет ответа от проигрывателя. Перезагрузите обои."
           }
         }
       }
@@ -3691,6 +5023,42 @@
         }
       }
     },
+    "On battery power | Питание от аккумулятора" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On battery power"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питание от аккумулятора"
+          }
+        }
+      }
+    },
+    "On battery | Питание от аккумулятора" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On battery"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питание от аккумулятора"
+          }
+        }
+      }
+    },
     "Only the frontmost application | Только активное приложение" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3745,6 +5113,24 @@
         }
       }
     },
+    "Open log… | Открыть журнал…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open log…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть журнал…"
+          }
+        }
+      }
+    },
     "Panel actions | Действия на панели" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3777,6 +5163,222 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paneo приостановлен. Закройте Rectangle, чтобы управлять окнами."
+          }
+        }
+      }
+    },
+    "Panorama | Панорама" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panorama"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Панорама"
+          }
+        }
+      }
+    },
+    "Path bar | Строка пути" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Path bar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка пути"
+          }
+        }
+      }
+    },
+    "Pause all | Приостановить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause all"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приостановить"
+          }
+        }
+      }
+    },
+    "Pause wallpapers | Приостановить обои" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause wallpapers"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приостановить обои"
+          }
+        }
+      }
+    },
+    "Pause | Приостановить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приостановить"
+          }
+        }
+      }
+    },
+    "Paused | Пауза" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        }
+      }
+    },
+    "Personalization | Оформление" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalization"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформление"
+          }
+        }
+      }
+    },
+    "Picture | Изображение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Picture"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображение"
+          }
+        }
+      }
+    },
+    "Play or pause preview | Запустить или остановить просмотр" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play or pause preview"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустить или остановить просмотр"
+          }
+        }
+      }
+    },
+    "Playback always pauses when your Mac sleeps or locks. | Воспроизведение всегда приостанавливается в режиме сна и при блокировке." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback always pauses when your Mac sleeps or locks."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизведение всегда приостанавливается в режиме сна и при блокировке."
+          }
+        }
+      }
+    },
+    "Playback | Воспроизведение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизведение"
+          }
+        }
+      }
+    },
+    "Playlist | Плейлист" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playlist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плейлист"
           }
         }
       }
@@ -3871,6 +5473,24 @@
         }
       }
     },
+    "Preview only | Предпросмотр" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview only"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предпросмотр"
+          }
+        }
+      }
+    },
     "Previous Display Centered | По центру предыдущего экрана" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3961,6 +5581,24 @@
         }
       }
     },
+    "Quality | Качество" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quality"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Качество"
+          }
+        }
+      }
+    },
     "Quick throw | Быстрый бросок" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4029,6 +5667,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Завершить приложение"
+          }
+        }
+      }
+    },
+    "React to pointer | Реагировать на курсор" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "React to pointer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Реагировать на курсор"
           }
         }
       }
@@ -4159,6 +5815,96 @@
         }
       }
     },
+    "Reload from disk | Перезагрузить с диска" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload from disk"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезагрузить с диска"
+          }
+        }
+      }
+    },
+    "Reload | Перезагрузить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезагрузить"
+          }
+        }
+      }
+    },
+    "Remove from favorites | Убрать из избранного" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from favorites"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать из избранного"
+          }
+        }
+      }
+    },
+    "Remove from library | Убрать из библиотеки" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from library"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать из библиотеки"
+          }
+        }
+      }
+    },
+    "Remove from playlist | Убрать из плейлиста" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from playlist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать из плейлиста"
+          }
+        }
+      }
+    },
     "Remove rule | Удалить правило" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4231,6 +5977,24 @@
         }
       }
     },
+    "Reset adjustments | Сбросить настройки обоев" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset adjustments"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить настройки обоев"
+          }
+        }
+      }
+    },
     "Reset groups | Сбросить группы" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4245,6 +6009,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сбросить группы"
+          }
+        }
+      }
+    },
+    "Reset scene parameters | Сбросить параметры сцены" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset scene parameters"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить параметры сцены"
           }
         }
       }
@@ -4303,6 +6085,24 @@
         }
       }
     },
+    "Resolution | Разрешение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolution"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешение"
+          }
+        }
+      }
+    },
     "Restart Paneo | Перезапустить Paneo" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4317,6 +6117,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перезапустить Paneo"
+          }
+        }
+      }
+    },
+    "Restore desktop | Восстановить рабочий стол" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore desktop"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить рабочий стол"
+          }
+        }
+      }
+    },
+    "Restore on all displays | Вернуть на всех дисплеях" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore on all displays"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть на всех дисплеях"
+          }
+        }
+      }
+    },
+    "Restore original background | Вернуть прежний фон" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore original background"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть прежний фон"
+          }
+        }
+      }
+    },
+    "Restore original settings… | Вернуть исходные настройки…" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore original settings…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть исходные настройки…"
           }
         }
       }
@@ -4353,6 +6225,114 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Исходное положение"
+          }
+        }
+      }
+    },
+    "Restore the original macOS preferences? | Вернуть исходные настройки macOS?" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore the original macOS preferences?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть исходные настройки macOS?"
+          }
+        }
+      }
+    },
+    "Restore | Восстановить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить"
+          }
+        }
+      }
+    },
+    "Restored preferences still managed by Paneo. | Восстановлены настройки, которыми всё ещё управляет Paneo." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restored preferences still managed by Paneo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановлены настройки, которыми всё ещё управляет Paneo."
+          }
+        }
+      }
+    },
+    "Resume all | Продолжить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume all"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        }
+      }
+    },
+    "Resume wallpapers | Включить обои" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume wallpapers"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить обои"
+          }
+        }
+      }
+    },
+    "Resume | Продолжить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
           }
         }
       }
@@ -4425,6 +6405,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показать край рабочего стола"
+          }
+        }
+      }
+    },
+    "Reveal delay | Задержка появления" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reveal delay"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Задержка появления"
           }
         }
       }
@@ -4627,6 +6625,24 @@
         }
       }
     },
+    "Saturation | Насыщенность" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saturation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Насыщенность"
+          }
+        }
+      }
+    },
     "Save a custom size and position first. | Сначала сохраните свой размер и положение окна." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4717,6 +6733,24 @@
         }
       }
     },
+    "Saved. Dock or Finder may need to reload before changes appear. | Сохранено. Изменения могут появиться после перезапуска Dock или Finder." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved. Dock or Finder may need to reload before changes appear."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранено. Изменения могут появиться после перезапуска Dock или Finder."
+          }
+        }
+      }
+    },
     "Scale with display size | Учитывать размер дисплея" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4731,6 +6765,96 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Учитывать размер дисплея"
+          }
+        }
+      }
+    },
+    "Scale | Масштаб" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scale"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Масштаб"
+          }
+        }
+      }
+    },
+    "Scaling | Масштаб" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scaling"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Масштаб"
+          }
+        }
+      }
+    },
+    "Scene service stopped or timed out. | Сервис сцены остановлен или не ответил вовремя." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scene service stopped or timed out."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервис сцены остановлен или не ответил вовремя."
+          }
+        }
+      }
+    },
+    "Scene | Сцена" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scene"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сцена"
+          }
+        }
+      }
+    },
+    "Screen locked or asleep | Экран заблокирован или выключен" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen locked or asleep"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экран заблокирован или выключен"
           }
         }
       }
@@ -4807,6 +6931,24 @@
         }
       }
     },
+    "Search | Поиск" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
+        }
+      }
+    },
     "Second Fifth | Вторая пятая" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4857,6 +6999,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перемещать окно на дисплей под указателем"
+          }
+        }
+      }
+    },
+    "Settings changed outside Paneo will be kept. | Параметры, изменённые вне Paneo, останутся нетронутыми." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings changed outside Paneo will be kept."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметры, изменённые вне Paneo, останутся нетронутыми."
           }
         }
       }
@@ -4915,6 +7075,24 @@
         }
       }
     },
+    "Settings will be restored automatically in | Автоматическая отмена через" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings will be restored automatically in"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматическая отмена через"
+          }
+        }
+      }
+    },
     "Shortcut storage is unavailable. | Сочетания клавиш недоступны." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -4947,6 +7125,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показать через"
+          }
+        }
+      }
+    },
+    "Show all filename extensions | Показывать все расширения файлов" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all filename extensions"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать все расширения файлов"
           }
         }
       }
@@ -5005,6 +7201,24 @@
         }
       }
     },
+    "Show desktop icons | Показывать значки на рабочем столе" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show desktop icons"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать значки на рабочем столе"
+          }
+        }
+      }
+    },
     "Show direction guide | Показывать направления" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5023,6 +7237,78 @@
         }
       }
     },
+    "Show external drives | Показывать внешние диски" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show external drives"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать внешние диски"
+          }
+        }
+      }
+    },
+    "Show favorites | Только избранные" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show favorites"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только избранные"
+          }
+        }
+      }
+    },
+    "Show hidden files | Показывать скрытые файлы" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show hidden files"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать скрытые файлы"
+          }
+        }
+      }
+    },
+    "Show in Finder | Показать в Finder" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать в Finder"
+          }
+        }
+      }
+    },
     "Show in favorites | В избранное меню" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5037,6 +7323,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В избранное меню"
+          }
+        }
+      }
+    },
+    "Show internal drives | Показывать внутренние диски" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show internal drives"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать внутренние диски"
           }
         }
       }
@@ -5073,6 +7377,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показывать только при нажатой ⌘"
+          }
+        }
+      }
+    },
+    "Show recent apps | Показывать недавние приложения" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show recent apps"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать недавние приложения"
           }
         }
       }
@@ -5145,6 +7467,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показать"
+          }
+        }
+      }
+    },
+    "Shuffle | В случайном порядке" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shuffle"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В случайном порядке"
           }
         }
       }
@@ -5239,6 +7579,24 @@
         }
       }
     },
+    "Speed | Скорость" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скорость"
+          }
+        }
+      }
+    },
     "Star commands to pin them in the menu bar. | Отметьте звёздочкой команды для быстрого доступа из строки меню." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5253,6 +7611,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отметьте звёздочкой команды для быстрого доступа из строки меню."
+          }
+        }
+      }
+    },
+    "Start, seconds | Начало, с" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start, seconds"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начало, с"
           }
         }
       }
@@ -5365,6 +7741,24 @@
         }
       }
     },
+    "Status bar | Строка состояния" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status bar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка состояния"
+          }
+        }
+      }
+    },
     "Step | Шаг" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5397,6 +7791,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отключить синхронизацию"
+          }
+        }
+      }
+    },
+    "Stretch | Растянуть" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stretch"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Растянуть"
           }
         }
       }
@@ -5491,6 +7903,42 @@
         }
       }
     },
+    "System background | Системный фон" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System background"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системный фон"
+          }
+        }
+      }
+    },
+    "System window tiling | Системная привязка окон" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System window tiling"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системная привязка окон"
+          }
+        }
+      }
+    },
     "System | Как в системе" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5505,6 +7953,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как в системе"
+          }
+        }
+      }
+    },
+    "System | Система" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Система"
           }
         }
       }
@@ -5545,6 +8011,78 @@
         }
       }
     },
+    "The scene returned invalid drawing commands. | Сцена вернула неверные команды рисования." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The scene returned invalid drawing commands."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сцена вернула неверные команды рисования."
+          }
+        }
+      }
+    },
+    "The selected start must be before the end of the clip. | Начало должно быть раньше конца клипа." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The selected start must be before the end of the clip."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начало должно быть раньше конца клипа."
+          }
+        }
+      }
+    },
+    "Theme, accent and highlight | Тема, акцент и выделение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theme, accent and highlight"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тема, акцент и выделение"
+          }
+        }
+      }
+    },
+    "These affect this macOS account. Review each change within 15 seconds. Some changes appear only when Finder or Dock next starts. | Настройки действуют на эту учётную запись macOS. На подтверждение есть 15 секунд. Часть изменений появится при следующем запуске Finder или Dock." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These affect this macOS account. Review each change within 15 seconds. Some changes appear only when Finder or Dock next starts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки действуют на эту учётную запись macOS. На подтверждение есть 15 секунд. Часть изменений появится при следующем запуске Finder или Dock."
+          }
+        }
+      }
+    },
     "Third Fifth | Третья пятая" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5577,6 +8115,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Три столбца"
+          }
+        }
+      }
+    },
+    "This Mac | Этот Mac" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот Mac"
           }
         }
       }
@@ -5667,6 +8223,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Упорядочить окна"
+          }
+        }
+      }
+    },
+    "Tile by dragging to edges | Привязка при перетаскивании к краям" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tile by dragging to edges"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Привязка при перетаскивании к краям"
+          }
+        }
+      }
+    },
+    "Tile with Option | Привязка с клавишей Option" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tile with Option"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Привязка с клавишей Option"
           }
         }
       }
@@ -5905,6 +8497,24 @@
         }
       }
     },
+    "Transparency and motion | Прозрачность и движение" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparency and motion"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прозрачность и движение"
+          }
+        }
+      }
+    },
     "Triggers, opening, raising and hiding apps are local. Enable them here after importing a layout or receiving a changed version from another Mac. | Триггеры, запуск, вывод на передний план и скрытие приложений действуют только на этом Mac. Включите их здесь после импорта или изменения раскладки на другом Mac." : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5923,6 +8533,24 @@
         }
       }
     },
+    "Trim | Фрагмент" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фрагмент"
+          }
+        }
+      }
+    },
     "Trust & restore all | Доверять и восстановить всё" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -5937,6 +8565,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Доверять и восстановить всё"
+          }
+        }
+      }
+    },
+    "Try for 15 seconds | Проба на 15 секунд" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try for 15 seconds"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проба на 15 секунд"
           }
         }
       }
@@ -5995,6 +8641,24 @@
         }
       }
     },
+    "Undo adjustments | Отменить изменения" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo adjustments"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить изменения"
+          }
+        }
+      }
+    },
     "Undo window move | Отменить перемещение" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -6009,6 +8673,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отменить перемещение"
+          }
+        }
+      }
+    },
+    "Undo | Отменить" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
           }
         }
       }
@@ -6211,6 +8893,24 @@
         }
       }
     },
+    "Video | Видео" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видео"
+          }
+        }
+      }
+    },
     "Visible strip | Видимый край окна" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -6225,6 +8925,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Видимый край окна"
+          }
+        }
+      }
+    },
+    "Volume | Громкость" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Громкость"
           }
         }
       }
@@ -6261,6 +8979,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выход из сна"
+          }
+        }
+      }
+    },
+    "Wallpaper options | Действия с обоями" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpaper options"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действия с обоями"
+          }
+        }
+      }
+    },
+    "Wallpaper preview | Предпросмотр обоев" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpaper preview"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предпросмотр обоев"
+          }
+        }
+      }
+    },
+    "Wallpapers | Обои" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpapers"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обои"
           }
         }
       }
@@ -6351,6 +9123,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Управление окнами приостановлено"
+          }
+        }
+      }
+    },
+    "Window controls | Управление окнами" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Window controls"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управление окнами"
           }
         }
       }
@@ -6567,6 +9357,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Привязка к краям включена и в macOS, и в Paneo. Оставьте её в одном месте: в разделе «Зоны привязки» или «Рабочий стол и Dock»."
+          }
+        }
+      }
+    },
+    "macOS did not accept all changes. Check the original values. | macOS не приняла все изменения. Проверьте исходные значения." : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS did not accept all changes. Check the original values."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не приняла все изменения. Проверьте исходные значения."
+          }
+        }
+      }
+    },
+    "macOS | macOS" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        }
+      }
+    },
+    "seconds | секунд" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seconds"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "секунд"
           }
         }
       }
