@@ -17,6 +17,8 @@ class TodoManager {
 
     /// Keeps the Todo layout in step with display changes for as long as the
     /// app runs. Starting it again is a no-op.
+    static func stopDisplayReflow() { displayChangeReflow = nil }
+
     static func startReflowOnDisplayChanges() {
         guard displayChangeReflow == nil else { return }
         displayChangeReflow = TodoDisplayChangeReflow()

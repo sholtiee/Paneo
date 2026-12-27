@@ -1,0 +1,50 @@
+name: Scene SDK
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scenes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Synthetic scene playback (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            configure: -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0
+            runner: .build/scenes/paneo_scene_runner
+          - os: windows-2022
+            configure: -G "Visual Studio 17 2022" -A x64
+            runner: .build/scenes/Release/paneo_scene_runner.exe
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Build and verify the offline kit
+        run: |
+          python script/package_scenes.py
+          python script/package_scenes.py --check
+          python -m zipfile -e dist/Paneo-Scenes-Starter-Kit.zip .build/kit
+      - name: Configure SDK from extracted sources
+        run: cmake -S .build/kit/Scenes -B .build/scenes -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DPANEO_BUILD_SCENE_RUNNER=ON ${{ matrix.configure }}
+      - name: Compile Release
+        run: cmake --build .build/scenes --config Release --parallel 4
+      - name: Check runtime, physics and package CLI
+        run: ctest --test-dir .build/scenes -C Release --output-on-failure
+      - name: Simulate an ultrawide desktop with a virtual pointer
+        run: python .build/kit/Scenes/check.py .build/kit/Scenes/Examples/Silk --runner ${{ matrix.runner }} --size 5120 1440 --fps 30 --frames 91 --cursor 2140 680 --pack .build/Silk.paneowallpaper

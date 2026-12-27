@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "com.paneo.silk",
+  "name": "Tidal silk",
+  "nameRu": "Шёлковые волны",
+  "description": "Spring-linked threads ripple in a changing current.",
+  "descriptionRu": "Связанные пружинами нити колышутся в переменном потоке.",
+  "entry": "scene.js",
+  "preview": "preview.png",
+  "parameters": [
+    {
+      "id": "tension",
+      "type": "number",
+      "label": "Tension",
+      "labelRu": "Натяжение",
+      "min": 20,
+      "max": 250,
+      "step": 5,
+      "default": 105
+    },
+    {
+      "id": "flow",
+      "type": "number",
+      "label": "Flow",
+      "labelRu": "Сила потока",
+      "min": 5,
+      "max": 130,
+      "step": 5,
+      "default": 65
+    },
+    {
+      "id": "top",
+      "type": "color",
+      "label": "Upper strands",
+      "labelRu": "Верхние нити",
+      "default": "#68FADE"
+    },
+    {
+      "id": "bottom",
+      "type": "color",
+      "label": "Lower strands",
+      "labelRu": "Нижние нити",
+      "default": "#B672FC"
+    },
+    {
+      "id": "cursor",
+      "type": "boolean",
+      "label": "React to pointer",
+      "labelRu": "Реагировать на курсор",
+      "default": true
+    }
+  ]
+}

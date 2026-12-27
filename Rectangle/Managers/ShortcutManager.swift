@@ -124,8 +124,17 @@ class ShortcutManager {
         subscribeAll(selector: #selector(windowActionTriggered))
     }
 
+    private var controlPaused = false
+
+    func setWindowControlPaused(_ paused: Bool) {
+        guard controlPaused != paused else { return }
+        controlPaused = paused
+        todoSessionStateChanged(!paused && sessionIsActive)
+        if paused { unbindShortcuts() } else { reloadFromDefaults() }
+    }
+
     public func bindShortcuts() {
-        guard sessionIsActive,
+        guard !controlPaused, sessionIsActive,
               !sessionRebindPending,
               !shortcutsSuspendedForRecording,
               !appDisabledProvider()
@@ -224,7 +233,7 @@ class ShortcutManager {
             self.sessionRebindPending = false
             self.unbindShortcuts()
             self.bindShortcuts()
-            self.todoSessionStateChanged(true)
+            self.todoSessionStateChanged(!self.controlPaused)
         }
     }
 
@@ -234,6 +243,7 @@ class ShortcutManager {
     }
 
     private func execute(_ originalParameters: ExecutionParameters) {
+        guard !controlPaused else { originalParameters.completion?(); return }
         var parameters = originalParameters
         // Snap previews use completion to dismiss after placement finishes. If this
         // method returns before handing off to WindowManager, finish that cleanup here.

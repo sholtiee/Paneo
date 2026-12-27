@@ -32,8 +32,10 @@ class TitleBarManager {
         }
     }
 
+    var paused = false { didSet { toggleListening() } }
+
     private func toggleListening() {
-        if WindowAction(rawValue: Defaults.doubleClickTitleBar.value - 1) != nil {
+        if !paused && WindowAction(rawValue: Defaults.doubleClickTitleBar.value - 1) != nil {
             if !eventMonitor.running { eventMonitor.start() }
         } else {
             tabButtonPress.stop()

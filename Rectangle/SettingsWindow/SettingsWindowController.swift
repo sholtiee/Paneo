@@ -4,10 +4,17 @@ import MASShortcut
 import Combine
 
 enum PaneSection: String, CaseIterable, Identifiable {
-    case desktop, layouts, commands, snap, gestures, stash, behavior, menu, general
+    case desktop, layouts, commands, wallpapers, profiles, system, snap, gestures, stash, behavior, menu, general, diagnostics
     var id: String { rawValue }
+    var needsWindows: Bool {
+        [.desktop,.layouts,.commands,.snap,.gestures,.stash,.behavior].contains(self)
+    }
     var name: String {
         switch self {
+        case .profiles: return paneText("Profiles","Профили")
+        case .wallpapers: return paneText("Wallpapers","Обои")
+        case .system: return paneText("System","Система")
+        case .diagnostics: return paneText("Diagnostics","Диагностика")
         case .desktop: return paneText("Displays","Дисплеи")
         case .layouts: return paneText("Layouts","Раскладки")
         case .commands: return paneText("Commands","Команды")
@@ -21,6 +28,10 @@ enum PaneSection: String, CaseIterable, Identifiable {
     }
     var icon: String {
         switch self {
+        case .profiles: return "square.stack.3d.up"
+        case .wallpapers: return "photo.on.rectangle.angled"
+        case .system: return "paintpalette"
+        case .diagnostics: return "waveform.path.ecg"
         case .desktop: return "display.2"
         case .layouts: return "square.grid.2x2"
         case .commands: return "command"
@@ -46,7 +57,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         w.toolbarStyle = .unified
         w.isReleasedWhenClosed = false
         w.title = "Paneo"
-        w.setContentSize(NSSize(width:1010,height:662))
+        w.setContentSize(NSSize(width:1100,height:744))
         w.contentMinSize = NSSize(width:830,height:530)
         w.center()
         w.setFrameAutosaveName("Paneo.Settings")
@@ -58,35 +69,52 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
 struct SettingsShell: View {
     @State private var page: PaneSection? = .desktop
+    @State private var expanded = true
+    @State private var search = ""
+    @ObservedObject private var wallpaper = WallpaperCoordinator.shared
     @State private var enabled = AXIsProcessTrusted()
     @State private var conflict = PaneoAccess.conflict()
     @State private var imported = false
     var body: some View {
         NavigationSplitView {
             List(selection:$page) {
-                Section(paneText("Workspace","Рабочее пространство")) {
-                    rows([.desktop,.layouts,.commands])
-                }
-                Section(paneText("Control","Управление")) {
-                    rows([.snap,.gestures,.stash,.behavior])
-                }
-                Section { rows([.menu,.general]) }
-            }
-            .listStyle(.sidebar).navigationSplitViewColumnWidth(min:181,ideal:212,max:270)
-            .safeAreaInset(edge:.bottom) {
-                HStack(spacing:8) {
-                    Image(nsImage:NSApp.applicationIconImage).resizable().frame(width:31,height:31)
-                    VStack(alignment:.leading,spacing:1) {
-                        Text("Paneo").font(.headline)
-                        Text(!enabled ? paneText("Needs access","Нужен доступ") : conflict ? paneText("Waiting for Rectangle","Ожидание Rectangle") : paneText("Active","Активно"))
-                            .font(.caption).foregroundStyle(.secondary)
+                if search.isEmpty {
+                    Section(paneText("Workspace","Рабочее пространство")) {
+                        rows([.desktop,.layouts,.commands])
                     }
-                    Spacer()
-                }.padding(.horizontal,13).padding(.bottom,12)
+                    Section(paneText("Personalization","Оформление")) {
+                        rows([.wallpapers,.profiles,.system])
+                    }
+                    Section(paneText("Window controls","Управление окнами"), isExpanded: $expanded) {
+                        rows([.snap,.gestures,.stash,.behavior])
+                    }
+                    Section(paneText("Application","Приложение")) { rows([.menu,.general,.diagnostics]) }
+                } else {
+                    rows(PaneSection.allCases.filter { $0.name.localizedCaseInsensitiveContains(search) })
+                }
+            }
+            .searchable(text: $search, placement: .sidebar, prompt: paneText("Find a section","Найти раздел"))
+            .listStyle(.sidebar).navigationSplitViewColumnWidth(min:192,ideal:222,max:272)
+            .safeAreaInset(edge:.bottom) {
+                if !wallpaper.library.targets.isEmpty {
+                    HStack(spacing: 10) {
+                        Image(systemName: "photo.on.rectangle").foregroundStyle(.secondary)
+                        VStack(alignment:.leading,spacing:2) {
+                            Text(PaneSection.wallpapers.name).font(.callout.weight(.medium))
+                            Text(playbackStatus)
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Button { wallpaper.togglePause() } label: {
+                            Image(systemName: wallpaper.paused ? "play.fill" : "pause.fill")
+                        }.buttonStyle(.borderless)
+                            .accessibilityLabel(wallpaper.paused ? paneText("Resume wallpapers","Включить обои") : paneText("Pause wallpapers","Приостановить обои"))
+                    }.padding(.horizontal,16).padding(.bottom,14)
+                }
             }
         } detail: {
             VStack(spacing:0) {
-                if !enabled || conflict {
+                if (page ?? .desktop).needsWindows && (!enabled || conflict) {
                     HStack(spacing:12) {
                         Image(systemName:!enabled ? "lock.open" : "exclamationmark.triangle")
                             .font(.title3).foregroundStyle(.orange)
@@ -102,9 +130,11 @@ struct SettingsShell: View {
             }
             .navigationTitle((page ?? .desktop).name)
             .toolbar {
-                ToolbarItem {
-                    Button { page = .commands } label: { Label(paneText("Commands","Команды"),systemImage:"keyboard") }
-                        .help(paneText("Keyboard shortcuts","Сочетания клавиш"))
+                if (page ?? .desktop).needsWindows {
+                    ToolbarItem {
+                        Button { page = .commands } label: { Label(paneText("Commands","Команды"),systemImage:"keyboard") }
+                            .help(paneText("Keyboard shortcuts","Сочетания клавиш"))
+                    }
                 }
             }
         }
@@ -113,8 +143,23 @@ struct SettingsShell: View {
         }
         .onReceive(NotificationCenter.default.publisher(for:.configImported)) { _ in imported.toggle() }
         .onReceive(NotificationCenter.default.publisher(for:.paneoSection)) { n in
-            if let p = n.object as? PaneSection { page = p }
+            if let p = n.object as? PaneSection { search = ""; expanded = true; page = p }
         }
+    }
+
+    private var playbackStatus: String {
+        if wallpaper.paused { return paneText("Paused","Пауза") }
+        if wallpaper.current.isEmpty {
+            if !wallpaper.error.isEmpty { return paneText("Playback error","Ошибка воспроизведения") }
+            let ids = Set(wallpaper.displays.map(\.id))
+            if wallpaper.library.targets.allSatisfy({ ids.isDisjoint(with:$0.displays) }) {
+                return paneText("Display disconnected","Экран отключён")
+            }
+            return paneText("Loading…","Загрузка…")
+        }
+        let statuses = wallpaper.current.keys.compactMap { wallpaper.reasons[$0] }
+        if statuses.count == wallpaper.current.count, let reason = statuses.first { return reason }
+        return paneText("Active","Активно")
     }
 
     private func rows(_ values:[PaneSection]) -> some View {
@@ -122,6 +167,10 @@ struct SettingsShell: View {
     }
     @ViewBuilder private var content: some View {
         switch page ?? .desktop {
+        case .wallpapers: WallpapersView()
+        case .profiles: ProfilesView()
+        case .system: SystemSettingsView()
+        case .diagnostics: DiagnosticsView(enabled: enabled, conflict: conflict)
         case .desktop: DisplaySettings(page:$page,enabled:enabled && !conflict)
         case .layouts: WorkspacesView()
         case .commands: CommandsView()

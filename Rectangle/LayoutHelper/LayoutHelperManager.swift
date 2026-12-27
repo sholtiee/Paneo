@@ -16,7 +16,7 @@ final class LayoutHelperManager {
     static func cancelSession() { instance?.cancel() }
 
     static var enabled: Bool {
-        Defaults.layoutHelper.userEnabled && !(StageUtil.stageCapable && StageUtil.stageEnabled)
+        !paused && Defaults.layoutHelper.userEnabled && !(StageUtil.stageCapable && StageUtil.stageEnabled)
     }
 
     private struct PendingSnap {
@@ -94,12 +94,19 @@ final class LayoutHelperManager {
         return false
     }
 
+    private static var paused = false
+
+    static func setPaused(_ value: Bool) {
+        paused = value
+        refreshMonitoring()
+    }
+
     static func refreshMonitoring() {
         (Defaults.layoutHelper.userEnabled ? shared : instance)?.updateMonitoring()
     }
 
     private func updateMonitoring() {
-        if Defaults.layoutHelper.userEnabled {
+        if !Self.paused && Defaults.layoutHelper.userEnabled {
             if !monitoring { startMonitoring() }
         } else if monitoring {
             monitoring = false

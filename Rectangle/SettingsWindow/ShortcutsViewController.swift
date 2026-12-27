@@ -200,7 +200,7 @@ final class ShortcutActionCellView: NSTableCellView {
 
         if let config = Self.actionButtonConfigs[action] {
             self.currentConfig = config
-            popoverButton.image = NSImage(systemSymbolName: config.iconName, accessibilityDescription: "Information")
+            popoverButton.image = NSImage(systemSymbolName: config.iconName, accessibilityDescription: String(localized: "Information"))
             popoverButton.contentView = config.view
             popoverButton.isHidden = false
         } else {

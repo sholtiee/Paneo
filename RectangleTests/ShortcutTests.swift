@@ -172,6 +172,20 @@ class ShortcutManagerSessionTests: XCTestCase {
         )
     }
 
+    func testWindowControlPauseSurvivesActivationAndPreferencesUntilResume() {
+        let harness = makeHarness()
+        resignSession(harness)
+        activateSession(harness)
+        harness.manager.setWindowControlPaused(true)
+        harness.scheduler.runNext()
+        harness.manager.reloadFromDefaults()
+        XCTAssertTrue(harness.bindingStore.boundKeys.isEmpty)
+        XCTAssertEqual(harness.todoSessionStates.value.last, false)
+        harness.manager.setWindowControlPaused(false)
+        XCTAssertEqual(harness.bindingStore.boundKeys, [WindowAction.leftHalf.name])
+        XCTAssertEqual(harness.todoSessionStates.value.last, true)
+    }
+
     func testActiveSessionResignThenDelayedActivationRestoresBindings() {
         let harness = makeHarness()
         let expectedKeys: Set<String> = [WindowAction.leftHalf.name]

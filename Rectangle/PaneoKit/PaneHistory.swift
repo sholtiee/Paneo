@@ -1,7 +1,7 @@
 import Cocoa
 
 func paneText(_ en: String, _ ru: String) -> String {
-    (Bundle.main.preferredLocalizations.first ?? Locale.preferredLanguages.first ?? "en").hasPrefix("ru") ? ru : en
+    PaneoLanguage.text(en, ru)
 }
 
 /// Coordinates here (as for AX) are global, top-left, in points. Keep the title

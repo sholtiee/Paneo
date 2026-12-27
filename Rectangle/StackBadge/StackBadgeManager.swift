@@ -156,8 +156,10 @@ class StackBadgeManager {
         return AppShortcutConflict.conflict(for: shortcut, ignoringDefaultsKey: toggleDefaultsKey) == nil
     }
 
+    var paused = false { didSet { toggleListening() } }
+
     private func toggleListening() {
-        if Defaults.stackBadge.userEnabled {
+        if !paused && Defaults.stackBadge.userEnabled {
             guard timer == nil else { return }
             let timer = Timer(timeInterval: Self.tickInterval, repeats: true) { [weak self] _ in
                 self?.tick()

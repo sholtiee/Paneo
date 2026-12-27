@@ -51,15 +51,38 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         conflict = otherRunning
         if changed { NotificationCenter.default.post(name:.paneoStatus,object:nil) }
         if !waitingForAccess && (!trusted || otherRunning) {
+            waitingForAccess = true
             PaneCommands.shared.stop()
-            shortcutManager?.unbindShortcuts()
-            // Clean process shutdown also disposes the inherited event monitors.
-            NSApp.terminate(nil)
+            WindowAnimator.shared.cancel()
+            MapPanel.shared.dismiss()
+            shortcutManager?.setWindowControlPaused(true)
+            applicationToggle?.paused = true
+            snappingManager?.paused = true
+            greenButtonManager?.paused = true
+            titleBarManager?.paused = true
+            stackBadgeManager?.paused = true
+            newWindowActionManager = nil
+            LayoutHelperManager.setPaused(true)
+            TodoManager.stopDisplayReflow()
+            statusItem.statusMenu = unauthorizedMenu
             return
         }
         guard trusted, !otherRunning, waitingForAccess else { return }
         waitingForAccess = false
-        accessibilityTrusted()
+        if let shortcutManager {
+            applicationToggle.paused = false
+            applicationToggle.reloadFromDefaults()
+            shortcutManager.setWindowControlPaused(false)
+            snappingManager.paused = false
+            greenButtonManager.paused = false
+            titleBarManager.paused = false
+            stackBadgeManager.paused = false
+            newWindowActionManager = NewWindowActionManager()
+            LayoutHelperManager.setPaused(false)
+            TodoManager.startReflowOnDisplayChanges()
+        } else {
+            accessibilityTrusted()
+        }
         PaneCommands.shared.start()
         self.statusItem.statusMenu = mainStatusMenu
         NotificationCenter.default.post(name:.paneoStatus,object:nil)
@@ -68,6 +91,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         checkTimer?.invalidate()
         PaneCommands.shared.stop()
         MapPanel.shared.dismiss()
+        AppearanceProfiles.shared.stop()
+        WallpaperCoordinator.shared.stop()
+        DesktopSettingsStore.shared.cancel()
     }
     func applicationDidChangeScreenParameters(_ notification: Notification) {
         let oldCount = previousScreens
@@ -85,6 +111,47 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor @objc func runPinned(_ sender:NSMenuItem) {
         guard let item = sender.representedObject as? PaneCommand else { return }
         PaneCommands.shared.run(item)
+    }
+
+    @MainActor @objc private func openWallpapers() {
+        openPreferences(self)
+        DispatchQueue.main.async { Notification.Name.paneoSection.post(object: PaneSection.wallpapers) }
+    }
+    @MainActor @objc private func useProfile(_ sender: NSMenuItem) {
+        if let id = sender.representedObject as? UUID { AppearanceProfiles.shared.apply(id) }
+    }
+    @MainActor @objc private func pauseWallpapers() { WallpaperCoordinator.shared.togglePause() }
+    @MainActor @objc private func restoreWallpaper() { WallpaperCoordinator.shared.clearAll() }
+
+    @MainActor private func addWallpaperItems(_ menu: NSMenu) {
+        for old in menu.items.filter({ $0.tag == 7106 }) { menu.removeItem(old) }
+        let service = WallpaperCoordinator.shared
+        let group = NSMenuItem(title: PaneSection.wallpapers.name, action: nil, keyEquivalent: "")
+        group.tag = 7106
+        group.image = NSImage(systemSymbolName: PaneSection.wallpapers.icon, accessibilityDescription: nil)
+        let submenu = NSMenu(title: group.title)
+        func add(_ name: String, _ action: Selector) {
+            submenu.addItem(withTitle:name,action:action,keyEquivalent:"").target = self
+        }
+        add(paneText("Choose wallpaper…","Выбрать обои…"),#selector(openWallpapers))
+        if !service.library.targets.isEmpty {
+            add(service.paused ? paneText("Resume","Продолжить") : paneText("Pause","Приостановить"),#selector(pauseWallpapers))
+            add(paneText("Restore original background","Вернуть прежний фон"),#selector(restoreWallpaper))
+        }
+        let profiles = AppearanceProfiles.shared.profiles
+        if !profiles.isEmpty {
+            let item = NSMenuItem(title: PaneSection.profiles.name, action: nil, keyEquivalent: "")
+            let choices = NSMenu(title: item.title)
+            for profile in profiles {
+                let action = choices.addItem(withTitle: profile.title, action: #selector(useProfile(_:)), keyEquivalent: "")
+                action.target = self
+                action.representedObject = profile.id
+            }
+            item.submenu = choices
+            submenu.addItem(item)
+        }
+        group.submenu = submenu
+        menu.insertItem(group,at:min(1,menu.numberOfItems))
     }
 
     @MainActor private func addPaneoItems(_ menu:NSMenu) {
@@ -126,11 +193,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         guard NSClassFromString("XCTestCase") == nil, ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--paneo-preview") {
+            startDesktopPreview()
+            return
+        }
+        #endif
+        DesktopSettingsStore.shared.start()
+        WallpaperCoordinator.shared.start()
+        AppearanceProfiles.shared.start()
         Defaults.loadFromSupportDir()
         migrateShowEighthsInMenu()
 
         checkVersion()
         mainStatusMenu.delegate = self
+        unauthorizedMenu.delegate = self
         statusItem.refreshVisibility()
         checkLaunchOnLogin()
 
@@ -175,7 +252,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         })
 
         Notification.Name.todoMenuToggled.onPost(using: { _ in
-            self.initializeTodo(false)
+            if !self.waitingForAccess { self.initializeTodo(false) }
         })
 
         prevActiveAppObservation = NSWorkspace.shared.observe(\.frontmostApplication, options: .old) { workspace, change in
@@ -237,7 +314,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func reloadWindowManagementAfterImport() {
         // Preferences can import before Accessibility is granted. The managers
         // will read those settings when accessibilityTrusted() creates them.
-        guard let applicationToggle, let shortcutManager, let snappingManager else { return }
+        guard !waitingForAccess, let applicationToggle, let shortcutManager, let snappingManager else { return }
         applicationToggle.reloadFromDefaults()
         shortcutManager.reloadFromDefaults()
         snappingManager.reloadFromDefaults()
@@ -322,6 +399,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: NSMenuDelegate {
 
     @MainActor func menuWillOpen(_ menu: NSMenu) {
+        if menu == unauthorizedMenu {
+            addWallpaperItems(menu)
+            return
+        }
         if menu != mainStatusMenu {
             updateWindowActionMenuItems(menu: menu)
             updateTodoModeMenuItems(menu: menu)
@@ -330,6 +411,7 @@ extension AppDelegate: NSMenuDelegate {
 
         PaneMenuOptions.shared.restore()
         addPaneoItems(menu)
+        addWallpaperItems(menu)
         let appNotAllowed = AppControlAccess.frontmostAppNotAllowed()
         appNotAllowedMenuItem.representedObject = appNotAllowed
         appNotAllowedMenuItem.isHidden = appNotAllowed == nil

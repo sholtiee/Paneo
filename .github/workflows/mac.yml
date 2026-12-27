@@ -2,7 +2,7 @@ name: macOS
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
   pull_request:
   workflow_dispatch:
 
@@ -23,10 +23,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Check action and preference catalogs
-        run: python3 script/refresh_matrix.py --check
+        run: |
+          python3 script/refresh_matrix.py --check
+          python3 script/localization.py --check
       - name: Show selected Xcode
         run: |
-          echo "DEVELOPER_DIR=$(xcode-select -p)" >> "$GITHUB_ENV"
+          export DEVELOPER_DIR=/Applications/Xcode_27.3.app/Contents/Developer
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
           xcodebuild -version
       - name: Run Paneo XCTest suite
         run: ./script/test.sh
