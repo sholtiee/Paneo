@@ -190,7 +190,9 @@ private struct ProfileSettings: View {
             } header: { Text(paneText("Appearance", "Оформление")) }
 
             Section {
-                LabeledContent(paneText("Keyboard shortcut", "Сочетание клавиш")) {
+                HStack {
+                    Text(paneText("Keyboard shortcut", "Сочетание клавиш"))
+                    Spacer()
                     MASShortcutViewRepresentable(defaultsKey: profile.shortcutKey,
                         validator: AppShortcutValidator(defaultsKey: profile.shortcutKey), recordingObserver: recording)
                         .frame(width: 158, height: 24)

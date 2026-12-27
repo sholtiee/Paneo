@@ -161,6 +161,7 @@ final class WallpaperCoordinator: ObservableObject {
     func remove(_ id: UUID) {
         guard !library.targets.contains(where: { $0.playlist.contains(id) }) else { return }
         library.items.removeAll(where: { $0.id == id && !$0.example })
+        Task { await SceneHistory.shared.forget(id) }
         save()
     }
 

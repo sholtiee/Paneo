@@ -15,6 +15,8 @@ struct WallpapersView: View {
     @State private var previewError = ""
     @State private var previewPaused = false
     @State private var revision = 0
+    @State private var restoring: WallpaperItem?
+    @State private var backup: URL?
     @State private var notice = ""
     @State private var playlist = WallpaperTarget(displays: [], playlist: [])
 
@@ -53,22 +55,33 @@ struct WallpapersView: View {
         VStack(spacing: 0) {
             destinations
             Divider()
-            HStack(spacing: 0) {
-                collection.frame(minWidth: 162, idealWidth: 214, maxWidth: 240)
-                Divider()
-                if let item { inspector(item) }
-                else {
-                    ContentUnavailableView {
-                        Label(paneText("Wallpapers", "Обои"), systemImage: "photo.on.rectangle")
-                    } description: {
-                        Text(paneText("Add a movie, GIF or scene.", "Добавьте видео, GIF или сцену."))
-                    } actions: {
-                        Button(paneText("Add…", "Добавить…")) { add(WallpaperFiles.choose()) }
+            GeometryReader { area in
+                HStack(spacing: 0) {
+                    collection.frame(width: min(240, max(174, area.size.width * 0.31)))
+                    Divider()
+                    if let item { inspector(item, previewHeight: min(208, max(108, area.size.height * 0.34))) }
+                    else {
+                        ContentUnavailableView {
+                            Label(paneText("Wallpapers", "Обои"), systemImage: "photo.on.rectangle")
+                        } description: {
+                            Text(paneText("Add a movie, GIF or scene.", "Добавьте видео, GIF или сцену."))
+                        } actions: {
+                            Button(paneText("Add…", "Добавить…")) { add(WallpaperFiles.choose()) }
+                        }
                     }
                 }
             }
             Divider()
             actions
+        }
+        .alert(paneText("Restore the last working version?", "Вернуть рабочую версию?"),
+               isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }),
+               presenting: restoring) { source in
+            Button(paneText("Restore", "Восстановить"), role: .destructive) { restore(source) }
+            Button(paneText("Cancel", "Отмена"), role: .cancel) {}
+        } message: { source in
+            Text(paneText("The script, manifest and poster will be replaced. A backup will be kept.",
+                          "Скрипт, манифест и постер будут заменены. Сохраним резервную копию.") + "\n" + source.url.path)
         }
         .dropDestination(for: URL.self) { urls, _ in add(urls); return !urls.isEmpty }
         .onAppear {
@@ -157,7 +170,7 @@ struct WallpapersView: View {
                 HStack(spacing: 8) {
                     WallpaperPoster(item: source)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(source.title).lineLimit(1).help(source.title)
+                        Text(source.title).lineLimit(2).help(source.title)
                         HStack(spacing: 4) {
                             if source.favorite { Image(systemName: "star.fill") }
                             Text(source.kind.title)
@@ -186,6 +199,7 @@ struct WallpapersView: View {
             if !item.example {
                 Button(paneText("Edit script", "Открыть скрипт в редакторе")) { perform { try WallpaperFiles.edit(item) } }
                 Button(paneText("Edit manifest", "Открыть манифест")) { perform { try WallpaperFiles.edit(item, file: "manifest.json") } }
+                Button(paneText("Restore working version…", "Вернуть рабочую версию…")) { restoring = item }
             }
         }
         Button(paneText("Show in Finder", "Показать в Finder")) { NSWorkspace.shared.activateFileViewerSelecting([item.url]) }
@@ -195,7 +209,7 @@ struct WallpapersView: View {
         }
     }
 
-    private func inspector(_ item: WallpaperItem) -> some View {
+    private func inspector(_ item: WallpaperItem, previewHeight: CGFloat) -> some View {
         Form {
             Section {
                 if screenIDs.count > 1 {
@@ -204,8 +218,12 @@ struct WallpapersView: View {
                         Text(paneText("Panorama", "Панорама")).tag(WallpaperMode.panorama)
                     }.pickerStyle(.segmented).labelsHidden()
                 }
-                WallpaperPreview(item: item, canvas: canvas, revision: revision, paused: previewPaused) { previewError = $0 }
-                    .aspectRatio(canvas.width / canvas.height, contentMode: .fit).frame(maxHeight: 208)
+                WallpaperPreview(item: item, canvas: canvas, revision: revision, paused: previewPaused, reloaded: {
+                    guard selection == item.id else { return }
+                    notice = paneText("Preview reloaded. Apply to update the desktop.", "Просмотр обновлён. Нажмите «Применить», чтобы изменить фон.")
+                    reload()
+                }) { previewError = $0 }
+                    .aspectRatio(canvas.width / canvas.height, contentMode: .fit).frame(maxHeight: previewHeight)
                     .overlay { if plan.mode == .panorama { PanoramaOverlay(plan: plan) } }
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     .accessibilityLabel(paneText("Wallpaper preview", "Предпросмотр обоев"))
@@ -226,7 +244,11 @@ struct WallpapersView: View {
                         .foregroundStyle(.orange).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                     HStack {
                         Button(paneText("Reload", "Перезагрузить")) { reload() }
-                        Button(paneText("Undo adjustments", "Отменить изменения")) { loadSelection() }
+                        if item.kind == .scene && !item.example {
+                            Button(paneText("Restore code…", "Вернуть код…")) { restoring = item }
+                        } else {
+                            Button(paneText("Undo adjustments", "Отменить изменения")) { loadSelection() }
+                        }
                     }
                 }
             }
@@ -243,7 +265,10 @@ struct WallpapersView: View {
         HStack(spacing: 10) {
             if !service.error.isEmpty || !notice.isEmpty {
                 Text(service.error.isEmpty ? notice : service.error).font(.callout).lineLimit(3).textSelection(.enabled)
-                Button { service.error = ""; notice = "" } label: { Image(systemName: "xmark.circle.fill") }
+                if let backup {
+                    Button(paneText("Show backup", "Показать копию")) { NSWorkspace.shared.open(backup) }
+                }
+                Button { service.error = ""; notice = ""; backup = nil } label: { Image(systemName: "xmark.circle.fill") }
                     .buttonStyle(.plain).help(paneText("Dismiss", "Закрыть"))
             } else if let target = active, let id = service.current[target.id],
                       let source = service.library.items.first(where: { $0.id == id }) {
@@ -295,6 +320,16 @@ struct WallpapersView: View {
         manifest = nil
         if let item, item.kind == .scene { manifest = try? ScenePackage(item.url).manifest }
         revision += 1
+    }
+
+    private func restore(_ source: WallpaperItem) {
+        Task {
+            do {
+                backup = try await SceneHistory.shared.restore(source)
+                notice = paneText("Working version restored.", "Рабочая версия восстановлена.")
+                if selection == source.id { reload() }
+            } catch { service.error = error.localizedDescription }
+        }
     }
 
     private func perform(_ action: () throws -> Void) {
