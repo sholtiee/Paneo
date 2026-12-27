@@ -35,8 +35,13 @@ Use one instance per playback group. A single serial executor calls
 `paneo_scene_error`, and calls `paneo_scene_frame` once per logical frame.
 Use monotonic elapsed seconds excluding pauses. First call and gaps over
 250 ms produce a zero delta. Convert cursor input into logical scene
-coordinates first. Recreate for a new scene, settings or changed world
-geometry. Copy the frame before the next call, render the same snapshot
+coordinates first. Recreate for new source. To preserve simulation state
+when changing controls, pass the complete validated settings object to
+`paneo_scene_set_parameters`. It returns 1 for success and 0 for terminal
+failure. Multiple replacements before a frame coalesce into the last one.
+Changing the viewport triggers the resize hook. Recreating for settings or
+size changes also works, but resets the simulation. Copy the frame before
+the next call, render the same snapshot
 on every surface and destroy the instance on shutdown or failure.
 
 Pass UTF-8 JS source (≤512 KiB) and a JSON object (≤64 KiB, defaults
@@ -60,6 +65,26 @@ memory cap. JS heap (32 MiB), JS stack (192 KiB) and cooperative time limits
 (150 ms setup, 50 ms per frame) are backstops, not hard process limits.
 No QuickJS libc bindings, module loader or browser APIs are installed.
 Never pass executable code through the parameter object.
+
+## Lifecycle
+
+The original `frame(state)` contract stays available. Alternatively export a
+global `render(state)` and optional handlers as shown by [Template](Template).
+In order: `init(state)` once, `resize(width,height,state)` initially and as
+needed, `onSettingsChanged(params,state)` initially and after a replacement,
+zero or more `update(dt,state)` calls, then `render(state)`. The update clock
+starts at zero and increments by 1/120 s; in update, state.time reflects
+that clock, while render receives the host's elapsed time. state.tick counts
+simulation ticks. All substeps use the latest pointer sample. Physics steps
+once per update (explicitly or automatically), with read-only access from
+render. Optional `dispose()` runs on normal destruction of a healthy,
+started scene with a cooperative 15 ms budget; keep the external watchdog
+in force until destruction completes. Disposal is not promised on failure
+or process termination.
+
+Both modes can call `linearGradient` (two RGB colors, 2–128 bands) and
+`pixelImage` (up to 64 × 64 RGB or transparent cells). Both emit the existing
+rect primitives. The original size and command limits apply to their output.
 
 ## Physics and reproducibility
 
@@ -111,6 +136,7 @@ If previously disabled, configure with
 ```sh
 python3 Scenes/check.py Scenes/Template
 python3 Scenes/check.py Scenes/Examples/Orbits --runner .build/scenes/paneo_scene_runner --frames 121 --frame
+python3 Scenes/check.py Scenes/Template --runner .build/scenes/paneo_scene_runner --resize 800 600 --change '{"speed":1.5}'
 python3 Scenes/check.py Scenes/Template --pack .build/template.paneowallpaper
 ```
 

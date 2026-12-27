@@ -9,8 +9,12 @@ static JSValue simulate(JSContext *ctx, JSValueConst, int argc, JSValueConst *ar
     auto &s = *static_cast<PaneoScene *>(JS_GetContextOpaque(ctx));
     auto &world = s.world;
     constexpr int arities[] = {12, 8, 5, 1, 0, 0};
-    if (!s.drawing || argc != arities[method])
-        return JS_ThrowTypeError(ctx, "Call physics methods inside frame with the documented arguments");
+    const bool mayMutate = s.phase == Frame || s.phase == Init || s.phase == Resize ||
+                           s.phase == Settings || s.phase == Update;
+    if (argc != arities[method] || (!mayMutate && !(s.phase == Render && method == Read)))
+        return JS_ThrowTypeError(ctx, "Invalid physics call; render can only read the world");
+    if (method == Advance && s.phase != Frame && s.phase != Update)
+        return JS_ThrowTypeError(ctx, "Only frame or update can advance physics");
     double v[12] = {};
     for (int i = 0; i < argc; ++i) {
         const bool boolean = (method == Configure && (i == 6 || i == 7)) || (method == Add && i == 6);
@@ -50,7 +54,7 @@ static JSValue simulate(JSContext *ctx, JSValueConst, int argc, JSValueConst *ar
         return JS_EXCEPTION;
     }
     case Advance:
-        if (s.stepped) return JS_ThrowTypeError(ctx, "Call physics.advance once per frame");
+        if (s.stepped) return JS_ThrowTypeError(ctx, "Call physics.advance once per frame or update");
         s.stepped = true;
         if (!world.advance(s.elapsed, s.viewport)) {
             s.fail(world.error());
