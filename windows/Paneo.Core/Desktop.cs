@@ -86,6 +86,34 @@ public sealed class DesktopPlan
     }
 }
 
+// The media engine may report the first 'playing' state before an asynchronous
+// decoder fault arrives. Keep the prior distinct plan until the next real switch.
+public sealed class PlaybackRecovery
+{
+    readonly Settings state;
+    bool fallingBack;
+    public PlaybackRecovery(Settings settings) => state = settings;
+    public void Begin() => fallingBack = false;
+
+    public void Accept(DesktopPlan plan)
+    {
+        if (plan == null || Files.Json(plan) == Files.Json(state.LastGood)) return;
+        state.Previous = fallingBack ? null : state.LastGood;
+        state.LastGood = Files.Copy(plan);
+    }
+
+    public DesktopPlan Recover(DesktopPlan failed)
+    {
+        if (fallingBack) return null;
+        fallingBack = true;
+        var fallback = Files.Json(failed) == Files.Json(state.LastGood) ? state.Previous : state.LastGood;
+        if (fallback == null) return null;
+        state.LastGood = Files.Copy(fallback);
+        state.Previous = null;
+        return Files.Copy(fallback);
+    }
+}
+
 public sealed class Profile
 {
     public string Id = Guid.NewGuid().ToString("N"), Name, NameRu, Schedule, Monitor, Layout;
@@ -100,7 +128,7 @@ public sealed partial class Settings
 {
     public bool ExamplesInstalled, Paused;
     public List<Media> Library = new List<Media>();
-    public DesktopPlan Desktop = new DesktopPlan(), LastGood;
+    public DesktopPlan Desktop = new DesktopPlan(), LastGood, Previous;
     public List<Profile> Profiles = new List<Profile>
     {
         new Profile { Name = "Work", NameRu = "Работа" }, new Profile { Name = "Relax", NameRu = "Отдых" },

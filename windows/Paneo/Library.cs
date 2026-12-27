@@ -109,6 +109,7 @@ internal sealed partial class Shell
                 var title = Label(item.Title(state.Russian), 14, true);
                 title.TextTrimming = TextTrimming.CharacterEllipsis;
                 title.TextWrapping = TextWrapping.NoWrap; title.MaxWidth = 176;
+                Named(tile, item.Title(state.Russian));
                 tile.Content = Col(new Border { Background = Solid("#DBE6F6"), Child = image }, title,
                     Label((item.Favorite ? "★   " : "") + (item.Type == "scene" ? "JavaScript" : item.Type == "gif" ? "GIF" : L("Video", "Видео")), 12));
                 tile.Background = Brushes.White; tile.Margin = new Thickness(0, 0, 10, 10); tile.ToolTip = item.Path;
@@ -143,6 +144,7 @@ internal sealed partial class Shell
             Notify(L("First remove this item from displays, active wallpaper and profiles.", "Сначала уберите обои из групп мониторов, активного фона и профилей."));
             return;
         }
+        if (Used(state.Previous)) state.Previous = null;
         state.Library.Remove(item); selectedMedia = state.Library.FirstOrDefault()?.Id;
         Save(); Navigate(libraryIndex);
     }

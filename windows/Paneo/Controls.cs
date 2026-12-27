@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Automation;
 using System.Windows.Media;
 
 namespace Paneo;
@@ -13,9 +14,25 @@ internal sealed partial class Shell
     static TextBlock Label(string text, double size = 14, bool bold = false) => new TextBlock {
         Text = text, FontSize = size, FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal,
         Margin = new Thickness(3, 4, 3, 6), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+    static T Named<T>(T element, string name) where T : UIElement
+    {
+        AutomationProperties.SetName(element, name);
+        return element;
+    }
     static T Children<T>(T panel, params UIElement[] elements) where T : Panel
     {
-        foreach (var e in elements) if (e != null) panel.Children.Add(e);
+        TextBlock label = null;
+        foreach (var e in elements)
+        {
+            if (e == null) continue;
+            if (e is TextBlock heading) label = heading;
+            if (label != null && (e is TextBox || e is ComboBox || e is Slider))
+            {
+                if (string.IsNullOrEmpty(AutomationProperties.GetName(e))) AutomationProperties.SetLabeledBy(e, label);
+                label = null;
+            }
+            panel.Children.Add(e);
+        }
         return panel;
     }
     static StackPanel Row(params UIElement[] elements) => Children(new StackPanel { Orientation = Orientation.Horizontal }, elements);

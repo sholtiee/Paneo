@@ -99,6 +99,17 @@ partial class Tests
             playlist.Next(random);
             Check(previous != playlist.Selected, "Shuffle avoids immediate repeat");
         }
+        var recovery = new PlaybackRecovery(settings);
+        recovery.Begin();
+        var initial = settings.Desktop.Freeze(settings.Library);
+        recovery.Accept(initial);
+        recovery.Begin();
+        recovery.Accept(plan);
+        recovery.Accept(plan);
+        Check(recovery.Recover(plan).Groups[0].Selected == media.Id, "Decoder failure after playing restores prior plan");
+        Check(recovery.Recover(initial) == null, "A failed fallback never loops");
+        recovery.Begin();
+        Check(recovery.Recover(plan).Groups[0].Selected == media.Id, "Immediate failure leaves active plan intact");
         var profile = new Profile { Schedule = "17:32" };
         Check(profile.MatchesTime(new DateTime(2026, 12, 27, 17, 32, 45)) && !profile.MatchesTime(new DateTime(2026, 12, 27, 17, 33, 00)), "Daily schedule");
         var examples = Path.Combine("Scenes", "Examples");

@@ -57,7 +57,8 @@ internal sealed partial class Shell : Window
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
         FontSize = 14; Background = Surface; Foreground = Ink;
         var grid = new DockPanel();
-        var side = new Border { Width = 204, Background = Solid("#E8EFF8"), Child = menu, Padding = new Thickness(14) };
+        var side = new Border { Width = 213, Background = Solid("#E8EFF8"), Padding = new Thickness(14),
+            Child = new ScrollViewer { Content = menu, VerticalScrollBarVisibility = ScrollBarVisibility.Auto } };
         DockPanel.SetDock(side, Dock.Left);
         grid.Children.Add(side);
         DockPanel.SetDock(notice, Dock.Bottom);
@@ -94,7 +95,11 @@ internal sealed partial class Shell : Window
         if (exiting) return;
         exiting = true;
         timer.Stop();
-        try { StopDesktop(); StopPersonalization(); StopWindows(); Save(); }
+        try
+        {
+            try { StopPersonalization(); }
+            finally { StopWindows(); StopDesktop(); Save(); }
+        }
         finally { tray.Visible = false; tray.Dispose(); Application.Current.Shutdown(); }
     }
 
@@ -125,6 +130,7 @@ internal sealed partial class Shell : Window
         {
             int target = i;
             var b = Btn("", () => Navigate(target), current == target);
+            Named(b, pages[i].name);
             b.Content = Row(new TextBlock { FontFamily = new FontFamily("Segoe MDL2 Assets"), Text = pages[i].icon, Margin = new Thickness(0, 3, 10, 0) },
                 new TextBlock { Text = pages[i].name });
             b.HorizontalContentAlignment = HorizontalAlignment.Left;

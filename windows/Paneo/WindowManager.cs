@@ -39,29 +39,31 @@ internal sealed partial class Shell
         shortcuts.Clear();
     }
 
-    string Register()
+    string Register(string required = null)
     {
         StopWindows();
-        var failed = new List<string>();
+        var failed = new Dictionary<string, string>();
+        var attempts = new HashSet<(uint modifiers, uint key)>();
         int id = 100;
-        foreach (var entry in state.Hotkeys)
+        foreach (var entry in state.Hotkeys.OrderBy(e => e.Key == required))
         {
             try
             {
                 var gesture = (KeyGesture)new KeyGestureConverter().ConvertFromInvariantString(entry.Value);
-                if (gesture.Modifiers != ModifierKeys.None &&
-                    Windows.RegisterHotKey(messageWindow, ++id, (uint)gesture.Modifiers | 0x4000, (uint)KeyInterop.VirtualKeyFromKey(gesture.Key)))
+                uint mods = (uint)gesture.Modifiers, key = (uint)KeyInterop.VirtualKeyFromKey(gesture.Key);
+                if (mods != 0 && key != 0 && attempts.Add((mods, key)) &&
+                    Windows.RegisterHotKey(messageWindow, ++id, mods | 0x4000, key))
                 {
                     shortcuts[id] = entry.Key;
                     continue;
                 }
             }
             catch (Exception ex) when (ex is NotSupportedException || ex is ArgumentException || ex is FormatException) { }
-            failed.Add(entry.Value);
+            failed.Add(entry.Key, entry.Value);
         }
-        var result = failed.Count == 0 ? "" : L("Unavailable: ", "Недоступны: ") + string.Join(", ", failed);
+        var result = failed.Count == 0 ? "" : L("Unavailable: ", "Недоступны: ") + string.Join(", ", failed.Values);
         Notify(result);
-        return result;
+        return required == null || failed.ContainsKey(required) ? result : "";
     }
 
     IntPtr OnMessage(IntPtr hwnd, int message, IntPtr wparam, IntPtr lparam, ref bool handled)
@@ -97,9 +99,16 @@ internal sealed partial class Shell
     static Item Target(Item item, Box bounds, bool maximize = false) =>
         new Item { Handle = item.Handle, Pid = item.Pid, Bounds = bounds, Maximized = maximize };
 
+    static Item Reachable(Item saved)
+    {
+        if (Screen.AllScreens.Any(s => Windows.Area(s).Overlap(saved.Bounds) > 0)) return saved;
+        return Target(saved, saved.Bounds.Fit(Windows.Area(Source(saved))), saved.Maximized);
+    }
+
     Item Plan(Command cmd, Item w, Screen screen)
     {
-        if (cmd.Id == "restore" && original.TryGetValue(w.Handle, out var saved) && saved.Pid == w.Pid) return saved;
+        if (cmd.Id == "restore" && original.TryGetValue(w.Handle, out var saved) && saved.Pid == w.Pid)
+            return Reachable(saved);
         var area = Windows.Area(Destination(cmd.Id, w, screen));
         return Target(w, cmd.Place(w.Bounds, Windows.Area(Source(w)), area), cmd.Id == "maximize");
     }
@@ -115,7 +124,7 @@ internal sealed partial class Shell
                 if (!history.Replay(cmd.Id == "redo", targets =>
                 {
                     var before = Snapshot(targets);
-                    Move(targets, false);
+                    Move(targets.Select(Reachable).ToList(), false);
                     return before;
                 })) Notify(L("History is empty", "История пуста"));
                 return;
@@ -129,13 +138,12 @@ internal sealed partial class Shell
         if (item == null) { Notify(L("Select a window", "Выберите окно")); return; }
         var currentItem = Windows.Read(item.Handle, item.Pid);
         if (currentItem == null) { Notify(L("Window closed", "Окно закрыто")); return; }
-        if (cmd.Id == "restore" && !original.ContainsKey(item.Handle))
+        if (cmd.Id == "restore" && (!original.TryGetValue(item.Handle, out var saved) || saved.Pid != item.Pid))
         {
             Windows.Show(item, false);
             return;
         }
         var target = Plan(cmd, currentItem, screen);
-        if (cmd.Id == "restore") original.Remove(item.Handle);
         Move(new List<Item> { target }, true, cmd.Id != "restore");
     }
 
@@ -158,6 +166,7 @@ internal sealed partial class Shell
             var after = Snapshot(sent);
             var moved = before.Where(b => after.Any(a => a.Handle == b.Handle &&
                 (a.Maximized != b.Maximized || !a.Bounds.Equals(b.Bounds)))).ToList();
+            if (!remember) foreach (var b in moved) original.Remove(b.Handle);
             if (record && moved.Count > 0) history.Add(moved);
             if (remember)
                 foreach (var b in moved)

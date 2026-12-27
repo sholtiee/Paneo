@@ -23,6 +23,7 @@ internal sealed partial class Shell
     TextBlock previewStatus;
     PreviewSurface previewSurface;
     bool awaitingResult;
+    PlaybackRecovery recovery;
     static string[] Connected() => Forms.Screen.AllScreens.Select(s => s.DeviceName).ToArray();
     Media Selected => state.Library.FirstOrDefault(x => x.Id == selectedMedia);
     DesktopPlan Draft => state.Desktop;
@@ -41,6 +42,7 @@ internal sealed partial class Shell
 
     partial void LoadDesktop()
     {
+        recovery = new PlaybackRecovery(state);
         string examples = Path.Combine(Assets, "Examples");
         if (!state.ExamplesInstalled && Directory.Exists(examples))
         {
@@ -102,7 +104,7 @@ internal sealed partial class Shell
 
     void StopWallpaper()
     {
-        renderer.Stop(); playing = state.LastGood = null;
+        renderer.Stop(); playing = state.LastGood = state.Previous = null;
         awaitingResult = false; deadlines.Clear(); state.Paused = false;
         Save(); TrayMenu(); Notify(L("Windows background restored", "Возвращён фон Windows"));
     }
@@ -113,6 +115,7 @@ internal sealed partial class Shell
         renderer.Update(config, IntPtr.Zero);
         if (!ReferenceEquals(plan, playing)) deadlines.Clear();
         playing = plan;
+        recovery.Begin();
         awaitingResult = true;
         Notify(L("Loading wallpaper…", "Загружаем обои…"));
     }
@@ -143,17 +146,21 @@ internal sealed partial class Shell
             if (renderer.State == "error")
             {
                 Notify(L("Wallpaper error: ", "Ошибка обоев: ") + renderer.Error);
-                if (awaitingResult && state.LastGood != null && Files.Json(playing) != Files.Json(state.LastGood))
+                var fallback = recovery.Recover(playing);
+                awaitingResult = false;
+                if (fallback != null)
                 {
-                    playing = Files.Copy(state.LastGood);
+                    playing = fallback;
+                    deadlines.Clear();
                     renderer.Update(playing.Config(state.Library, state.Paused, Connected()), IntPtr.Zero);
+                    awaitingResult = true;
                 }
                 else { renderer.Stop(); playing = null; }
-                awaitingResult = false;
+                Save();
             }
             else if (renderer.State == "playing" || renderer.State == "paused")
             {
-                state.LastGood = Files.Copy(playing); Save();
+                recovery.Accept(playing); Save();
                 awaitingResult = false;
                 Notify(renderer.State == "paused" ? L("Paused", "Пауза") : L("Wallpaper applied", "Обои применены"));
             }
@@ -166,7 +173,7 @@ internal sealed partial class Shell
             var profile = state.Profiles.FirstOrDefault(p => p.MatchesTime(now));
             if (profile != null) LaunchProfile(profile.Id);
         }
-        if (playing == null || state.Paused || awaitingResult) return;
+        if (playing == null || state.Paused || awaitingResult || renderer.State != "playing") return;
         bool advance = false;
         foreach (var group in playing.Groups.Where(g => g.Playlist.Count > 1))
         {
@@ -213,7 +220,7 @@ internal sealed partial class Shell
 
     void ProfilesPage()
     {
-        var name = Entry("", 210);
+        var name = Named(Entry("", 210), L("Profile name", "Имя профиля"));
         Add(Card(Label(L("Profiles can start on a schedule, when a display connects, or from Hotkeys. Capture your current wallpaper groups and settings below.",
             "Профиль запускается по времени, при подключении монитора или сочетанием клавиш. Сохраните текущие группы и настройки обоев.")),
             Wrap(name, Btn(L("Create profile", "Создать профиль"), () =>
