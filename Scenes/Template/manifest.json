@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "com.paneo.template",
+  "name": "My scene",
+  "nameRu": "Моя сцена",
+  "description": "A quiet pulse. Replace the ID and make it your own.",
+  "descriptionRu": "Спокойная пульсация. Измените идентификатор и настройте сцену.",
+  "entry": "scene.js",
+  "preview": "preview.png",
+  "parameters": [
+    {
+      "id": "speed",
+      "type": "number",
+      "label": "Speed",
+      "labelRu": "Скорость",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "id": "color",
+      "type": "color",
+      "label": "Color",
+      "labelRu": "Цвет",
+      "default": "#8AE5E9"
+    },
+    {
+      "id": "cursor",
+      "type": "boolean",
+      "label": "React to pointer",
+      "labelRu": "Реагировать на курсор",
+      "default": true
+    }
+  ]
+}

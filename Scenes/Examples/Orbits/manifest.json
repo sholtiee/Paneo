@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "com.paneo.orbits",
+  "name": "Binary dawn",
+  "nameRu": "Двойной рассвет",
+  "description": "Two stars and their planets trace a shared gravitational field.",
+  "descriptionRu": "Две звезды и их планеты движутся в общем гравитационном поле.",
+  "entry": "scene.js",
+  "preview": "preview.png",
+  "parameters": [
+    {
+      "id": "gravity",
+      "type": "number",
+      "label": "Gravity",
+      "labelRu": "Притяжение",
+      "min": 20,
+      "max": 260,
+      "step": 5,
+      "default": 120
+    },
+    {
+      "id": "planets",
+      "type": "number",
+      "label": "Planets",
+      "labelRu": "Планеты",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "id": "trails",
+      "type": "boolean",
+      "label": "Orbital trails",
+      "labelRu": "Следы орбит",
+      "default": true
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "Cool starlight",
+      "labelRu": "Холодный свет звезды",
+      "default": "#74DEFF"
+    }
+  ]
+}

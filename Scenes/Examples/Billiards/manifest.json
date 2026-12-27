@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "com.paneo.billiards",
+  "name": "Kinetic pool",
+  "nameRu": "Кинетика",
+  "description": "Colorful disks exchange momentum with one another and the walls.",
+  "descriptionRu": "Разноцветные диски сталкиваются друг с другом и отскакивают от стен.",
+  "entry": "scene.js",
+  "preview": "preview.png",
+  "parameters": [
+    {
+      "id": "count",
+      "type": "number",
+      "label": "Disks",
+      "labelRu": "Диски",
+      "min": 6,
+      "max": 32,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "id": "speed",
+      "type": "number",
+      "label": "Initial speed",
+      "labelRu": "Начальная скорость",
+      "min": 10,
+      "max": 180,
+      "step": 5,
+      "default": 65
+    },
+    {
+      "id": "bounce",
+      "type": "number",
+      "label": "Restitution",
+      "labelRu": "Упругость",
+      "min": 0.5,
+      "max": 1,
+      "step": 0.05,
+      "default": 1
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "Accent",
+      "labelRu": "Акцент",
+      "default": "#FF6C55"
+    },
+    {
+      "id": "cursor",
+      "type": "boolean",
+      "label": "React to pointer",
+      "labelRu": "Реагировать на курсор",
+      "default": true
+    }
+  ]
+}
