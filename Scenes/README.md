@@ -60,3 +60,37 @@ memory cap. JS heap (32 MiB), JS stack (192 KiB) and cooperative time limits
 (150 ms setup, 50 ms per frame) are backstops, not hard process limits.
 No QuickJS libc bindings, module loader or browser APIs are installed.
 Never pass executable code through the parameter object.
+
+## Physics and reproducibility
+
+One world advances in steps of 1/120 s; rendering may sample the same
+state more than once. Kick–drift–kick integrates conservative forces. A
+pair with separation vector r (from i toward j) contributes acceleration
+`G m_j r / (|r|² + ε²)^(3/2)` to i. Positive softening ε is part of the
+model, also used in the potential-energy reference. Exact mode applies
+equal and opposite forces. Barnes–Hut accepts a cell only if the target
+lies outside and cell width / distance to center of mass < θ. It does not
+guarantee exact pair symmetry.
+
+Hooke springs use their instantaneous axial displacement and an exponential
+axial dashpot. Spring stiffness and connected masses bound the substep
+size; the solver refuses cases requiring more than eight substeps. Disk
+collisions use continuous time of impact during each linear drift,
+normal restitution and Coulomb friction with solid-disk rotational inertia.
+Contact events are sequential, not a simultaneous rigid-contact solve.
+Initial overlaps are projected apart. Dense stacks, extreme gravitational
+accelerations, and singular or near-singular initial states need suitable
+author-selected scales. The solver rejects configurations exceeding its
+work, coordinate, velocity or contact budgets. Lifetimes are rounded up to
+simulation ticks. Cursor forces, external acceleration, damping, fixed
+anchors and inelastic contacts exchange energy with the environment.
+
+Run `ctest --test-dir .build/scenes -V` (add `-C Release` on Windows).
+The reference suite measures maximum relative energy drift over 100
+circular orbits at 600 steps/orbit (≤0.01%), the period of a linear
+oscillator against 2π√(m/k) (relative error ≤0.5%), and normalized RMS
+acceleration error √(Σ|a−a_ref|² / Σ|a_ref|²) for 1,024 uniform and
+clustered bodies at θ=0.25 (≤1%). It also checks unequal-mass impacts,
+wall friction/spin, particle expiry, and 30/60/120/144 Hz playback with
+identical steady input. These are fixture tolerances, not accuracy
+guarantees for arbitrary parameter sets or bitwise parity across CPUs.
