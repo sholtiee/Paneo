@@ -1,0 +1,324 @@
+import SwiftUI
+
+@MainActor
+struct WallpapersView: View {
+    @ObservedObject private var service = WallpaperCoordinator.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var selection: UUID?
+    @State private var query = ""
+    @State private var favorites = false
+    @State private var settings = WallpaperSettings()
+    @State private var manifest: SceneManifest?
+    @State private var screen = ""
+    @State private var previewError = ""
+    @State private var previewPaused = false
+    @State private var revision = 0
+    @State private var notice = ""
+    @State private var playlist = WallpaperTarget(displays: [], playlist: [])
+
+    private var item: WallpaperItem? {
+        guard var item = service.library.items.first(where: { $0.id == selection }) else { return nil }
+        item.settings = settings
+        return item
+    }
+
+    private var screenIDs: [String] {
+        screen.isEmpty ? service.displays.map(\.id) : [screen]
+    }
+
+    private var active: WallpaperTarget? {
+        service.library.targets.first { Set($0.displays) == Set(screenIDs) }
+    }
+
+    private var results: [WallpaperItem] {
+        service.library.items.filter {
+            (!favorites || $0.favorite) && (query.isEmpty || $0.title.localizedCaseInsensitiveContains(query)
+                || $0.kind.title.localizedCaseInsensitiveContains(query))
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            destinations
+            Divider()
+            HStack(spacing: 0) {
+                collection.frame(minWidth: 162, idealWidth: 214, maxWidth: 240)
+                Divider()
+                if let item { inspector(item) }
+                else {
+                    ContentUnavailableView {
+                        Label(paneText("Wallpapers", "Обои"), systemImage: "photo.on.rectangle")
+                    } description: {
+                        Text(paneText("Add a movie, GIF or scene.", "Добавьте видео, GIF или сцену."))
+                    } actions: {
+                        Button(paneText("Add…", "Добавить…")) { add(WallpaperFiles.choose()) }
+                    }
+                }
+            }
+            Divider()
+            actions
+        }
+        .dropDestination(for: URL.self) { urls, _ in add(urls); return !urls.isEmpty }
+        .onAppear {
+            previewPaused = reduceMotion
+            if service.displays.count > 1 { screen = service.displays.first?.id ?? "" }
+            selectCurrent()
+        }
+        .onChange(of: selection) { _, _ in loadSelection() }
+        .onChange(of: screen) { _, _ in selectCurrent() }
+        .onChange(of: reduceMotion) { _, enabled in if enabled { previewPaused = true } }
+        .onChange(of: service.displays) { _, values in
+            if !values.contains(where: { $0.id == screen }) { screen = "" }
+        }
+        .onChange(of: service.library.items.map(\.id)) { _, ids in
+            if !ids.contains(where: { $0 == selection }) { selection = ids.first }
+        }
+    }
+
+    private var destinations: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "display").foregroundStyle(.secondary)
+            Picker(paneText("Display", "Дисплей"), selection: $screen) {
+                Text(paneText("All displays", "Все дисплеи")).tag("")
+                ForEach(service.displays) { display in Text(display.name).tag(display.id) }
+            }
+            .labelsHidden().frame(maxWidth: 210)
+            Spacer()
+            if !service.library.targets.isEmpty {
+                Button {
+                    service.togglePause()
+                } label: {
+                    Label(service.paused ? paneText("Resume all", "Продолжить") : paneText("Pause all", "Приостановить"),
+                          systemImage: service.paused ? "play.fill" : "pause.fill")
+                }
+                Menu {
+                    Button(paneText("Restore original background", "Вернуть прежний фон")) { service.clear(displays: screenIDs) }
+                    Button(paneText("Restore on all displays", "Вернуть на всех дисплеях")) { service.clearAll() }
+                } label: { Image(systemName: "ellipsis.circle") }
+                    .menuStyle(.borderlessButton).fixedSize()
+                    .accessibilityLabel(paneText("Restore desktop", "Восстановить рабочий стол"))
+            }
+        }.padding(.horizontal, 16).padding(.vertical, 11)
+    }
+
+    private var collection: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 6) {
+                TextField(paneText("Search", "Поиск"), text: $query)
+                Button { favorites.toggle() } label: {
+                    Image(systemName: favorites ? "star.fill" : "star")
+                }.help(paneText("Show favorites", "Только избранные"))
+                Menu {
+                    Button(paneText("Add files or scene…", "Добавить файлы или сцену…")) { add(WallpaperFiles.choose()) }
+                    Button(paneText("New scene from template…", "Новая сцена из шаблона…")) {
+                        duplicate(WallpaperItem.resources.appendingPathComponent("Template"))
+                    }
+                    Button(paneText("Copy instructions for agent", "Скопировать задание агенту")) {
+                        perform {
+                            try WallpaperFiles.copyInstructions()
+                            notice = paneText("Instructions copied", "Задание скопировано")
+                        }
+                    }
+                } label: { Image(systemName: "plus") }
+                    .menuStyle(.borderlessButton).fixedSize().accessibilityLabel(paneText("Add wallpaper", "Добавить обои"))
+            }.padding(10)
+            List(results, selection: $selection) { source in
+                HStack(spacing: 8) {
+                    WallpaperPoster(item: source)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(source.title).lineLimit(1).help(source.title)
+                        HStack(spacing: 4) {
+                            if source.favorite { Image(systemName: "star.fill") }
+                            Text(source.kind.title)
+                            if service.current.values.contains(source.id) {
+                                Image(systemName: "checkmark.circle.fill").accessibilityLabel(paneText("Applied", "Применено"))
+                            }
+                        }.font(.caption).foregroundStyle(.secondary)
+                    }
+                }.padding(.vertical, 4)
+                 .tag(source.id)
+                 .contextMenu { itemMenu(source) }
+            }
+            .listStyle(.inset)
+            .overlay {
+                if results.isEmpty { Text(paneText("No matches", "Ничего не найдено")).foregroundStyle(.secondary) }
+            }
+        }
+    }
+
+    @ViewBuilder private func itemMenu(_ item: WallpaperItem) -> some View {
+        Button(item.favorite ? paneText("Remove from favorites", "Убрать из избранного") : paneText("Favorite", "В избранное")) {
+            service.toggleFavorite(item.id)
+        }
+        if item.kind == .scene {
+            Button(paneText("Make editable copy…", "Создать копию для редактирования…")) { duplicate(item.url) }
+            if !item.example {
+                Button(paneText("Edit script", "Открыть скрипт в редакторе")) { perform { try WallpaperFiles.edit(item) } }
+                Button(paneText("Edit manifest", "Открыть манифест")) { perform { try WallpaperFiles.edit(item, file: "manifest.json") } }
+            }
+        }
+        Button(paneText("Show in Finder", "Показать в Finder")) { NSWorkspace.shared.activateFileViewerSelecting([item.url]) }
+        if !item.example {
+            Button(paneText("Remove from library", "Убрать из библиотеки"), role: .destructive) { service.remove(item.id) }
+                .disabled(service.library.targets.contains(where: { $0.playlist.contains(item.id) }))
+        }
+    }
+
+    private func inspector(_ item: WallpaperItem) -> some View {
+        Form {
+            Section {
+                WallpaperPreview(item: item, revision: revision, paused: previewPaused) { previewError = $0 }
+                    .aspectRatio(16/9, contentMode: .fit).frame(maxHeight: 208)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .accessibilityLabel(paneText("Wallpaper preview", "Предпросмотр обоев"))
+                    .frame(maxWidth: .infinity)
+                HStack {
+                    Text(item.title).font(.headline).lineLimit(2)
+                    Spacer()
+                    Button { previewPaused.toggle() } label: {
+                        Image(systemName: previewPaused ? "play.fill" : "pause.fill")
+                    }.help(paneText("Play or pause preview", "Запустить или остановить просмотр"))
+                    Button { reload() } label: { Image(systemName: "arrow.clockwise") }
+                        .help(paneText("Reload from disk", "Перезагрузить с диска"))
+                    Menu { itemMenu(item) } label: { Image(systemName: "ellipsis.circle") }
+                        .menuStyle(.borderlessButton).fixedSize().accessibilityLabel(paneText("Wallpaper options", "Действия с обоями"))
+                }
+                if !previewError.isEmpty {
+                    Label(previewError, systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.orange).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+                    HStack {
+                        Button(paneText("Reload", "Перезагрузить")) { reload() }
+                        Button(paneText("Undo adjustments", "Отменить изменения")) { loadSelection() }
+                    }
+                }
+            }
+            if let manifest, item.kind == .scene {
+                SceneControls(manifest: manifest, settings: $settings)
+            }
+            WallpaperControls(kind: item.kind, settings: $settings, policy: Binding(get: { service.library.policy }, set: { service.setPolicy($0) }))
+            PlaylistControls(target: $playlist, items: service.library.items, first: item.id)
+        }
+        .formStyle(.grouped)
+    }
+
+    private var actions: some View {
+        HStack(spacing: 10) {
+            if !service.error.isEmpty || !notice.isEmpty {
+                Text(service.error.isEmpty ? notice : service.error).font(.callout).lineLimit(3).textSelection(.enabled)
+                Button { service.error = ""; notice = "" } label: { Image(systemName: "xmark.circle.fill") }
+                    .buttonStyle(.plain).help(paneText("Dismiss", "Закрыть"))
+            } else if let target = active, let id = service.current[target.id],
+                      let source = service.library.items.first(where: { $0.id == id }) {
+                let state = service.paused ? paneText("Paused", "Пауза") : service.reasons[target.id] ?? paneText("Applied", "Установлено")
+                Text(state + " · " + source.title).foregroundStyle(.secondary).lineLimit(2)
+                if target.playlist.count > 1 {
+                    Button { service.next(target) } label: { Image(systemName: "forward.end.fill") }
+                        .help(paneText("Next wallpaper", "Следующие обои"))
+                }
+            } else {
+                Text(paneText("Preview only", "Предпросмотр")).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if service.applying { ProgressView().controlSize(.small) }
+            Button(paneText("Apply", "Применить")) {
+                guard let item else { return }
+                var target = playlist
+                target.id = UUID()
+                target.displays = screenIDs
+                target.mode = screenIDs.count > 1 ? .mirror : .individual
+                target.playlist = [item.id] + playlist.playlist.filter { $0 != item.id }
+                service.apply(item: item, target: target)
+                notice = ""
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(service.applying || item == nil || !previewError.isEmpty || screenIDs.isEmpty || !settings.valid)
+        }.padding(.horizontal, 16).padding(.vertical, 12)
+    }
+
+    private func selectCurrent() {
+        if let target = active {
+            selection = target.playlist.first
+        } else if selection == nil { selection = service.library.items.first?.id }
+        loadSelection()
+    }
+
+    private func loadSelection() {
+        guard let source = service.library.items.first(where: { $0.id == selection }) else { return }
+        settings = source.settings
+        if let active, active.playlist.first == selection { playlist = active }
+        else { playlist = WallpaperTarget(displays: [], playlist: []) }
+        playlist.playlist.removeAll(where: { $0 == selection })
+        previewError = ""
+        reload()
+    }
+
+    private func reload() {
+        manifest = nil
+        if let item, item.kind == .scene { manifest = try? ScenePackage(item.url).manifest }
+        revision += 1
+    }
+
+    private func perform(_ action: () throws -> Void) {
+        do { try action() } catch { service.error = error.localizedDescription }
+    }
+
+    private func duplicate(_ url: URL) {
+        perform {
+            guard let copy = try WallpaperFiles.copyScene(from: url) else { return }
+            query = ""; favorites = false
+            selection = service.add(copy)
+            try WallpaperFiles.edit(copy)
+        }
+    }
+
+    private func add(_ urls: [URL]) {
+        Task {
+            for url in urls {
+                do {
+                    let source = try await Task.detached { try WallpaperFiles.load(url) }.value
+                    query = ""; favorites = false
+                    selection = service.add(source)
+                } catch { service.error = url.lastPathComponent + ": " + error.localizedDescription }
+            }
+        }
+    }
+}
+
+private struct PlaylistControls: View {
+    @Binding var target: WallpaperTarget
+    let items: [WallpaperItem]
+    let first: UUID
+
+    var body: some View {
+        Section {
+            DisclosureGroup(paneText("Playlist", "Плейлист")) {
+                ForEach(target.playlist, id: \.self) { id in
+                    if let item = items.first(where: { $0.id == id }) {
+                        HStack {
+                            Text(item.title).lineLimit(2)
+                            Spacer()
+                            Button {
+                                if let index = target.playlist.firstIndex(of: id), index > 0 {
+                                    target.playlist.swapAt(index, index - 1)
+                                }
+                            } label: { Image(systemName: "arrow.up") }
+                                .disabled(target.playlist.first == id).help(paneText("Move up", "Поднять"))
+                            Button { target.playlist.removeAll(where: { $0 == id }) } label: { Image(systemName: "minus.circle") }
+                                .help(paneText("Remove from playlist", "Убрать из плейлиста"))
+                        }
+                    }
+                }
+                Menu(paneText("Add after selected wallpaper", "Добавить после выбранных обоев")) {
+                    ForEach(items.filter { $0.id != first && !target.playlist.contains($0.id) }) { item in
+                        Button(item.title) { target.playlist.append(item.id) }
+                    }
+                }
+                if !target.playlist.isEmpty {
+                    Toggle(paneText("Shuffle", "В случайном порядке"), isOn: $target.shuffle)
+                    TextField(paneText("Interval, seconds (5–86400)", "Интервал, с (5–86400)"), value: $target.interval, format: .number)
+                    WallpaperAdjustment(paneText("Fade, seconds", "Переход, с"), $target.transition, 0...4, 0.1)
+                }
+            }
+        }
+    }
+}
