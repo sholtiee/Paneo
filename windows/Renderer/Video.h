@@ -14,6 +14,7 @@
 #include <cmath>
 #include <atomic>
 #include "SceneHost.h"
+#include "Surface.h"
 namespace paneo {
 using Microsoft::WRL::ComPtr;
 using winrt::check_hresult;
@@ -109,7 +110,8 @@ class Gif {
     ComPtr<IWICBitmapDecoder> decoder;
     UINT width=0,height=0,count=0,index=0;
     std::vector<uint32_t> pixels,restore;
-    double next=0;
+    GifTimeline timeline;
+    UINT uploaded=UINT_MAX;
     RECT previous{};
     int dispose=0;
     static UINT meta(IWICMetadataQueryReader* r,const wchar_t* key,UINT fallback=0) {
@@ -121,7 +123,7 @@ class Gif {
     }
 public:
     ComPtr<ID2D1Bitmap1> bitmap;
-    Gif(ID2D1DeviceContext* ctx,const fs::path& path) {
+    Gif(ID2D1DeviceContext* ctx,const fs::path& path,double from,double to) {
         check_hresult(CoCreateInstance(CLSID_WICImagingFactory,nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(&factory)));
         check_hresult(factory->CreateDecoderFromFilename(path.c_str(),nullptr,GENERIC_READ,WICDecodeMetadataCacheOnDemand,&decoder));
         check_hresult(decoder->GetFrameCount(&count));
@@ -129,17 +131,28 @@ public:
         check_hresult(decoder->GetMetadataQueryReader(&m));
         width=meta(m.Get(),L"/logscrdesc/Width");height=meta(m.Get(),L"/logscrdesc/Height");
         require(count && count<=30000 && width && height && uint64_t(width)*height<=16777216,"GIF bounds");
+        for(UINT i=0;i<count;++i) {
+            ComPtr<IWICBitmapFrameDecode> frame;
+            check_hresult(decoder->GetFrame(i,&frame));
+            ComPtr<IWICMetadataQueryReader> timing;
+            check_hresult(frame->GetMetadataQueryReader(&timing));
+            timeline.append(meta(timing.Get(),L"/grctlext/Delay"));
+        }
+        require(timeline.trim(from,to),"Invalid GIF trim interval");
         pixels.resize(width*height);
         auto props=D2D1::BitmapProperties1(D2D1_BITMAP_OPTIONS_NONE,D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM,D2D1_ALPHA_MODE_PREMULTIPLIED));
         check_hresult(ctx->CreateBitmap(D2D1::SizeU(width,height),nullptr,0,&props,&bitmap));
     }
     bool update(double seconds,bool loop){
-        if(seconds<next || (index==count && !loop)) return false;
-        for(int steps=0;steps<12 && seconds>=next;++steps){
-            if(index==count){
-                if(!loop) break;
-                index=0; dispose=0; std::fill(pixels.begin(),pixels.end(),0);
-            }
+        const UINT desired=timeline.frame(seconds,loop);
+        if(uploaded==desired) return false;
+        if(index>desired) {
+            index=0; dispose=0; restore.clear();
+            std::fill(pixels.begin(),pixels.end(),0);
+        }
+        // Bound each pass, even when seeking far into a long GIF. Never
+        // present intermediate frames before the requested trim point.
+        for(int steps=0;steps<24 && index<=desired;++steps){
             if(dispose==2) for(auto y=previous.top;y<previous.bottom;++y)
                 std::fill(pixels.begin()+y*width+previous.left,pixels.begin()+y*width+previous.right,0);
             if(dispose==3 && !restore.empty()) pixels=restore;
@@ -153,8 +166,6 @@ public:
             require(w && h && w<=width && h<=height && x<=width-w && y<=height-h,"GIF rectangle");
             previous={LONG(x),LONG(y),LONG(x+w),LONG(y+h)};
             dispose=meta(m.Get(),L"/grctlext/Disposal");
-            auto delay=meta(m.Get(),L"/grctlext/Delay");
-            next+=delay>1?delay*.01:.1;
             if(dispose==3) restore=pixels;
             ComPtr<IWICFormatConverter> convert;
             check_hresult(factory->CreateFormatConverter(&convert));
@@ -166,7 +177,9 @@ public:
                 if(p>>24) pixels[(y+row)*width+x+col]=p;
             }
         }
+        if(index<=desired) return false;
         check_hresult(bitmap->CopyFromMemory(nullptr,pixels.data(),width*4));
+        uploaded=desired;
         return true;
     }
 };

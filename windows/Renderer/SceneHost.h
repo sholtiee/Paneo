@@ -51,21 +51,59 @@ class SceneHost {
     winrt::handle output,input,job,process,done;
     std::atomic<ULONGLONG> deadline{0};
     std::thread guard;
-    // Grant only this container read/execute access to the installed, non-writable worker image.
-    static void allowImage(const fs::path& image,PSID sid) {
-        PACL old=nullptr, updated=nullptr;
-        PSECURITY_DESCRIPTOR sd=nullptr;
-        auto name=const_cast<wchar_t*>(image.c_str());
-        winrt::check_win32(GetNamedSecurityInfoW(name,SE_FILE_OBJECT,DACL_SECURITY_INFORMATION,nullptr,nullptr,&old,nullptr,&sd));
+    // Pin the exact executable between ACL inspection and process creation. Never
+    // grant write access, recurse into the install directory or follow a reparse point.
+    static winrt::handle openWorker(const fs::path& image) {
+        require(image.filename()==L"Paneo.Scene.exe","Unexpected worker image");
+        auto raw=CreateFileW(image.c_str(),READ_CONTROL|FILE_READ_ATTRIBUTES,FILE_SHARE_READ,
+                             nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr);
+        if(raw==INVALID_HANDLE_VALUE) winrt::throw_last_error();
+        winrt::handle file{raw};
+        BY_HANDLE_FILE_INFORMATION info{};
+        winrt::check_bool(GetFileInformationByHandle(raw,&info));
+        require(GetFileType(raw)==FILE_TYPE_DISK && info.nNumberOfLinks==1 &&
+            !(info.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)),
+            "Worker image must be a regular, unlinked local file");
+        return file;
+    }
+    static void allowImage(HANDLE image,PSID sid) {
+        struct Security {
+            PSECURITY_DESCRIPTOR descriptor=nullptr;
+            PACL updated=nullptr;
+            ~Security(){ LocalFree(updated); LocalFree(descriptor); }
+        } security;
+        PACL old=nullptr;
+        winrt::check_win32(GetSecurityInfo(image,SE_FILE_OBJECT,DACL_SECURITY_INFORMATION,
+            nullptr,nullptr,&old,nullptr,&security.descriptor));
+        require(old && IsValidAcl(old),"Worker requires a valid DACL");
+        const DWORD desired=FILE_GENERIC_READ|FILE_GENERIC_EXECUTE;
+        DWORD granted=0;
+        for(DWORD i=0;i<old->AceCount;i++) {
+            void* entry=nullptr;
+            winrt::check_bool(GetAce(old,i,&entry));
+            auto header=static_cast<ACE_HEADER*>(entry);
+            if(header->AceFlags&INHERIT_ONLY_ACE) continue;
+            if(header->AceType!=ACCESS_ALLOWED_ACE_TYPE && header->AceType!=ACCESS_DENIED_ACE_TYPE) continue;
+            auto ace=static_cast<ACCESS_ALLOWED_ACE*>(entry);
+            if(!EqualSid(&ace->SidStart,sid)) continue;
+            require(header->AceType!=ACCESS_DENIED_ACE_TYPE || !(ace->Mask&desired),"AppContainer image access denied");
+            if(header->AceType==ACCESS_ALLOWED_ACE_TYPE) granted|=ace->Mask;
+        }
+        if((granted&desired)==desired) return;
+        // Only reached after Windows actually denied the isolated launch. If
+        // access cannot be granted, fail this scene without an unisolated retry.
+        auto raw=ReOpenFile(image,WRITE_DAC,FILE_SHARE_READ,FILE_FLAG_OPEN_REPARSE_POINT);
+        if(raw==INVALID_HANDLE_VALUE) winrt::throw_last_error();
+        winrt::handle writable{raw};
         EXPLICIT_ACCESSW access{};
-        access.grfAccessPermissions=FILE_GENERIC_READ|FILE_GENERIC_EXECUTE;
-        access.grfAccessMode=SET_ACCESS;
+        access.grfAccessPermissions=desired;
+        access.grfAccessMode=GRANT_ACCESS;
+        access.grfInheritance=NO_INHERITANCE;
         access.Trustee.TrusteeForm=TRUSTEE_IS_SID;
         access.Trustee.ptstrName=static_cast<LPWSTR>(sid);
-        DWORD result=SetEntriesInAclW(1,&access,old,&updated);
-        if(!result) result=SetNamedSecurityInfoW(name,SE_FILE_OBJECT,DACL_SECURITY_INFORMATION,nullptr,nullptr,updated,nullptr);
-        LocalFree(updated); LocalFree(sd);
-        winrt::check_win32(result);
+        winrt::check_win32(SetEntriesInAclW(1,&access,old,&security.updated));
+        winrt::check_win32(SetSecurityInfo(writable.get(),SE_FILE_OBJECT,DACL_SECURITY_INFORMATION,
+            nullptr,nullptr,security.updated,nullptr));
     }
 public:
     SceneHost(const fs::path& path,const std::string& parameters) {
@@ -75,7 +113,7 @@ public:
         wchar_t self[32768];
         winrt::check_bool(GetModuleFileNameW(nullptr,self,32768));
         auto image=fs::path(self).parent_path()/L"Paneo.Scene.exe";
-        allowImage(image,sandbox.sid);
+        auto pinned=openWorker(image);
         SECURITY_ATTRIBUTES sa{sizeof(sa),nullptr,TRUE};
         winrt::handle fromParent,toParent;
         winrt::check_bool(CreatePipe(fromParent.put(),output.put(),&sa,0));
@@ -100,8 +138,18 @@ public:
         winrt::check_bool(SetInformationJobObject(job.get(),JobObjectExtendedLimitInformation,&limits,sizeof limits));
         std::wstring cmd=L"\""+image.wstring()+L"\" "+std::to_wstring(reinterpret_cast<uintptr_t>(inherited[0]))+
             L" "+std::to_wstring(reinterpret_cast<uintptr_t>(inherited[1]));
-        winrt::check_bool(CreateProcessW(image.c_str(),cmd.data(),nullptr,nullptr,TRUE,
-            EXTENDED_STARTUPINFO_PRESENT|CREATE_SUSPENDED|CREATE_NO_WINDOW,nullptr,nullptr,&si.StartupInfo,&pi));
+        auto launch=[&] {
+            auto line=cmd; // CreateProcessW may modify its command line.
+            return CreateProcessW(image.c_str(),line.data(),nullptr,nullptr,TRUE,
+                EXTENDED_STARTUPINFO_PRESENT|CREATE_SUSPENDED|CREATE_NO_WINDOW,nullptr,nullptr,&si.StartupInfo,&pi)
+                ? DWORD(ERROR_SUCCESS) : GetLastError();
+        };
+        auto result=launch();
+        if(result==ERROR_ACCESS_DENIED) {
+            allowImage(pinned.get(),sandbox.sid);
+            result=launch();
+        }
+        winrt::check_win32(result);
         process.attach(pi.hProcess);
         winrt::handle primary{pi.hThread};
         if(!AssignProcessToJobObject(job.get(),process.get())) { TerminateProcess(process.get(),1); throw std::runtime_error("Worker job failed"); }

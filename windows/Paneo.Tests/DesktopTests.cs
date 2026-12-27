@@ -61,6 +61,36 @@ partial class Tests
         Reject(() => Manifest.Read(ManifestJson.Replace("scene.js", "../scene.js")), "Entry traversal");
 
         var media = Media.FromScene(installed, scene.Manifest);
+        var initialSource = File.ReadAllText(media.Path);
+        using (var draft = new SceneDraft(temp, media))
+        {
+            var preview = draft.Stage();
+            Check(preview.Path != media.Path && draft.Confirmed() == null, "Edits are isolated until a frame is presented");
+            File.WriteAllText(draft.Entry, "function frame(){background('#000000');}");
+            Check(draft.Stamp != draft.LastSeen && File.ReadAllText(preview.Path) == initialSource,
+                "External saves do not race the staged renderer input");
+            draft.Presented();
+            Check(draft.Confirmed() == null && File.ReadAllText(media.Path) == initialSource,
+                "Acknowledging a prior version never publishes a newer edit");
+            draft.Stage();
+            draft.Presented();
+            Check(draft.Confirmed() != null, "Only the displayed version can be imported");
+            draft.Stage(); draft.Presented();
+            File.WriteAllText(draft.Entry, "broken");
+            draft.Stage();
+            Check(!draft.Restore(() => false) && File.ReadAllText(draft.Entry) == "broken", "Declining recovery preserves edits");
+        }
+        using (var draft = new SceneDraft(temp, media))
+        {
+            Check(draft.Restore(() => true) && File.ReadAllText(draft.Entry).Contains("#000000"), "Recover prior working edit after restart");
+            Check(draft.Restore(() => true) && File.ReadAllText(draft.Entry) == initialSource,
+                "Replaying an identical edit does not displace previous source");
+            Check(Directory.EnumerateDirectories(Path.Combine(temp, "Edits"), "*.backup-*").Count() == 2,
+                "Restore preserves both displaced drafts");
+            Check(File.ReadAllText(media.Path) == initialSource, "Draft recovery never modifies the desktop source");
+        }
+        var template = Path.Combine("Scenes", "Template");
+        if (Directory.Exists(template)) Check(ScenePackage.Open(template).Manifest.Entry == "scene.js", "Editable packaged template");
         var video = new Media { Path = @"C:\Demo.mp4", Type = "video" };
         var settings = new Settings();
         settings.Library.Add(media); settings.Library.Add(video);
@@ -90,6 +120,10 @@ partial class Tests
         plan.Styles[video.Id].Volume = .65;
         Check((double)Config(true)["groups"][0]["volume"] == 0, "Preview stays muted");
         Check((double)Config()["groups"][0]["volume"] == .65, "Explicit volume applied");
+        plan.Styles[video.Id].AutoFps = true;
+        plan.Styles[video.Id].ResolutionScale = .75;
+        var quality = Config()["groups"][0];
+        Check((bool)quality["autoFps"] && (double)quality["resolutionScale"] == .75, "Renderer quality settings");
         plan.Styles[video.Id].Start = 5; plan.Styles[video.Id].End = 4;
         Reject(() => Config(), "Invalid time interval");
         playlist.Shuffle = true;

@@ -13,6 +13,8 @@ public sealed class Effects
     public string Fit = "cover";
     public double Volume, Speed = 1, Start, End, Brightness = 1, Contrast = 1, Saturation = 1, Blur, AnchorX = .5, AnchorY = .5;
     public int Fps = 30;
+    public bool AutoFps;
+    public double ResolutionScale = 1;
     public bool Loop = true, Cursor, PauseOnBattery, PauseFullscreen = true, Duck;
 }
 
@@ -72,7 +74,7 @@ public sealed class DesktopPlan
                 item.Type, item.Path, e.Parameters, mode = preview ? "duplicate" : group.Mode,
                 displays = preview || group.Displays.Count == 0 ? Array.Empty<string>() : target.ToArray(),
                 e.Fit, e.AnchorX, e.AnchorY, volume = preview ? 0 : e.Volume, e.Speed, e.Loop, e.Start, e.End,
-                e.Fps, e.Brightness, e.Contrast, e.Saturation, e.Blur, e.Cursor, e.PauseOnBattery, e.PauseFullscreen, e.Duck, group.Fade
+                e.Fps, e.AutoFps, e.ResolutionScale, e.Brightness, e.Contrast, e.Saturation, e.Blur, e.Cursor, e.PauseOnBattery, e.PauseFullscreen, e.Duck, group.Fade
             });
         }
         return new { paused, groups };

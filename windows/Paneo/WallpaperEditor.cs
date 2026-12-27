@@ -51,8 +51,26 @@ internal sealed partial class Shell
                 if (surface != previewSurface || !surface.IsLoaded || surface.Handle == IntPtr.Zero) return;
                 try
                 {
-                    var plan = new DesktopPlan { Groups = { new WallpaperGroup { Playlist = { item.Id } } } };
-                    preview.Update(plan.Config(state.Library, false, Connected(), true), surface.Handle);
+                    draftInPreview = false;
+                    var candidate = draft?.Stage() ?? item;
+                    if (draft != null)
+                    {
+                        candidate.Settings.Cursor = item.Settings.Cursor;
+                        candidate.Settings.Speed = item.Settings.Speed;
+                        candidate.Settings.Fps = item.Settings.Fps;
+                        candidate.Settings.AutoFps = item.Settings.AutoFps;
+                        candidate.Settings.ResolutionScale = item.Settings.ResolutionScale;
+                        foreach (var param in candidate.Scene.Parameters)
+                        {
+                            var old = item.Scene.Parameters.FirstOrDefault(x => x.Id == param.Id);
+                            if (old != null && old.Type == param.Type && old.Min == param.Min && old.Max == param.Max &&
+                                Newtonsoft.Json.Linq.JToken.DeepEquals(old.Default, param.Default))
+                                candidate.Settings.Parameters[param.Id] = item.Settings.Parameters[param.Id];
+                        }
+                    }
+                    var plan = new DesktopPlan { Groups = { new WallpaperGroup { Playlist = { candidate.Id } } } };
+                    preview.Update(plan.Config(new[] { candidate }, false, Connected(), true), surface.Handle);
+                    draftInPreview = draft != null;
                     previewStatus.Text = L("Loading…", "Загрузка…");
                 }
                 catch (Exception ex) { previewStatus.Text = ex.Message; }
@@ -102,8 +120,30 @@ internal sealed partial class Shell
                     parameters.Children.Add(Wrap(Label(name), field, swatch));
                 }
             }
+            var saveDraft = Btn(L("Save as new wallpaper", "Сохранить как новые обои"), PublishDraft);
+            var restoreDraft = Btn(L("Recover sources", "Вернуть исходники"), () =>
+            {
+                if (draft != null && draft.Restore(() => MessageBox.Show(this,
+                    L("Restore the previous working sources? Current edits will remain in a separate backup folder. Close the editor first.",
+                      "Вернуть предыдущие рабочие исходники? Текущие правки останутся в отдельной резервной папке. Сначала закройте редактор."),
+                    "Paneo", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes))
+                { Preview(); OpenEditor(); }
+                else Notify(L("No changes restored.", "Исходники не изменены."));
+            });
+            saveDraft.IsEnabled = restoreDraft.IsEnabled = false;
+            refreshDraft = Preview;
+            beginEditing = () =>
+            {
+                draft ??= new SceneDraft(Root, item);
+                saveDraft.IsEnabled = restoreDraft.IsEnabled = true;
+                Preview();
+                scroll.ScrollToTop();
+                OpenEditor();
+            };
             Add(Card(parameters, Scale(L("Speed", "Скорость"), e.Speed, .25, 3, .05, v => e.Speed = v), Toggle(L("React to pointer", "Реакция на курсор"), e.Cursor, v => e.Cursor = v),
-                Wrap(Btn(L("Edit a copy", "Открыть копию в редакторе"), () => EditSource(item)),
+                Label(L("Saving in your editor updates only the preview. Save a working version to the library before applying it.",
+                    "Сохранение в редакторе обновляет только предпросмотр. Перед применением сохраните рабочую версию в библиотеку.")),
+                Wrap(Btn(L("Edit a copy", "Открыть копию в редакторе"), beginEditing), saveDraft, restoreDraft,
                     Btn(L("Copy agent instructions", "Скопировать задание агенту"), () =>
                     {
                         Clipboard.SetText(File.ReadAllText(Path.Combine(Assets, state.Russian ? "Agent.ru.md" : "Agent.en.md")));
@@ -131,17 +171,25 @@ internal sealed partial class Shell
                 Scale(L("Position X", "Позиция X"), e.AnchorX, 0, 1, .01, v => e.AnchorX = v),
                 Scale(L("Position Y", "Позиция Y"), e.AnchorY, 0, 1, .01, v => e.AnchorY = v),
                 Scale(L("Speed", "Скорость"), e.Speed, .25, 3, .05, v => e.Speed = v),
-                item.Type == "video" ? Wrap(Time(L("From, s", "С, сек"), e.Start, v => e.Start = v),
-                    Time(L("Until, s (0 = full)", "До, сек (0 = конец)"), e.End, v => e.End = v)) : null,
+                Wrap(Time(L("From, s", "С, сек"), e.Start, v => e.Start = v),
+                    Time(L("Until, s (0 = full)", "До, сек (0 = конец)"), e.End, v => e.End = v)),
                 item.Type == "video" ? Scale(L("Volume", "Громкость"), e.Volume, 0, 1, .01, v => e.Volume = v) : null,
                 item.Type == "video" ? Toggle(L("Mute behind full-screen apps", "Выключать звук за полноэкранными приложениями"), e.Duck, v => e.Duck = v) : null));
         }
+        var fps = Scale(L("FPS limit", "Предел FPS"), e.Fps, 5, 60, 1, v => e.Fps = (int)v);
+        fps.IsEnabled = !e.AutoFps;
+        var scales = new[] { 1d, .75, .5, 0 };
         Add(Card(Label(L("Image and power", "Изображение и питание"), 17, true),
             item.Type != "scene" ? Scale(L("Brightness", "Яркость"), e.Brightness, 0, 2, .05, v => e.Brightness = v) : null,
             item.Type != "scene" ? Scale(L("Contrast", "Контраст"), e.Contrast, 0, 2, .05, v => e.Contrast = v) : null,
             item.Type != "scene" ? Scale(L("Saturation", "Насыщенность"), e.Saturation, 0, 2, .05, v => e.Saturation = v) : null,
             item.Type != "scene" ? Scale(L("Blur", "Размытие"), e.Blur, 0, 20, .5, v => e.Blur = v) : null,
-            Scale(L("FPS limit", "Предел FPS"), e.Fps, 5, 60, 1, v => e.Fps = (int)v),
+            Toggle(L("Automatic FPS · up to 60 on AC, 15 on battery", "Авто FPS · до 60 от сети, 15 от батареи"),
+                e.AutoFps, v => { e.AutoFps = v; fps.IsEnabled = !v; }),
+            fps,
+            Wrap(Label(L("Render resolution", "Разрешение отрисовки")),
+                Choice(new[] { "100 %", "75 %", "50 %", L("Automatic", "Автоматически") },
+                    Array.IndexOf(scales, e.ResolutionScale), i => e.ResolutionScale = scales[i])),
             Toggle(L("Pause on battery", "Пауза при питании от батареи"), e.PauseOnBattery, v => e.PauseOnBattery = v),
             Toggle(L("Pause for full-screen apps", "Пауза для полноэкранных приложений"), e.PauseFullscreen, v => e.PauseFullscreen = v),
             Wrap(Btn(L("Save", "Сохранить"), () => { Save(); Notify(L("Saved", "Сохранено")); }),

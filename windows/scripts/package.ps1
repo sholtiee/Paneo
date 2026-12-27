@@ -17,9 +17,10 @@ Copy-Item windows/LICENSE-Newtonsoft.txt $stage
 if (Test-Path 'Scenes/Examples') {
     New-Item "$stage/Scenes" -ItemType Directory -Force | Out-Null
     Copy-Item Scenes/Examples "$stage/Scenes/" -Recurse
-    if (Test-Path Scenes/Template) { Copy-Item Scenes/Template "$stage/Scenes/" -Recurse }
+    Copy-Item Scenes/Template "$stage/Scenes/" -Recurse
     Copy-Item Scenes/Agent.*.md "$stage/Scenes/"
 }
+$required += @('Scenes/Template/scene.js', 'Scenes/Template/preview.png', 'Scenes/Template/manifest.json')
 foreach ($file in $required) {
     $path = Join-Path $stage $file
     if (!(Test-Path $path -PathType Leaf)) { throw "Missing $file" }

@@ -70,6 +70,8 @@ public sealed class ScenePackage
     {
         ["scene.js"] = 512 * 1024, ["manifest.json"] = 64 * 1024, ["preview.png"] = 2 * 1024 * 1024
     };
+    internal static IEnumerable<string> Filenames => Limits.Keys;
+    public bool SameAs(ScenePackage other) => Filenames.All(name => files[name].SequenceEqual(other.files[name]));
     public Manifest Manifest { get; private set; }
     readonly Dictionary<string, byte[]> files = new Dictionary<string, byte[]>();
 

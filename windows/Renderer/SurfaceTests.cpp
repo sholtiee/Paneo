@@ -28,5 +28,16 @@ int main() {
     if(status.state()!=Playback::loading) return 7;
     status.include(true,true,true);
     if(status.state()!=Playback::loading) return 8;
+    if(validOpacity(-1e-14) || validOpacity(1+1e-14) || !validOpacity(0) || !validOpacity(1)) return 9;
+    if(validExtent(-1) || validExtent(std::numeric_limits<double>::quiet_NaN()) || !validExtent(0)) return 10;
+    GifTimeline gif;
+    for(unsigned delay:{10,40,25,25}) gif.append(delay);
+    if(!gif.trim(.25,.75) || gif.frame(0,true)!=1 || gif.frame(.26,true)!=2) return 11;
+    if(gif.frame(.5,true)!=1 || gif.frame(36.5,false)!=2) return 12;
+    if(gif.trim(1.,0) || gif.trim(.5,.4) || !gif.trim(0.,0) || gif.frame(1.,false)!=3) return 13;
+    if(renderScale(0,3840,2160,false)!=.5 || renderScale(0,960,640,true)!=1 ||
+       renderScale(.75,3840,2160,true)!=.75) return 14;
+    if(effectiveFps(45,true,true,144)!=15 || effectiveFps(45,true,false,120)!=60 ||
+       effectiveFps(45,true,false,30)!=30 || effectiveFps(45,false,true,60)!=45) return 15;
     std::cout<<"Synthetic projections, refresh rates and suspend passed\n";
 }
