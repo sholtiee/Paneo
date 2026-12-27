@@ -19,7 +19,7 @@ PACKAGE = ("manifest.json", "preview.png", "scene.js")
 SOURCES = (
     "Agent.en.md", "Agent.ru.md", "README.md", "CMakeLists.txt", "check.py",
     "include/paneo_scene.h", "src/physics.cpp", "src/physics.hpp",
-    "src/physics_js.inc", "src/scene.cpp", "tools/runner.cpp",
+    "src/physics_js.inc", "src/drawing_js.inc", "src/scene.cpp", "tools/runner.cpp",
     "tests/packages.py", "tests/runtime.cpp", "tests/physics.cpp",
     "vendor/README.md",
 )

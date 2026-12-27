@@ -45,7 +45,15 @@ struct PaneoScene {
     JSRuntime *runtime = nullptr;
     JSContext *ctx = nullptr;
     JSValue params = JS_UNDEFINED;
-    JSValue frame = JS_UNDEFINED;
+    enum Hook { Frame, Init, Resize, Settings, Update, Render, Dispose, HookCount };
+    JSValue callbacks[HookCount];
+    Hook phase = HookCount;
+    bool settingsDirty = true;
+    double remainder = 0;
+    std::uint64_t ticks = 0;
+    PaneoScene() {
+        for (auto &callback : callbacks) callback = JS_UNDEFINED;
+    }
     Clock::time_point deadline;
     unsigned seed = 0;
     std::uint32_t randomState = 0;
@@ -53,14 +61,22 @@ struct PaneoScene {
     char error[384] = {};
     std::string output;
     int count = 0;
-    bool drawing = false;
+
 
 #include "physics_js.inc"
 
     ~PaneoScene() {
         if (ctx) {
+            JS_UpdateStackTop(runtime);
+            if (previous >= 0 && !error[0] && !JS_IsUndefined(callbacks[Dispose])) {
+                deadline = Clock::now() + std::chrono::milliseconds(15);
+                phase = Dispose;
+                JSValue result = JS_Call(ctx, callbacks[Dispose], JS_UNDEFINED, 0, nullptr);
+                if (JS_IsException(result)) JS_FreeValue(ctx, JS_GetException(ctx));
+                JS_FreeValue(ctx, result);
+            }
             JS_FreeValue(ctx, params);
-            JS_FreeValue(ctx, frame);
+            for (auto callback : callbacks) JS_FreeValue(ctx, callback);
             JS_FreeContext(ctx);
         }
         if (runtime) JS_FreeRuntime(runtime);
@@ -115,9 +131,9 @@ struct PaneoScene {
         const int n = fields[shape];
         double values[5], opacity = 1;
         char rgb[7];
-        if (!s.drawing || (argc != n + 1 && (n == 0 || argc != n + 2)) ||
+        if ((s.phase != Frame && s.phase != Render) || (argc != n + 1 && (n == 0 || argc != n + 2)) ||
             !color(ctx, args[n], rgb))
-            return JS_ThrowTypeError(ctx, "%s requires #RRGGBB and valid arguments inside frame()", names[shape]);
+            return JS_ThrowTypeError(ctx, "%s requires #RRGGBB and valid arguments inside frame() or render()", names[shape]);
         if (shape == Background) {
             s.output.replace(sizeof(Prefix) - 1, sizeof(rgb), rgb, sizeof(rgb));
             return JS_UNDEFINED;
@@ -194,9 +210,8 @@ struct PaneoScene {
         ctx = JS_NewContext(runtime);
         if (!ctx) return fail("Unable to allocate JS context");
         JS_SetContextOpaque(ctx, this);
-        params = JS_ParseJSON(ctx, json, std::strlen(json), "parameters.json");
-        if (JS_IsException(params)) return exception();
-        if (!JS_IsObject(params) || JS_IsArray(params)) return fail("Expected a JSON parameter object");
+        setParameters(json);
+        if (error[0]) return;
 
         JSValue global = JS_GetGlobalObject(ctx);
         auto bind = [&](const char *name, int argc, int shape) {
@@ -212,10 +227,108 @@ struct PaneoScene {
         if (!ok) return exception();
         if (!evaluate("delete globalThis.Date; delete globalThis.performance;"
                       "delete globalThis.SharedArrayBuffer; delete globalThis.Atomics;",
-                      "runtime.js") || !evaluate(source, "scene.js")) return;
-        frame = JS_Eval(ctx, "frame", 5, "scene.js", EvalFlags);
-        if (JS_IsException(frame)) return exception();
-        if (!JS_IsFunction(ctx, frame)) fail("Define function frame(state) in scene.js");
+                      "runtime.js")) return;
+        static constexpr char drawing[] =
+#include "drawing_js.inc"
+        ;
+        if (!evaluate(drawing, "drawing.js") || !evaluate(source, "scene.js")) return;
+
+        constexpr const char *names[] = {"frame", "init", "resize", "onSettingsChanged",
+                                         "update", "render", "dispose"};
+        for (int i = Frame; i < HookCount; ++i) {
+            char lookup[128];
+            std::snprintf(lookup, sizeof(lookup), "typeof %s === 'undefined' ? undefined : %s",
+                          names[i], names[i]);
+            auto &fn = callbacks[i];
+            fn = JS_Eval(ctx, lookup, std::strlen(lookup), "scene.js", EvalFlags);
+            if (JS_IsException(fn)) return exception();
+            if (JS_IsUndefined(fn)) continue;
+            if (!JS_IsFunction(ctx, fn)) return fail("Scene hooks must be functions");
+            // A legacy frame() always wins. Its helper names remain private to it.
+            if (i == Frame) return;
+        }
+        if (JS_IsUndefined(callbacks[Render])) fail("Define frame(state) or render(state) in scene.js");
+    }
+
+    void setParameters(const char *json) {
+        if (!json || std::strlen(json) > 65536) return fail("Invalid parameter data");
+        JSValue next = JS_ParseJSON(ctx, json, std::strlen(json), "parameters.json");
+        if (JS_IsException(next)) return exception();
+        if (!JS_IsObject(next) || JS_IsArray(next)) {
+            JS_FreeValue(ctx, next);
+            return fail("Expected a JSON parameter object");
+        }
+        JS_FreeValue(ctx, params);
+        params = next;
+        settingsDirty = true;
+    }
+
+    bool invoke(Hook hook, double time, double dt) {
+        if (JS_IsUndefined(callbacks[hook])) return true;
+        JSValue state = JS_NewObjectProto(ctx, JS_NULL);
+        JSValue cursor = JS_NewObjectProto(ctx, JS_NULL);
+        const bool ok = !JS_IsException(state) && !JS_IsException(cursor) &&
+            put(ctx, cursor, "x", JS_NewFloat64(ctx, viewport.cursor.x)) &&
+            put(ctx, cursor, "y", JS_NewFloat64(ctx, viewport.cursor.y)) &&
+            put(ctx, cursor, "active", JS_NewBool(ctx, viewport.active)) &&
+            put(ctx, state, "cursor", JS_DupValue(ctx, cursor)) &&
+            put(ctx, state, "seed", JS_NewUint32(ctx, seed)) &&
+            put(ctx, state, "time", JS_NewFloat64(ctx, time)) &&
+            put(ctx, state, "dt", JS_NewFloat64(ctx, dt)) &&
+            put(ctx, state, "tick", JS_NewFloat64(ctx, double(ticks))) &&
+            put(ctx, state, "width", JS_NewFloat64(ctx, viewport.width)) &&
+            put(ctx, state, "height", JS_NewFloat64(ctx, viewport.height)) &&
+            put(ctx, state, "params", JS_DupValue(ctx, params));
+        JS_FreeValue(ctx, cursor);
+        if (!ok) {
+            JS_FreeValue(ctx, state);
+            exception();
+            return false;
+        }
+        int argc = 0;
+        JSValue args[3];
+        if (hook == Resize) {
+            args[argc++] = JS_NewFloat64(ctx, viewport.width);
+            args[argc++] = JS_NewFloat64(ctx, viewport.height);
+        } else if (hook == Settings) args[argc++] = params;
+        else if (hook == Update) args[argc++] = JS_NewFloat64(ctx, dt);
+        args[argc++] = state;
+        phase = hook;
+        JSValue result = JS_Call(ctx, callbacks[hook], JS_UNDEFINED, argc, args);
+        phase = HookCount;
+        JS_FreeValue(ctx, state);
+        if (JS_IsException(result)) exception();
+        else if (!JS_IsUndefined(result) || JS_IsJobPending(runtime))
+            fail("Scene callbacks must be synchronous and return undefined");
+        JS_FreeValue(ctx, result);
+        return !expired();
+    }
+
+    bool runHooks(double time, double dt, bool first, bool resized) {
+        if (!JS_IsUndefined(callbacks[Frame])) return invoke(Frame, time, dt);
+        if (first && !invoke(Init, time, 0)) return false;
+        if (resized && !invoke(Resize, time, 0)) return false;
+        if (settingsDirty) {
+            settingsDirty = false;
+            if (!invoke(Settings, time, 0)) return false;
+        }
+        // A single simulation clock per scene, independent of display refresh.
+        // Explicit advance in update() consumes the tick instead of doubling it.
+        constexpr double step = paneo::World::Step;
+        remainder += dt;
+        while (remainder + 1e-12 >= step) {
+            remainder = remainder > step ? remainder - step : 0;
+            ++ticks;
+            stepped = false;
+            elapsed = step;
+            if (!invoke(Update, ticks * step, step)) return false;
+            if (!stepped && !world.advance(step, viewport)) {
+                fail(world.error());
+                return false;
+            }
+            if (expired()) return false;
+        }
+        return invoke(Render, time, dt);
     }
 
     const char *render(double t, double w, double h, double x, double y, bool active) {
@@ -229,6 +342,8 @@ struct PaneoScene {
         }
         if (!active) x = y = 0;
         const double dt = previous < 0 || t - previous > 0.25 ? 0 : t - previous;
+        const bool first = previous < 0;
+        const bool resized = first || viewport.width != w || viewport.height != h;
         previous = t;
         elapsed = dt;
         viewport = {w, h, {x, y}, active};
@@ -236,32 +351,7 @@ struct PaneoScene {
         count = 0;
         output.assign(Prefix);
         output.append(R"(#000000","commands":[)");
-        JSValue state = JS_NewObjectProto(ctx, JS_NULL);
-        JSValue cursor = JS_NewObjectProto(ctx, JS_NULL);
-        bool ok = !JS_IsException(state) && !JS_IsException(cursor) &&
-                  put(ctx, cursor, "x", JS_NewFloat64(ctx, x)) &&
-                  put(ctx, cursor, "y", JS_NewFloat64(ctx, y)) &&
-                  put(ctx, cursor, "active", JS_NewBool(ctx, active)) &&
-                  put(ctx, state, "cursor", JS_DupValue(ctx, cursor)) &&
-                  put(ctx, state, "seed", JS_NewUint32(ctx, seed)) &&
-                  put(ctx, state, "time", JS_NewFloat64(ctx, t)) &&
-                  put(ctx, state, "dt", JS_NewFloat64(ctx, dt)) &&
-                  put(ctx, state, "width", JS_NewFloat64(ctx, w)) &&
-                  put(ctx, state, "height", JS_NewFloat64(ctx, h)) &&
-                  put(ctx, state, "params", JS_DupValue(ctx, params));
-        JS_FreeValue(ctx, cursor);
-        if (ok) {
-            drawing = true;
-            JSValue result = JS_Call(ctx, frame, JS_UNDEFINED, 1, &state);
-            drawing = false;
-            ok = !JS_IsException(result);
-            if (ok && (!JS_IsUndefined(result) || JS_IsJobPending(runtime)))
-                fail("frame must be synchronous and return undefined");
-            JS_FreeValue(ctx, result);
-        }
-        JS_FreeValue(ctx, state);
-        if (!ok) exception();
-        if (expired()) return nullptr;
+        if (!runHooks(t, dt, first, resized)) return nullptr;
         output.append("]}");
         return output.c_str();
     }
@@ -288,6 +378,14 @@ const char *paneo_scene_frame(PaneoScene *scene, double t, double w, double h,
         scene->fail("Unable to render frame");
         return nullptr;
     }
+}
+
+int paneo_scene_set_parameters(PaneoScene *scene, const char *json) {
+    if (!scene || scene->error[0]) return 0;
+    JS_UpdateStackTop(scene->runtime);
+    scene->deadline = Clock::now() + std::chrono::milliseconds(50);
+    scene->setParameters(json);
+    return scene->expired() ? 0 : 1;
 }
 
 const char *paneo_scene_error(const PaneoScene *scene) {

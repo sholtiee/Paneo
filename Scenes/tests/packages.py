@@ -33,6 +33,13 @@ with tempfile.TemporaryDirectory() as tmp:
         with zipfile.ZipFile(archive) as check:
             if set(check.namelist()) != {"manifest.json", "scene.js", "preview.png"}:
                 raise RuntimeError("Non-flat archive")
+        if folder.name == "Template":
+            updated = cli(target, "--runner", runner, "--frame", "--resize", "700", "450",
+                          "--change", '{"color":"#DECAFB","speed":1.5}', "--frames", "10")
+            if b"#DECAFB" not in updated or json.loads(updated)["commands"][-1][1:3] != [350, 225]:
+                raise RuntimeError("resize or settings callback failed")
+            for bad in ['{"color":"blue"}', '{"speed":4}', '{"cursor":1}', '{"unknown":true}']:
+                cli(target, "--runner", runner, "--change", bad, valid=False)
         metadata = target / "manifest.json"
         m = json.loads(metadata.read_text(encoding="utf-8"))
         for bound, dimensions in [("min", (480, 960)), ("max", (4800, 1440))]:

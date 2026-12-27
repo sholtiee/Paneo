@@ -19,6 +19,9 @@ PaneoScene *paneo_scene_create(const char *source, const char *parameters_json,
 const char *paneo_scene_frame(PaneoScene *scene, double time_seconds,
                                double width, double height, double cursor_x,
                                double cursor_y, int cursor_active);
+/* Queue a complete, host-validated parameter object for the next frame.
+   Returns 1 on success. A zero result is terminal, like a failed frame. */
+int paneo_scene_set_parameters(PaneoScene *scene, const char *parameters_json);
 const char *paneo_scene_error(const PaneoScene *scene);
 void paneo_scene_destroy(PaneoScene *scene);
 

@@ -149,8 +149,22 @@ def check(args):
                 and 1 <= args.fps <= 240, "Invalid dimensions, frame count or FPS")
         x, y = args.cursor or (0, 0)
         config = [w, h, args.fps, args.frames, x, y, int(args.cursor is not None)]
+        data = json.dumps(defaults).encode() + b"\n"
+        if args.resize or args.change is not None:
+            require(args.frames >= 2, "Scene changes need at least two frames")
+            w, h = args.resize or args.size
+            require(0 < w <= 1000000 and 0 < h <= 1000000, "Invalid resized dimensions")
+            config.extend([w, h])
+            if args.change is not None:
+                overrides = json.loads(args.change, object_pairs_hook=unique)
+                require(type(overrides) is dict and overrides.keys() <= defaults.keys(),
+                        "Expected an object with known parameter IDs")
+                modified = [dict(p, default=overrides.get(p["id"], p["default"]))
+                            for p in manifest["parameters"]]
+                data += json.dumps(settings(dict(manifest, parameters=modified))).encode()
+            data += b"\n"
         result = subprocess.run([str(args.runner.resolve()), *map(str, config)],
-                                input=json.dumps(defaults).encode() + b"\n" + files["scene.js"],
+                                input=data + files["scene.js"],
                                 stdout=subprocess.PIPE, timeout=30, check=True)
         snapshot = json.loads(result.stdout)
         if args.preview:
@@ -181,12 +195,15 @@ def main():
     parser.add_argument("--frames", type=int, default=121)
     parser.add_argument("--fps", type=int, default=60)
     parser.add_argument("--cursor", type=int, nargs=2, metavar=("X", "Y"))
+    parser.add_argument("--resize", type=int, nargs=2, metavar=("WIDTH", "HEIGHT"),
+                        help="change the viewport halfway through the run")
+    parser.add_argument("--change", metavar="JSON", help="override settings halfway through the run")
     parser.add_argument("--frame", action="store_true", help="print final command JSON")
     parser.add_argument("--preview", action="store_true", help="replace preview.png (requires Pillow 9.1+)")
     parser.add_argument("--pack", type=Path, help="write a new flat ZIP .paneowallpaper")
     args = parser.parse_args()
-    if (args.frame or args.preview) and not args.runner:
-        parser.error("--frame and --preview require --runner")
+    if (args.frame or args.preview or args.resize or args.change is not None) and not args.runner:
+        parser.error("--frame, --preview, --resize and --change require --runner")
     try:
         check(args)
     except (ValueError, TypeError, RecursionError, OSError, ImportError,
