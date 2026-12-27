@@ -26,6 +26,17 @@ class Logger {
 
 class LogWindowController: NSWindowController, NSWindowDelegate {
 
+    override func windowDidLoad() {
+        super.windowDidLoad()
+        window?.title = String(localized: "Paneo Logging")
+        for item in window?.toolbar?.items ?? [] where item.action == #selector(clearClicked(_:)) {
+            let label = String(localized: "Clear Log")
+            item.label = label
+            item.paletteLabel = label
+            item.toolTip = label
+        }
+    }
+
     @IBAction func clearClicked(_ sender: Any) {
         (contentViewController as? LogViewController)?.clear()
     }
