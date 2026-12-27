@@ -40,7 +40,7 @@ internal sealed partial class Shell
         var surface = new PreviewSurface { Height = 210, VerticalAlignment = VerticalAlignment.Center };
         previewSurface = surface;
         previewStatus = Label(L("Preview is muted. Apply changes to hear video audio.", "Предпросмотр без звука. Примените обои, чтобы услышать звук."));
-        var previewPanel = Col(new Border { Background = Solid("#102340"), Child = surface }, previewStatus);
+        var previewPanel = Col(PanelBorder(surface, "Field"), previewStatus);
         previewPanel.Visibility = Visibility.Collapsed;
 
         void Preview()
@@ -73,7 +73,7 @@ internal sealed partial class Shell
                     draftInPreview = draft != null;
                     previewStatus.Text = L("Loading…", "Загрузка…");
                 }
-                catch (Exception ex) { previewStatus.Text = ex.Message; }
+                catch (Exception ex) { previewStatus.Text = Detail(ex.Message); }
             }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
@@ -140,7 +140,7 @@ internal sealed partial class Shell
                 scroll.ScrollToTop();
                 OpenEditor();
             };
-            Add(Card(parameters, Scale(L("Speed", "Скорость"), e.Speed, .25, 3, .05, v => e.Speed = v), Toggle(L("React to pointer", "Реакция на курсор"), e.Cursor, v => e.Cursor = v),
+            Add(Card(parameters, Scale(L("Speed", "Скорость"), e.Speed, .25, 4, .05, v => e.Speed = v), Toggle(L("Send pointer position to the scene", "Передавать сцене позицию курсора"), e.Cursor, v => e.Cursor = v),
                 Label(L("Saving in your editor updates only the preview. Save a working version to the library before applying it.",
                     "Сохранение в редакторе обновляет только предпросмотр. Перед применением сохраните рабочую версию в библиотеку.")),
                 Wrap(Btn(L("Edit a copy", "Открыть копию в редакторе"), beginEditing), saveDraft, restoreDraft,
@@ -170,7 +170,7 @@ internal sealed partial class Shell
                     Toggle(L("Loop", "Зациклить"), e.Loop, v => e.Loop = v)),
                 Scale(L("Position X", "Позиция X"), e.AnchorX, 0, 1, .01, v => e.AnchorX = v),
                 Scale(L("Position Y", "Позиция Y"), e.AnchorY, 0, 1, .01, v => e.AnchorY = v),
-                Scale(L("Speed", "Скорость"), e.Speed, .25, 3, .05, v => e.Speed = v),
+                Scale(L("Speed", "Скорость"), e.Speed, .25, 4, .05, v => e.Speed = v),
                 Wrap(Time(L("From, s", "С, сек"), e.Start, v => e.Start = v),
                     Time(L("Until, s (0 = full)", "До, сек (0 = конец)"), e.End, v => e.End = v)),
                 item.Type == "video" ? Scale(L("Volume", "Громкость"), e.Volume, 0, 1, .01, v => e.Volume = v) : null,
@@ -250,13 +250,13 @@ internal sealed partial class Shell
                 if (media == null) continue;
                 int position = g.Playlist.IndexOf(id);
                 row.Children.Add(Wrap(Label((g.Selected == id ? "▶  " : "") + media.Title(state.Russian)),
-                    Btn("↑", () =>
+                    Named(Btn("↑", () =>
                     {
                         if (position == 0) return;
                         g.Playlist.RemoveAt(position); g.Playlist.Insert(position - 1, id); Save(); Navigate(current);
-                    }),
+                    }), L("Move up", "Поднять выше")),
                     Btn(L("Edit", "Изменить"), () => { selectedMedia = id; activeGroup = index; Navigate(editorIndex); }),
-                    Btn("×", () => { g.Playlist.Remove(id); g.Index = 0; Save(); Navigate(current); })));
+                    Named(Btn("×", () => { g.Playlist.Remove(id); g.Index = 0; Save(); Navigate(current); }), L("Remove from playlist", "Убрать из плейлиста"))));
             }
             var options = state.Library.Where(x => !g.Playlist.Contains(x.Id)).ToList();
             int choice = 0;

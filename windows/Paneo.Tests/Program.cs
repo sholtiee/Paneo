@@ -25,6 +25,7 @@ partial class Tests
             state.Language = "en";
             Files.Save(path, state);
             Check(!Files.Load<Settings>(path).Russian, "Atomic replacement");
+            Themes(temp);
             Windows();
             Personalization();
             Wallpapers(temp);

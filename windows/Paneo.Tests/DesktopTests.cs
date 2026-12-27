@@ -102,6 +102,10 @@ partial class Tests
         var actual = Config()["groups"][0];
         Check((string)actual["mode"] == "panorama" && actual["displays"].Count() == 2, "Single group across two displays");
         Check((int)actual["parameters"]["StarCount"] == 7 && (bool)actual["parameters"]["light"], "Typed settings and case");
+        plan.Styles[media.Id].Speed = 4;
+        plan.Styles[media.Id].Cursor = true;
+        var accelerated = Config(true)["groups"][0];
+        Check((double)accelerated["speed"] == 4 && (bool)accelerated["cursor"], "Preview accepts a fourfold scene clock and pointer");
         Check((int)actual["fps"] == 30 && (double)actual["volume"] == 0 && (double)actual["anchorX"] == .5, "Safe initial settings");
         media.Settings.Parameters["StarCount"] = 2;
         Check((int)Config()["groups"][0]["parameters"]["StarCount"] == 7, "Saved profile settings are independent");

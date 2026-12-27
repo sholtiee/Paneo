@@ -58,7 +58,7 @@ internal sealed partial class Shell
                 }
                 else { selectedMedia = Import(source).Id; added++; }
             }
-            catch (Exception ex) { error = L("Import failed: ", "Ошибка импорта: ") + ex.Message; }
+            catch (Exception ex) { error = L("Import failed: ", "Ошибка импорта: ") + Detail(ex.Message); }
         }
         Save();
         Navigate(libraryIndex);
@@ -117,9 +117,9 @@ internal sealed partial class Shell
                 title.TextTrimming = TextTrimming.CharacterEllipsis;
                 title.TextWrapping = TextWrapping.NoWrap; title.MaxWidth = 176;
                 Named(tile, item.Title(state.Russian));
-                tile.Content = Col(new Border { Background = Solid("#DBE6F6"), Child = image }, title,
+                tile.Content = Col(PanelBorder(image, "Map"), title,
                     Label((item.Favorite ? "★   " : "") + (item.Type == "scene" ? "JavaScript" : item.Type == "gif" ? "GIF" : L("Video", "Видео")), 12));
-                tile.Background = Brushes.White; tile.Margin = new Thickness(0, 0, 10, 10); tile.ToolTip = item.Path;
+                tile.SetResourceReference(Control.BackgroundProperty, "Card"); tile.Margin = new Thickness(0, 0, 10, 10); tile.ToolTip = item.Path;
                 collection.Children.Add(tile);
             }
             summary.Text = collection.Children.Count > 0 ? L("Wallpapers: ", "Обои: ") + collection.Children.Count :

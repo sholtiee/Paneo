@@ -47,19 +47,24 @@ internal sealed partial class Shell
             double scale = Math.Min(660d / (displays.Max(d => d.Bounds.Right) - left), 176d / (displays.Max(d => d.Bounds.Bottom) - top));
             void Shape(Box area, string fill, string stroke, string text)
             {
-                var block = new Border { Background = Solid(fill), BorderBrush = Solid(stroke), BorderThickness = new Thickness(1.5),
-                    Width = Math.Max(1, area.W * scale - 2), Height = Math.Max(1, area.H * scale - 2), ClipToBounds = true,
-                    CornerRadius = new CornerRadius(4), Child = Label(text, 11) };
+                var caption = Label(text, 11);
+                if (fill == "Accent") caption.SetResourceReference(TextBlock.ForegroundProperty, "OnAccent");
+                var block = PanelBorder(caption, fill, stroke);
+                block.BorderThickness = new Thickness(1.5);
+                block.Width = Math.Max(1, area.W * scale - 2);
+                block.Height = Math.Max(1, area.H * scale - 2);
+                block.ClipToBounds = true;
+                block.CornerRadius = new CornerRadius(4);
                 Canvas.SetLeft(block, (area.X - left) * scale + 9);
                 Canvas.SetTop(block, (area.Y - top) * scale + 6);
                 canvas.Children.Add(block);
             }
-            foreach (var display in displays) Shape(Windows.Area(display), "#EDF2FA", "#9CB1CC", display.DeviceName);
+            foreach (var display in displays) Shape(Windows.Area(display), "Map", "Outline", display.DeviceName);
             if (active == null || cmd == null) return;
             active.Bounds = Windows.Read(active.Handle, active.Pid)?.Bounds ?? active.Bounds;
-            Shape(active.Bounds, "#30839BC0", "#617BA0", "");
+            Shape(active.Bounds, "Card", "Ink", "");
             if (cmd.Id == "undo" || cmd.Id == "redo" || cmd.Id == "recover" || cmd.Id == "paneo-map") return;
-            Shape(Plan(cmd, active, picked).Bounds, "#663597FA", "#195CC6", active.App);
+            Shape(Plan(cmd, active, picked).Bounds, "Accent", "OnAccent", active.App);
         }
 
         void Filter(Command selected)
@@ -82,6 +87,7 @@ internal sealed partial class Shell
         }
         commands.SelectionChanged += (_, __) => Preview();
         commands.MouseDoubleClick += (_, __) => Apply();
+        commands.PreviewKeyDown += (_, e) => { if (e.Key == Key.Enter) { Apply(); e.Handled = true; } };
         search.TextChanged += (_, __) => Filter(null);
         search.PreviewKeyDown += (_, e) =>
         {
