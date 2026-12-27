@@ -18,8 +18,10 @@ class GreenButtonManager {
         }
     }
 
+    var paused = false { didSet { toggleListening() } }
+
     private func toggleListening() {
-        if Defaults.greenButtonOverride.enabled {
+        if !paused && Defaults.greenButtonOverride.enabled {
             if !eventMonitor.running {
                 eventMonitor.start()
             }

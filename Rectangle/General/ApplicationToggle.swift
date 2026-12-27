@@ -4,6 +4,7 @@ import Cocoa
 
 class ApplicationToggle: NSObject {
 
+    var paused = false
     private var disabledApps = Set<String>()
     public private(set) static var frontAppId: String? = Bundle.main.bundleIdentifier
     public private(set) static var frontAppName: String? = "Paneo"
@@ -97,13 +98,14 @@ class ApplicationToggle: NSObject {
 
         let activatedApplicationPid = application.processIdentifier
         DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(50)) {
-            guard let activatedApplication = NSRunningApplication(processIdentifier: activatedApplicationPid),
+            guard !self.paused, let activatedApplication = NSRunningApplication(processIdentifier: activatedApplicationPid),
                   activatedApplication.bundleIdentifier == bundleIdentifier else { return }
             AccessibilityElement(activatedApplicationPid).enhancedUserInterface = false
         }
     }
 
     @objc func receiveFrontAppChangeNote(_ notification: Notification) {
+        guard !paused else { return }
         if let application = notification.userInfo?["NSWorkspaceApplicationKey"] as? NSRunningApplication {
             Self.frontAppId = application.bundleIdentifier
             Self.frontAppName = application.localizedName
