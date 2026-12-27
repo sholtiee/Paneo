@@ -15,6 +15,24 @@ enum WallpaperFiles {
         return panel.runModal() == .OK ? panel.urls : []
     }
 
+    nonisolated static func sources(_ file: URL) throws -> [WallpaperItem] {
+        let properties = try file.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard properties.isDirectory == true,
+              !FileManager.default.fileExists(atPath: file.appendingPathComponent("manifest.json").path)
+        else { return [try load(file)] }
+        guard properties.isSymbolicLink != true else { throw WallpaperError.unsupported }
+        let keys: [URLResourceKey] = [.isRegularFileKey, .isSymbolicLinkKey]
+        let urls = try FileManager.default.contentsOfDirectory(at: file, includingPropertiesForKeys: keys, options: [.skipsHiddenFiles])
+        let media = urls.sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+            .compactMap { url -> WallpaperItem? in
+                guard let info = try? url.resourceValues(forKeys: Set(keys)), info.isRegularFile == true, info.isSymbolicLink != true
+                else { return nil }
+                return try? WallpaperItem.load(url)
+            }
+        guard !media.isEmpty else { throw WallpaperError.unsupported }
+        return media
+    }
+
     nonisolated static func load(_ file: URL) throws -> WallpaperItem {
         let isArchive = ["paneowallpaper", "zip"].contains(file.pathExtension.lowercased())
         if isArchive, try file.resourceValues(forKeys: [.isDirectoryKey]).isDirectory != true {

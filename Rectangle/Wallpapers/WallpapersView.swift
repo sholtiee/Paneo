@@ -340,7 +340,7 @@ struct WallpapersView: View {
         perform {
             guard let copy = try WallpaperFiles.copyScene(from: url) else { return }
             query = ""; favorites = false
-            selection = service.add(copy)
+            selection = try service.add([copy])
             try WallpaperFiles.edit(copy)
         }
     }
@@ -349,9 +349,9 @@ struct WallpapersView: View {
         Task {
             for url in urls {
                 do {
-                    let source = try await Task.detached { try WallpaperFiles.load(url) }.value
+                    let source = try await Task.detached { try WallpaperFiles.sources(url) }.value
                     query = ""; favorites = false
-                    selection = service.add(source)
+                    selection = try service.add(source)
                 } catch { service.error = url.lastPathComponent + ": " + error.localizedDescription }
             }
         }

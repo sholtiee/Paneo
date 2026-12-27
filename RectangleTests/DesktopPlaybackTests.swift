@@ -46,17 +46,24 @@ final class DesktopPlaybackTests: XCTestCase {
                 try await Task.sleep(nanoseconds: 80_000_000)
             }
             let a = try XCTUnwrap(visibleFrame(), "\(source.lastPathComponent) \(service.error)")
-            try await Task.sleep(nanoseconds: 430_000_000)
-            let b = try XCTUnwrap(visibleFrame())
-            XCTAssertFalse(a === b, source.lastPathComponent)
+            // The test runner and XPC may be background-throttled. Require a *different*
+            // visible frame, not just a callback within a fixed sleep interval.
+            func waitForChange(from old: CGImage) async throws {
+                for _ in 0..<40 {
+                    if let image = visibleFrame(), image !== old { return }
+                    if !service.error.isEmpty { break }
+                    try await Task.sleep(nanoseconds: 50_000_000)
+                }
+                XCTFail("\(source.lastPathComponent): no new visible frame in 2s; \(service.reasons) \(service.error)")
+            }
+            try await waitForChange(from:a)
             service.togglePause()
             try await Task.sleep(nanoseconds: 250_000_000)
             let frozen = try XCTUnwrap(visibleFrame())
             try await Task.sleep(nanoseconds: 300_000_000)
             XCTAssertTrue(visibleFrame() === frozen)
             service.togglePause()
-            try await Task.sleep(nanoseconds: 350_000_000)
-            XCTAssertFalse(visibleFrame() === frozen)
+            try await waitForChange(from:frozen)
             XCTAssertTrue(service.error.isEmpty, service.error)
             print("LIVE \(source.lastPathComponent): \(a.width)×\(a.height); playback, pause, resume")
             service.stop()

@@ -1387,6 +1387,24 @@
         }
       }
     },
+    "Center image | По центру" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Center image"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По центру"
+          }
+        }
+      }
+    },
     "Center third | Средняя треть" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3615,6 +3633,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удерживайте комбинацию и двигайте курсор в любой части окна. Esc возвращает исходное положение и размер."
+          }
+        }
+      }
+    },
+    "Horizontal | По горизонтали" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По горизонтали"
           }
         }
       }
@@ -5955,6 +5991,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Наведите курсор на окно, удерживайте клавиши или кнопку, переместите курсор и отпустите. На трекпаде удерживайте клавиши и прокручивайте двумя пальцами. Для отмены вернитесь к центру или нажмите Esc."
+          }
+        }
+      }
+    },
+    "Position in frame | Положение в кадре" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position in frame"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Положение в кадре"
           }
         }
       }
@@ -9915,6 +9969,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Случайные цвета"
+          }
+        }
+      }
+    },
+    "Vertical | По вертикали" : {
+      "extractionState" : "manual",
+      "generatesSymbol" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По вертикали"
           }
         }
       }

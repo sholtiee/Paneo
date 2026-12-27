@@ -27,6 +27,9 @@ enum WallpaperFit: String, Codable, CaseIterable {
 struct WallpaperSettings: Codable, Equatable {
     var fit = WallpaperFit.fill
     var speed = 1.0, volume = 0.0
+    // Nil keeps old profile snapshots centered. Position is normalized from the top left.
+    var alignmentX: Double?, alignmentY: Double?
+    var position: CGPoint { CGPoint(x: alignmentX ?? 0.5, y: alignmentY ?? 0.5) }
     var duckAudio = true, loop = true
     var start = 0.0, end = 0.0
     var brightness = 0.0, contrast = 1.0, saturation = 1.0, dim = 0.0, blur = 0.0
@@ -39,6 +42,7 @@ struct WallpaperSettings: Codable, Equatable {
 
     var valid: Bool {
         (0.25...4).contains(speed) && (0...1).contains(volume)
+            && (0...1).contains(position.x) && (0...1).contains(position.y)
             && (0...604800).contains(start) && (end == 0 || (start < end && end <= 604800))
             && (-1...1).contains(brightness) && (0...2).contains(contrast)
             && (0...2).contains(saturation) && (0...1).contains(dim) && (0...40).contains(blur)
