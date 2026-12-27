@@ -66,7 +66,7 @@ struct PaneDesktop: View {
                                 }
                                 .frame(width:box.width,height:box.height).shadow(color:.black.opacity(0.08),radius:3,y:2)
                         }.buttonStyle(.plain).position(x:box.midX,y:box.midY)
-                        .accessibilityLabel(w.processName ?? "Window").help(w.processName ?? "Window")
+                        .accessibilityLabel(w.processName ?? String(localized: "Window")).help(w.processName ?? String(localized: "Window"))
                         .allowsHitTesting(onWindow != nil).accessibilityHidden(onWindow == nil)
                     }
                 }

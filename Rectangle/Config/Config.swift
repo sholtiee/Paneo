@@ -156,17 +156,17 @@ extension Defaults {
 
                 guard isSafe else {
                     AlertUtil.oneButtonAlert(
-                        question: "Refused to load PaneoConfig.json",
-                        text: "The configuration file at \(path) is a symlink or world-writable. Paneo has refused to load it. Remove the file or fix its permissions and try again."
+                        question: String(localized: "Refused to load PaneoConfig.json"),
+                        text: String(localized: "The configuration file at \(path) is a symlink or world-writable. Paneo has refused to load it. Remove the file or fix its permissions and try again.")
                     )
                     return
                 }
 
                 let response = AlertUtil.twoButtonAlert(
-                    question: "Apply Paneo configuration?",
-                    text: "A configuration file was found at \(path). Applying it will overwrite your current Paneo shortcuts and preferences. Apply now?",
-                    confirmText: "Apply",
-                    cancelText: "Cancel"
+                    question: String(localized: "Apply Paneo configuration?"),
+                    text: String(localized: "A configuration file was found at \(path). Applying it will overwrite your current Paneo shortcuts and preferences. Apply now?"),
+                    confirmText: String(localized: "Apply"),
+                    cancelText: String(localized: "Cancel")
                 )
                 guard response == .alertFirstButtonReturn else {
                     return
@@ -185,7 +185,10 @@ extension Defaults {
                     do {
                         try fm.removeItem(at: configURL)
                     } catch {
-                        AlertUtil.oneButtonAlert(question: "Error after loading from Support Dir", text: "Unable to rename/remove PaneoConfig.json from \(rectangleSupportURL) after loading.")
+                        AlertUtil.oneButtonAlert(
+                            question: String(localized: "Could not finish importing settings"),
+                            text: String(localized: "After importing, Paneo could not rename or remove PaneoConfig.json in \(rectangleSupportURL.path).")
+                        )
                     }
                 }
             }

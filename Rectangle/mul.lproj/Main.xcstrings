@@ -37,7 +37,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Find"
           }
         },
@@ -227,6 +227,12 @@
             "value" : "Tiefer"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -387,6 +393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Symbolleiste anpassen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Customize Toolbar…"
           }
         },
         "es" : {
@@ -559,7 +571,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paneo"
           }
         },
@@ -923,6 +935,12 @@
             "value" : "Höher"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raise"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1083,6 +1101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Transformationen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformations"
           }
         },
         "es" : {
@@ -1247,6 +1271,12 @@
             "value" : "Rechtschreibung"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spelling"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1409,6 +1439,12 @@
             "value" : "Standard verwenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Default"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1569,6 +1605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sprachausgabe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech"
           }
         },
         "es" : {
@@ -1741,7 +1783,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Find"
           }
         },
@@ -1939,7 +1981,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Enter Full Screen"
           }
         },
@@ -2137,7 +2179,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Quit Paneo"
           }
         },
@@ -2335,7 +2377,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "About Paneo"
           }
         },
@@ -2533,7 +2575,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Edit"
           }
         },
@@ -2723,6 +2765,12 @@
             "value" : "Stil kopieren"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Style"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2893,7 +2941,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Redo"
           }
         },
@@ -3083,6 +3131,12 @@
             "value" : "Schreibrichtung"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing Direction"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3243,6 +3297,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ersetzungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Substitutions"
           }
         },
         "es" : {
@@ -3407,6 +3467,12 @@
             "value" : "Intelligentes Kopieren/Einfügen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart Copy/Paste"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3569,6 +3635,12 @@
             "value" : "Enger"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tighten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3729,6 +3801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechtschreibung automatisch korrigieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct Spelling Automatically"
           }
         },
         "es" : {
@@ -3901,7 +3979,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Quit Paneo"
           }
         },
@@ -4089,6 +4167,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Standard verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Default"
           }
         },
         "es" : {
@@ -4336,6 +4420,12 @@
             "value" : "Drucken…"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print…"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4506,7 +4596,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Window"
           }
         },
@@ -4696,6 +4786,12 @@
             "value" : "Schrift"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4866,7 +4962,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Main Menu"
           }
         },
@@ -5056,6 +5152,12 @@
             "value" : "\tVon links nach rechts"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tLeft to Right"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5216,6 +5318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farben einblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Colors"
           }
         },
         "es" : {
@@ -5388,7 +5496,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "File"
           }
         },
@@ -5752,7 +5860,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Preferences…"
           }
         },
@@ -5950,7 +6058,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Use Selection for Find"
           }
         },
@@ -6140,6 +6248,12 @@
             "value" : "Speichern unter…"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save As…"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6300,6 +6414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Transformationen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformations"
           }
         },
         "es" : {
@@ -6472,7 +6592,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Not Authorized to Control Your Computer"
           }
         },
@@ -6668,6 +6788,12 @@
             "value" : "Keine verwenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use None"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6811,6 +6937,12 @@
             "value" : "Konflikt mit macOS Fenstermanagement"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflict with macOS tiling"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6927,6 +7059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ecken"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corners"
           }
         },
         "es" : {
@@ -7109,6 +7247,12 @@
             "value" : "Auswahl"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selection"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7271,6 +7415,12 @@
             "value" : "Intelligente Web- und E-Mail-Links"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart Links"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7428,6 +7578,12 @@
           }
         },
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
@@ -7593,6 +7749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kleinschreiben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make Lower Case"
           }
         },
         "es" : {
@@ -7765,7 +7927,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Ignore frontmost.app"
           }
         },
@@ -8102,6 +8264,12 @@
             "value" : "In Systemeinstellungen deaktivieren"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable in macOS"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8197,6 +8365,12 @@
             "value" : "In Paneo deaktivieren"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable in Paneo"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8290,6 +8464,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
           }
         },
         "es" : {
@@ -8408,6 +8588,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bildschirm"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display"
           }
         },
         "es" : {
@@ -8598,7 +8784,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "File"
           }
         },
@@ -8769,6 +8955,12 @@
             "value" : "Das Ziehen zum Bildschirmrand für das Anordnen von Fenstern ist sowohl in Paneo als auch in den macOS Systemeinstellungen aktiviert."
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag to screen edge tiling is enabled in both Paneo and macOS."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8820,7 +9012,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оба раскладывают окна, когда Вы перетягиваете их к краю экрана. Оставьте что-то одно."
+            "value" : "Привязка окон к краям экрана включена и в Paneo, и в macOS. Выберите один вариант."
           }
         },
         "sk" : {
@@ -8891,7 +9083,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Undo"
           }
         },
@@ -9081,6 +9273,12 @@
             "value" : "Rechtschreibung und Grammatik"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spelling and Grammar"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9251,7 +9449,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Close"
           }
         },
@@ -9415,6 +9613,12 @@
     },
     "Eighths" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eighths"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9500,7 +9704,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Extra Shortcuts"
           }
         },
@@ -9620,7 +9824,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Help"
           }
         },
@@ -9810,6 +10014,12 @@
             "value" : "Text"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9970,6 +10180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ersetzungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Substitutions"
           }
         },
         "es" : {
@@ -10142,7 +10358,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paneo Help"
           }
         },
@@ -10419,6 +10635,12 @@
             "value" : "Viertel"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fourths"
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10605,6 +10827,12 @@
             "value" : "Fett"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bold"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10762,6 +10990,12 @@
           }
         },
         "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
+          }
+        },
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Format"
@@ -10937,7 +11171,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "About"
           }
         },
@@ -11127,6 +11361,12 @@
             "value" : "Schrift"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11287,6 +11527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Standard verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Default"
           }
         },
         "es" : {
@@ -11459,7 +11705,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paste"
           }
         },
@@ -11649,6 +11895,12 @@
             "value" : "Schreibrichtung"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing Direction"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11819,7 +12071,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "View"
           }
         },
@@ -12009,6 +12261,12 @@
             "value" : "Rechtschreibung und Grammatik einblenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Spelling and Grammar"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12169,6 +12427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text ersetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text Replacement"
           }
         },
         "es" : {
@@ -12341,7 +12605,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Check for Updates…"
           }
         },
@@ -12531,6 +12795,12 @@
             "value" : "Intelligente Anführungszeichen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart Quotes"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12701,7 +12971,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "View"
           }
         },
@@ -12891,6 +13161,12 @@
             "value" : "Dokument jetzt prüfen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Document Now"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13061,7 +13337,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Services"
           }
         },
@@ -13251,6 +13527,12 @@
             "value" : "Tiefgestellt"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscript"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13411,6 +13693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kleiner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smaller"
           }
         },
         "es" : {
@@ -13583,7 +13871,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Open…"
           }
         },
@@ -13773,6 +14061,12 @@
             "value" : "Schriftlinie"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseline"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13933,6 +14227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blocksatz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justify"
           }
         },
         "es" : {
@@ -14097,6 +14397,12 @@
             "value" : "Nicht verwenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use None"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14259,6 +14565,12 @@
             "value" : "Zeichenabstand"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kern"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14419,6 +14731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "\tVon rechts nach links"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tRight to Left"
           }
         },
         "es" : {
@@ -14591,7 +14909,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "About"
           }
         },
@@ -14781,6 +15099,12 @@
             "value" : "Format"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14941,6 +15265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Änderungen zurücksetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revert to Saved"
           }
         },
         "es" : {
@@ -15113,7 +15443,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Show All"
           }
         },
@@ -15303,6 +15633,12 @@
             "value" : "Seitenleiste einblenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Sidebar"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15442,7 +15778,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Larger Width"
           }
         },
@@ -15552,6 +15888,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "\tVon links nach rechts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tLeft to Right"
           }
         },
         "es" : {
@@ -15714,6 +16056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle nach vorne bringen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring All to Front"
           }
         },
         "es" : {
@@ -15961,6 +16309,12 @@
             "value" : "Lineal einfügen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste Ruler"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16125,6 +16479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maximieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximize"
           }
         },
         "en-GB" : {
@@ -16319,6 +16679,12 @@
             "value" : "Rechtschreib- und Grammatikprüfung"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Grammar With Spelling"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16479,6 +16845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lineal kopieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Ruler"
           }
         },
         "es" : {
@@ -16647,6 +17019,12 @@
             "value" : "An den Rand bewegen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Edge"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16801,6 +17179,12 @@
     },
     "Ninths" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninths"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16917,7 +17301,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Services"
           }
         },
@@ -17107,6 +17491,12 @@
             "value" : "\tStandard"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tDefault"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17267,6 +17657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligaturen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligatures"
           }
         },
         "es" : {
@@ -17439,7 +17835,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "View Logging…"
           }
         },
@@ -17629,6 +18025,12 @@
             "value" : "Schriftlinie"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseline"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17791,6 +18193,12 @@
             "value" : "Zuletzt geöffnet"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Recent"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17951,6 +18359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weiter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loosen"
           }
         },
         "es" : {
@@ -18123,7 +18537,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Hide Paneo"
           }
         },
@@ -18317,6 +18731,12 @@
             "value" : "Mehr"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18505,7 +18925,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Find Previous"
           }
         },
@@ -18703,7 +19123,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Minimize"
           }
         },
@@ -18899,6 +19319,12 @@
             "value" : "Sprachausgabe stoppen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Speaking"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19069,7 +19495,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Delete"
           }
         },
@@ -19259,6 +19685,12 @@
             "value" : "Größer"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bigger"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19429,7 +19861,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Save…"
           }
         },
@@ -19619,6 +20051,12 @@
             "value" : "Schriften einblenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Fonts"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19789,7 +20227,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Find Next"
           }
         },
@@ -19979,6 +20417,12 @@
             "value" : "Papierformat…"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Setup…"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20139,6 +20583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoomen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom"
           }
         },
         "es" : {
@@ -20303,6 +20753,12 @@
             "value" : "\tVon rechts nach links"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tRight to Left"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20463,6 +20919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Während der Texteingabe prüfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Spelling While Typing"
           }
         },
         "es" : {
@@ -20627,6 +21089,12 @@
             "value" : "Intelligente Bindestriche"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart Dashes"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20787,6 +21255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hochgestellt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superscript"
           }
         },
         "es" : {
@@ -20959,7 +21433,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Select All"
           }
         },
@@ -21157,7 +21631,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Jump to Selection"
           }
         },
@@ -21351,6 +21825,12 @@
             "value" : "Hälften"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sides"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21505,6 +21985,12 @@
     },
     "Sixteenths" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sixteenths"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21615,6 +22101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sechstel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sixths"
           }
         },
         "es" : {
@@ -21801,6 +22293,12 @@
             "value" : "Größe"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21958,7 +22456,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Smaller Width"
           }
         },
@@ -22068,6 +22566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Symbolleiste einblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Toolbar"
           }
         },
         "es" : {
@@ -22230,6 +22734,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monitorwechsel bei wiederholten Links/Rechts-Befehlen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cycle across displays on repeated left or right commands"
           }
         },
         "es" : {
@@ -22402,7 +22912,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Window"
           }
         },
@@ -22594,6 +23104,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drittel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thirds"
           }
         },
         "es" : {
@@ -23012,6 +23528,12 @@
             "value" : "Das Ziehen von Fenstern an den Bildschirmrand zum Anordnen wurde in den macOS Systemeinstellungen deaktiviert"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiling in macOS has been disabled"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23101,6 +23623,12 @@
     "Tiling in Paneo has been disabled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiling in Paneo has been disabled"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23207,6 +23735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zeichenabstand"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kern"
           }
         },
         "es" : {
@@ -23346,6 +23880,12 @@
     "To adjust macOS tiling, go to System Settings → Desktop & Dock → Windows" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To adjust macOS tiling, go to System Settings → Desktop & Dock → Windows"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23433,6 +23973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Um dies wieder zu aktivieren, gehe zu Systemeinstellungen → Schreibtisch & Dock → Fenster"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To re-enable it, go to System Settings → Desktop & Dock → Windows"
           }
         },
         "es" : {
@@ -23524,6 +24070,12 @@
     "Top screen edge tiling in macOS is now disabled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top screen edge tiling in macOS is now disabled"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23607,6 +24159,12 @@
     "Top/bottom sides" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top/bottom sides"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23719,6 +24277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datenerkennung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Detectors"
           }
         },
         "es" : {
@@ -23857,6 +24421,12 @@
     },
     "Twelfths" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twelfths"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23963,6 +24533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Benutzte Dokumente"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Recent"
           }
         },
         "es" : {
@@ -24127,6 +24703,12 @@
             "value" : "Großschreiben"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capitalize"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24264,6 +24846,12 @@
     "Update Available…" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update Available…"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24380,7 +24968,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paneo"
           }
         },
@@ -24578,7 +25166,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Cut"
           }
         },
@@ -24776,7 +25364,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Hide Others"
           }
         },
@@ -24974,7 +25562,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Authorize…"
           }
         },
@@ -25170,6 +25758,12 @@
             "value" : "Zentrieren"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Center"
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25338,6 +25932,12 @@
             "value" : "Kursiv"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Italic"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25498,6 +26098,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stil einfügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste Style"
           }
         },
         "es" : {
@@ -25662,6 +26268,12 @@
             "value" : "Lineale einblenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Ruler"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25822,6 +26434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Großbuchstaben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make Upper Case"
           }
         },
         "es" : {
@@ -25986,6 +26604,12 @@
             "value" : "Einträge löschen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Menu"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26146,6 +26770,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligaturen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligatures"
           }
         },
         "es" : {
@@ -26318,7 +26948,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Edit"
           }
         },
@@ -26516,7 +27146,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "New"
           }
         },
@@ -26706,6 +27336,12 @@
             "value" : "Rechtsbündig"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Align Right"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26876,7 +27512,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Paste and Match Style"
           }
         },
@@ -27043,7 +27679,7 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Width Step (px)"
           }
         },
@@ -27319,7 +27955,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Help"
           }
         },
@@ -27509,6 +28145,12 @@
             "value" : "Unterstrichen"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underline"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27679,7 +28321,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Copy"
           }
         },
@@ -27869,6 +28511,12 @@
             "value" : "Alle verwenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use All"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28023,6 +28671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sprachausgabe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech"
           }
         },
         "es" : {
@@ -28195,7 +28849,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Find…"
           }
         },
@@ -28393,7 +29047,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Find and Replace…"
           }
         },
@@ -28577,6 +29231,12 @@
             "value" : "\tStandard"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tDefault"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28737,6 +29397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sprachausgabe starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Speaking"
           }
         },
         "es" : {
@@ -28909,7 +29575,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Settings…"
           }
         },
@@ -29101,7 +29767,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "translated",
             "value" : "Quit Paneo"
           }
         },
@@ -29285,6 +29951,12 @@
             "value" : "Ersetzungen einblenden"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Substitutions"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29447,6 +30119,12 @@
             "value" : "Linksbündig"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Align Left"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29607,6 +30285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Absatz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph"
           }
         },
         "es" : {

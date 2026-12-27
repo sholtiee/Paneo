@@ -4,7 +4,7 @@ import Cocoa
 
 class AlertUtil {
 
-    static func oneButtonAlert(question: String, text: String, confirmText: String = "OK") {
+    static func oneButtonAlert(question: String, text: String, confirmText: String = String(localized: "OK")) {
         let alert = NSAlert()
         alert.messageText = question
         alert.informativeText = text
@@ -13,7 +13,7 @@ class AlertUtil {
         alert.runModal()
     }
 
-    static func twoButtonAlert(question: String, text: String, confirmText: String = "OK", cancelText: String = "Cancel") -> NSApplication.ModalResponse {
+    static func twoButtonAlert(question: String, text: String, confirmText: String = String(localized: "OK"), cancelText: String = String(localized: "Cancel")) -> NSApplication.ModalResponse {
         let alert = NSAlert()
         alert.messageText = question
         alert.informativeText = text
