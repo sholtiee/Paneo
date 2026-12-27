@@ -78,11 +78,12 @@ struct GPU {
     ComPtr<IDXGIFactory2> factory;
     ComPtr<ID2D1DeviceContext> ctx;
     GPU(){
-        auto create=[&](D3D_DRIVER_TYPE type){
-            return D3D11CreateDevice(nullptr,type,nullptr,D3D11_CREATE_DEVICE_BGRA_SUPPORT|
-                D3D11_CREATE_DEVICE_VIDEO_SUPPORT,nullptr,0,D3D11_SDK_VERSION,&device,nullptr,nullptr);
+        auto create=[&](D3D_DRIVER_TYPE type,UINT flags){
+            return D3D11CreateDevice(nullptr,type,nullptr,D3D11_CREATE_DEVICE_BGRA_SUPPORT|flags,
+                nullptr,0,D3D11_SDK_VERSION,device.ReleaseAndGetAddressOf(),nullptr,nullptr);
         };
-        if(FAILED(create(D3D_DRIVER_TYPE_HARDWARE))) check_hresult(create(D3D_DRIVER_TYPE_WARP));
+        if(FAILED(create(D3D_DRIVER_TYPE_HARDWARE,D3D11_CREATE_DEVICE_VIDEO_SUPPORT)) &&
+           FAILED(create(D3D_DRIVER_TYPE_HARDWARE,0))) check_hresult(create(D3D_DRIVER_TYPE_WARP,0));
         ComPtr<ID3D11DeviceContext> immediate;
         device->GetImmediateContext(&immediate);
         ComPtr<ID3D10Multithread> thread;
@@ -97,7 +98,8 @@ struct GPU {
     ComPtr<ID2D1Bitmap1> bitmap(ID3D11Texture2D* tex,bool target=false){
         ComPtr<IDXGISurface> surface;
         check_hresult(tex->QueryInterface(IID_PPV_ARGS(&surface)));
-        auto props=D2D1::BitmapProperties1(target?D2D1_BITMAP_OPTIONS_TARGET:D2D1_BITMAP_OPTIONS_NONE,
+        // A swap-chain buffer was created for render output, not as shader input.
+        auto props=D2D1::BitmapProperties1(target?(D2D1_BITMAP_OPTIONS_TARGET|D2D1_BITMAP_OPTIONS_CANNOT_DRAW):D2D1_BITMAP_OPTIONS_NONE,
             D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM,D2D1_ALPHA_MODE_IGNORE));
         ComPtr<ID2D1Bitmap1> result;
         check_hresult(ctx->CreateBitmapFromDxgiSurface(surface.Get(),&props,&result));
@@ -117,7 +119,7 @@ struct Surface {
     Surface(GPU& gpu,Box b,HWND parent,bool preview):box(b){
         POINT position{LONG(b.x),LONG(b.y)};
         if(!preview) MapWindowPoints(nullptr,parent,&position,1);
-        window.handle=CreateWindowExW(WS_EX_NOACTIVATE|WS_EX_TRANSPARENT|WS_EX_TOOLWINDOW,L"PaneoBackground",L"",
+        window.handle=CreateWindowExW(WS_EX_NOPARENTNOTIFY|WS_EX_NOACTIVATE|WS_EX_TRANSPARENT|WS_EX_TOOLWINDOW,L"PaneoBackground",L"",
             WS_CHILD|WS_CLIPSIBLINGS,position.x,position.y,int(b.w),int(b.h),parent,nullptr,GetModuleHandleW(nullptr),nullptr);
         winrt::check_bool(window.handle!=nullptr);
         DXGI_SWAP_CHAIN_DESC1 desc{};
@@ -250,6 +252,9 @@ struct Group {
         ctx->SetTarget(nullptr);
         target.present();
     }
+    bool displayed() const {
+        return !targets.empty() && std::all_of(targets.begin(),targets.end(),[](auto& t){ return t->visible; });
+    }
     bool tick(double now,bool paused,bool battery){
         if(targets.empty()) return false;
         bool covered=!preview && std::all_of(targets.begin(),targets.end(),[](auto& t){return t->covered();});
@@ -257,6 +262,7 @@ struct Group {
                                        (options.GetNamedBoolean(L"pauseFullscreen",true) && covered)));
         clock.tick(now,paused,speed);
         if(paused){ if(video) video->pause();return false; }
+        require(displayed() || clock.elapsed < speed*20,"No wallpaper frame after 20 seconds");
         if(last>=0 && now-last<1./fps) return true;
         last=now;
         if(scene){
@@ -275,11 +281,12 @@ struct Group {
             auto data=scene->frame({clock.elapsed,world.w,world.h,x,y,pointer && inside});
             packet=JsonObject::Parse(winrt::to_hstring(data));
         } else if(video){
-            if(!video->update(covered && options.GetNamedBoolean(L"duck",false))) return true;
+            const bool changed=video->update(covered && options.GetNamedBoolean(L"duck",false));
+            if(!changed && (!bitmap || (displayed() && clock.elapsed>=fade*speed))) return true;
             if(!bitmap) bitmap=gpu.bitmap(video->texture.Get());
         } else {
             bool changed=gif->update(clock.elapsed,loop);
-            if(!changed && clock.elapsed>=fade*speed) return true;
+            if(!changed && displayed() && clock.elapsed>=fade*speed) return true;
             bitmap=gif->bitmap;
         }
         for(auto& target:targets) paint(*target);
@@ -314,7 +321,7 @@ int run(int argc,wchar_t** argv){
     std::unique_ptr<GPU> gpu;
     std::vector<std::unique_ptr<Group>> groups;
     std::string source;
-    bool paused=false,battery=false;
+    bool paused=false,battery=false,failed=false;
     int playing=-1;
     double next=0;
     RECT old{};
@@ -329,14 +336,22 @@ int run(int argc,wchar_t** argv){
                 battery=GetSystemPowerStatus(&power) && power.ACLineStatus==0;
                 if(preview){RECT r{}; GetClientRect(preview,&r);if(!EqualRect(&r,&old)){old=r;rebuild=true;}}
                 auto update=readBounded(config,2*1024*1024);
+                if(failed && source==update) {
+                    MsgWaitForMultipleObjects(0,nullptr,FALSE,100,QS_ALLINPUT);
+                    continue;
+                }
                 if(source!=update || rebuild || !IsWindow(layer)) {
+                    const bool first=source.empty();
+                    const auto previous=std::move(source);
+                    source=update;
+                    failed=false;
                     auto cfg=JsonObject::Parse(winrt::to_hstring(update));
                     if(cfg.GetNamedBoolean(L"stop",false)) break;
                     auto specs=cfg.GetNamedArray(L"groups");
                     require(specs.Size()<=32,"Too many groups");
                     paused=cfg.GetNamedBoolean(L"paused",false);
-                    if(rebuild || !IsWindow(layer) || source.empty() ||
-                       JsonObject::Parse(winrt::to_hstring(source)).GetNamedArray(L"groups").Stringify()!=specs.Stringify()){
+                    if(rebuild || !IsWindow(layer) || first ||
+                       JsonObject::Parse(winrt::to_hstring(previous)).GetNamedArray(L"groups").Stringify()!=specs.Stringify()){
                         groups.clear();
                         layer=preview?preview:desktopLayer();
                         if(!gpu) gpu=std::make_unique<GPU>();
@@ -345,23 +360,32 @@ int run(int argc,wchar_t** argv){
                         rebuild=false;
                         playing=-1;
                     }
-                    source=update;playing=-1;
+                    playing=-1;
                 }
             }
-            bool active=false;
-            for(auto& group:groups) active|=group->tick(now,paused || locked,battery);
-            if(playing!=int(active)){
-                playing=active;
-                status(config,groups.empty()?L"stopped":active?L"playing":L"paused");
+            if(!failed){
+                Presentation result;
+                for(auto& group:groups) {
+                    const bool active=group->tick(now,paused || locked,battery);
+                    result.include(!group->targets.empty(),active,group->displayed());
+                }
+                auto current=result.state();
+                if(playing!=int(current)){
+                    playing=int(current);
+                    status(config,current==Playback::stopped?L"stopped":current==Playback::playing?L"playing":
+                        current==Playback::loading?L"loading":L"paused");
+                }
             }
         } catch(...) {
             auto message=winrt::to_message();
-            groups.clear();gpu.reset();playing=-1;rebuild=true;
+            groups.clear();gpu.reset();playing=-1;rebuild=true;failed=true;
             status(config,L"error",message);
-            next=now+4;
+            next=now+.25;
         }
-        MsgWaitForMultipleObjects(0,nullptr,FALSE,playing==1?4:100,QS_ALLINPUT);
+        MsgWaitForMultipleObjects(0,nullptr,FALSE,(playing==int(Playback::playing) || playing==int(Playback::loading))?4:100,QS_ALLINPUT);
     }
+    groups.clear();
+    status(config,L"stopped");
     WTSUnRegisterSessionNotification(listener.handle);
     return 0;
 }

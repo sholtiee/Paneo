@@ -74,6 +74,8 @@ public:
             DWORD w=0,h=0;
             if(engine->GetReadyState()<MF_MEDIA_ENGINE_READY_HAVE_METADATA) return false;
             check_hresult(engine->GetNativeVideoSize(&w,&h));
+            const auto duration=engine->GetDuration();
+            require(!std::isfinite(duration) || begin<duration,"Video start outside duration");
             require(w && h && w<=16384 && h<=16384,"Video size");
             D3D11_TEXTURE2D_DESC desc{};
             desc.Width=w;desc.Height=h;desc.Format=DXGI_FORMAT_B8G8R8A8_UNORM;
@@ -85,7 +87,7 @@ public:
             started=true;
         }
         if(!playing){check_hresult(engine->Play()); playing=true;}
-        if(engine->GetMuted()!=duck) engine->SetMuted(duck);
+        if((engine->GetMuted()!=FALSE)!=duck) check_hresult(engine->SetMuted(duck));
         if(engine->IsEnded() || (end>begin && engine->GetCurrentTime()>=end)){
             if(!loop){pause();ended=true;return false;}
             check_hresult(engine->SetCurrentTime(begin));

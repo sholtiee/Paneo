@@ -8,7 +8,7 @@ add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE _WIN32_WIN
 add_compile_options(/utf-8 /EHsc /permissive- /bigobj)
 add_executable(Paneo.Scene WIN32 SceneWorker.cpp)
 target_link_libraries(Paneo.Scene PRIVATE paneo_scene shell32)
-add_executable(Paneo.Renderer WIN32 Desktop.cpp)
+add_executable(Paneo.Renderer WIN32 Desktop.cpp EffectIds.cpp)
 target_link_libraries(Paneo.Renderer PRIVATE windowsapp d3d11 dxgi d2d1 windowscodecs
     mfplat mfuuid ole32 advapi32 userenv shell32 shlwapi wtsapi32 dwmapi powrprof delayimp)
 target_link_options(Paneo.Renderer PRIVATE /DELAYLOAD:mfplat.dll)

@@ -18,6 +18,22 @@ inline Box project(Box world, Box surface, double width, double height, const st
     }
     return {world.x-surface.x+(world.w-w)*ax,world.y-surface.y+(world.h-h)*ay,w,h};
 }
+// Do not acknowledge an asynchronous media load as a displayed wallpaper.
+// Paused/offline groups do not delay other active monitors.
+enum class Playback { stopped, paused, loading, playing };
+struct Presentation {
+    bool any=false, active=false, waiting=false;
+    void include(bool connected,bool running,bool displayed) {
+        any|=connected;
+        active|=connected && running;
+        waiting|=connected && running && !displayed;
+    }
+    Playback state() const {
+        if(!any) return Playback::stopped;
+        if(!active) return Playback::paused;
+        return waiting ? Playback::loading : Playback::playing;
+    }
+};
 struct Clock {
     double elapsed=0, last=-1;
     void tick(double now, bool paused, double rate) {

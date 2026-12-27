@@ -17,5 +17,16 @@ int main() {
         c.tick(3600,false,1.5);
         if(std::abs(c.elapsed-15)>1e-8) return 3;
     }
+    Presentation status;
+    status.include(false,false,false);
+    if(status.state()!=Playback::stopped) return 4;
+    status.include(true,false,false);
+    if(status.state()!=Playback::paused) return 5;
+    status.include(true,true,true);
+    if(status.state()!=Playback::playing) return 6;
+    status.include(true,true,false);
+    if(status.state()!=Playback::loading) return 7;
+    status.include(true,true,true);
+    if(status.state()!=Playback::loading) return 8;
     std::cout<<"Synthetic projections, refresh rates and suspend passed\n";
 }
