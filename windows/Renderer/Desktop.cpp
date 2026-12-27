@@ -1,5 +1,5 @@
 #include <windows.h>
-#include <d3d10.h>
+#include <d3d10_1.h>
 #include <d3d11_4.h>
 #include <shellapi.h>
 #include <wtsapi32.h>
@@ -344,7 +344,7 @@ int run(int argc,wchar_t** argv){
                         rebuild=false;
                         playing=-1;
                     }
-                    source=update;
+                    source=update;playing=-1;
                 }
             }
             bool active=false;
