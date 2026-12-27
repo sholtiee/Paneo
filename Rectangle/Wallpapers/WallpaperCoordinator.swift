@@ -258,7 +258,7 @@ final class WallpaperCoordinator: ObservableObject {
         loading[target.id]?.stop()
         loading[target.id] = player
         player.setPaused(true, muted: true)
-        player.cursor = { geometry.cursor(NSEvent.mouseLocation) }
+        player.cursor = { geometry.cursor(NSEvent.mouseLocation, fit: item.settings.fit) }
         player.onError = { [weak self, weak player] failure in
             guard let self else { return }
             if self.loading[target.id] === player { self.loading[target.id] = nil }
@@ -292,6 +292,7 @@ final class WallpaperCoordinator: ObservableObject {
                     self.windows[display.id] = window
                     window.orderFrontRegardless()
                 }
+                if first { self.windows[display.id]?.surface.configure(geometry, display: display) }
                 self.windows[display.id]?.surface.show(image, settings: item.settings, fade: first ? target.transition : 0)
             }
         }

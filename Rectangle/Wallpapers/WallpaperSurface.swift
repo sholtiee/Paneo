@@ -19,18 +19,26 @@ struct WallpaperGeometry {
     let displays: [WallpaperDisplay]
     let mode: WallpaperMode
 
-    var size: CGSize { displays.first?.frame.size ?? .zero }
+    // NSScreen.frame is already in post-rotation logical points. Joining in
+    // this space keeps seams continuous between 1× and 2× displays.
+    var union: CGRect { displays.reduce(CGRect.null) { $0.union($1.frame) } }
+    var size: CGSize { mode == .panorama ? union.size : displays.first?.frame.size ?? .zero }
     var scale: CGFloat { displays.map(\.scale).max() ?? 1 }
 
     /// AppKit points and layer positions use a bottom-left origin. Scene input uses top-left.
-    func cursor(_ point: CGPoint) -> CGPoint? {
+    func cursor(_ point: CGPoint, fit: WallpaperFit = .fill) -> CGPoint? {
         guard let display = displays.first(where: { $0.frame.contains(point) }) else { return nil }
-        return CGPoint(x: (point.x - display.frame.minX) * size.width / display.frame.width,
-                       y: (display.frame.maxY - point.y) * size.height / display.frame.height)
+        if mode == .panorama { return CGPoint(x: point.x - union.minX, y: union.maxY - point.y) }
+        let placement = Self.placed(size, in: display.frame.size, fit: fit)
+            .offsetBy(dx: display.frame.minX, dy: display.frame.minY)
+        guard placement.contains(point) else { return nil }
+        return CGPoint(x: (point.x - placement.minX) * size.width / placement.width,
+                       y: (placement.maxY - point.y) * size.height / placement.height)
     }
 
     func viewport(for display: WallpaperDisplay) -> CGRect {
-        CGRect(origin: .zero, size: display.frame.size)
+        if mode == .panorama { return display.frame.offsetBy(dx: -union.minX, dy: -union.minY) }
+        return CGRect(origin: .zero, size: display.frame.size)
     }
 
     static func placed(_ image: CGSize, in size: CGSize, fit: WallpaperFit) -> CGRect {
@@ -48,6 +56,11 @@ final class WallpaperSurface: NSView {
     private let picture = CALayer()
     private var imageSize = CGSize.zero
     private var fit = WallpaperFit.fill
+    private var panorama: (size: CGSize, origin: CGPoint)?
+
+    func configure(_ plan: WallpaperGeometry, display: WallpaperDisplay) {
+        panorama = plan.mode == .panorama ? (plan.size, plan.viewport(for: display).origin) : nil
+    }
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -65,7 +78,9 @@ final class WallpaperSurface: NSView {
     }
 
     private func positionImage() {
-        let rect = WallpaperGeometry.placed(imageSize, in: bounds.size, fit: fit)
+        let origin = panorama?.origin ?? .zero
+        let rect = WallpaperGeometry.placed(imageSize, in: panorama?.size ?? bounds.size, fit: fit)
+            .offsetBy(dx: -origin.x, dy: -origin.y)
         guard rect != picture.frame else { return }
         CATransaction.begin()
         CATransaction.setDisableActions(true)
