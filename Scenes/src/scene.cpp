@@ -1,5 +1,6 @@
 #include "paneo_scene.h"
 #include "quickjs.h"
+#include "physics.hpp"
 
 #include <charconv>
 #include <chrono>
@@ -53,6 +54,8 @@ struct PaneoScene {
     std::string output;
     int count = 0;
     bool drawing = false;
+
+#include "physics_js.inc"
 
     ~PaneoScene() {
         if (ctx) {
@@ -203,7 +206,7 @@ struct PaneoScene {
         JSValue math = JS_GetPropertyStr(ctx, global, "Math");
         const bool ok = put(ctx, math, "random", JS_NewCFunction(ctx, random, "random", 0)) &&
                         bind("background", 1, Background) && bind("circle", 5, Circle) &&
-                        bind("line", 7, Line) && bind("rect", 6, Rect);
+                        bind("line", 7, Line) && bind("rect", 6, Rect) && installPhysics(global);
         JS_FreeValue(ctx, math);
         JS_FreeValue(ctx, global);
         if (!ok) return exception();
@@ -227,6 +230,9 @@ struct PaneoScene {
         if (!active) x = y = 0;
         const double dt = previous < 0 || t - previous > 0.25 ? 0 : t - previous;
         previous = t;
+        elapsed = dt;
+        viewport = {w, h, {x, y}, active};
+        stepped = false;
         count = 0;
         output.assign(Prefix);
         output.append(R"(#000000","commands":[)");
