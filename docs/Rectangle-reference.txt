@@ -1,0 +1,17 @@
+Engine: rectangle. Visible frame: (0.0, 75.0, 1512.0, 874.0). Initial: (516.0, 363.0, 480.0, 300.0)
+left-half expected (0.0, 75.0, 756.0, 874.0) actual (0.0, 76.0, 756.0, 873.0) max error 1.0 pt
+right-half expected (756.0, 75.0, 756.0, 874.0) actual (756.0, 76.0, 756.0, 873.0) max error 1.0 pt
+top-half expected (0.0, 512.0, 1512.0, 437.0) actual (0.0, 512.0, 1512.0, 437.0) max error 0.0 pt
+bottom-half expected (0.0, 75.0, 1512.0, 437.0) actual (0.0, 75.0, 1512.0, 437.0) max error 0.0 pt
+top-right expected (756.0, 512.0, 756.0, 437.0) actual (756.0, 512.0, 756.0, 437.0) max error 0.0 pt
+bottom-left expected (0.0, 75.0, 756.0, 437.0) actual (0.0, 75.0, 756.0, 437.0) max error 0.0 pt
+top-left expected (0.0, 512.0, 756.0, 437.0) actual (0.0, 512.0, 756.0, 437.0) max error 0.0 pt
+bottom-right expected (756.0, 75.0, 756.0, 437.0) actual (756.0, 75.0, 756.0, 437.0) max error 0.0 pt
+first-third expected (0.0, 75.0, 504.0, 874.0) actual (0.0, 76.0, 504.0, 873.0) max error 1.0 pt
+center-third expected (504.0, 75.0, 504.0, 874.0) actual (504.0, 76.0, 504.0, 873.0) max error 1.0 pt
+last-third expected (1008.0, 75.0, 504.0, 874.0) actual (1008.0, 76.0, 504.0, 873.0) max error 1.0 pt
+first-two-thirds expected (0.0, 75.0, 1008.0, 874.0) actual (0.0, 76.0, 1008.0, 873.0) max error 1.0 pt
+last-two-thirds expected (504.0, 75.0, 1008.0, 874.0) actual (504.0, 76.0, 1008.0, 873.0) max error 1.0 pt
+maximize expected (0.0, 75.0, 1512.0, 874.0) actual (0.0, 76.0, 1512.0, 873.0) max error 1.0 pt
+restore expected (516.0, 363.0, 480.0, 300.0) actual (516.0, 363.0, 480.0, 300.0) max error 0.0 pt
+PASS

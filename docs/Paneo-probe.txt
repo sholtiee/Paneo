@@ -1,0 +1,4 @@
+Engine: paneo. Visible frame: (0.0, 75.0, 1512.0, 874.0). Initial: (516.0, 363.0, 480.0, 300.0)
+left-half expected (0.0, 75.0, 756.0, 874.0) actual (516.0, 363.0, 480.0, 300.0) max error 574.0 pt
+right-half expected (756.0, 75.0, 756.0, 874.0) actual (516.0, 363.0, 480.0, 300.0) max error 574.0 pt
+BLOCKED: no window response; check Accessibility and manager conflicts.
