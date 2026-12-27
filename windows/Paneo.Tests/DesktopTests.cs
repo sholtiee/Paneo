@@ -97,7 +97,7 @@ partial class Tests
         var group = new WallpaperGroup { Mode = "panorama", Playlist = { media.Id, video.Id }, Displays = { "A", "B" } };
         settings.Desktop.Groups.Add(group);
         var plan = settings.Desktop.Freeze(settings.Library);
-        var screens = new[] { "A", "B" };
+        var screens = new DisplayTopology(new[] { new MonitorInfo("A"), new MonitorInfo("B") });
         JObject Config(bool preview = false) => JObject.Parse(Files.Json(plan.Config(settings.Library, false, screens, preview)));
         var actual = Config()["groups"][0];
         Check((string)actual["mode"] == "panorama" && actual["displays"].Count() == 2, "Single group across two displays");
@@ -113,7 +113,7 @@ partial class Tests
         plan.Groups.Add(other);
         Reject(() => Config(), "Reject intersecting display groups");
         plan.Groups.Remove(other);
-        var offline = JObject.Parse(Files.Json(plan.Config(settings.Library, false, new[] { "C" })));
+        var offline = JObject.Parse(Files.Json(plan.Config(settings.Library, false, new DisplayTopology(new[] { new MonitorInfo("C") }))));
         Check(!offline["groups"].Any(), "Disconnected group does not bleed to primary");
         var stored = Files.Copy(settings);
         Check((int)stored.Library[0].Settings.Parameters["StarCount"] == 2, "Stored scene settings round trip");

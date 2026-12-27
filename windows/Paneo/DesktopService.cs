@@ -19,7 +19,10 @@ internal sealed partial class Shell
     readonly Dictionary<WallpaperGroup, DateTime> deadlines = new Dictionary<WallpaperGroup, DateTime>();
     int libraryIndex, editorIndex, planIndex, activeGroup;
     string selectedMedia, lastMinute;
-    string[] monitors;
+    DisplayTopology monitors;
+    readonly System.Windows.Threading.DispatcherTimer displayRefresh = new System.Windows.Threading.DispatcherTimer
+        { Interval = TimeSpan.FromMilliseconds(350) };
+    int profileIndex;
     TextBlock previewStatus;
     PreviewSurface previewSurface;
     SceneDraft draft;
@@ -27,7 +30,6 @@ internal sealed partial class Shell
     bool draftInPreview;
     bool awaitingResult;
     PlaybackRecovery recovery;
-    static string[] Connected() => Forms.Screen.AllScreens.Select(s => s.DeviceName).ToArray();
     Media Selected => state.Library.FirstOrDefault(x => x.Id == selectedMedia);
     DesktopPlan Draft => state.Desktop;
     DesktopPlan playing;
@@ -40,6 +42,7 @@ internal sealed partial class Shell
         pages.Add((L("Wallpaper", "Обои"), "\uE771", EditorPage));
         planIndex = pages.Count;
         pages.Add((L("Displays", "Мониторы"), "\uE7F4", DisplaysPage));
+        profileIndex = pages.Count;
         pages.Add((L("Profiles", "Профили"), "\uE716", ProfilesPage));
     }
 
@@ -62,6 +65,9 @@ internal sealed partial class Shell
         }
         selectedMedia = state.Library.FirstOrDefault()?.Id;
         monitors = Connected();
+        monitors.Bind(state);
+        Save();
+        displayRefresh.Tick += (_, __) => RefreshDisplays();
         timer.Tick += (_, __) => DesktopTick();
         IsVisibleChanged += (_, __) => { if (!IsVisible) preview.Stop(); };
         AllowDrop = true;
@@ -81,7 +87,7 @@ internal sealed partial class Shell
         }
     }
 
-    partial void StopDesktop() { preview.Stop(); renderer.Stop(); draft?.Dispose(); }
+    partial void StopDesktop() { displayRefresh.Stop(); preview.Stop(); renderer.Stop(); draft?.Dispose(); }
     partial void LeaveDesktop()
     {
         preview.Stop();
@@ -199,15 +205,27 @@ internal sealed partial class Shell
 
     partial void DisplayChanged()
     {
-        Dispatcher.BeginInvoke(new Action(() =>
-        {
-            var next = Connected();
-            var added = next.Except(monitors ?? Array.Empty<string>()).ToList();
-            monitors = next;
-            var chosen = state.Profiles.FirstOrDefault(p => added.Contains(p.Monitor));
-            if (chosen != null) LaunchProfile(chosen.Id);
-            else if (playing != null) Play(playing);
-        }));
+        // A reconnect sends several WM_DEVICECHANGE/WM_DISPLAYCHANGE messages
+        // before Screen.AllScreens and the monitor interfaces agree.
+        if (exiting) return;
+        displayRefresh.Stop();
+        displayRefresh.Start();
+    }
+
+    void RefreshDisplays()
+    {
+        displayRefresh.Stop();
+        var next = Connected();
+        if (next.SameAs(monitors)) return;
+        var chosen = state.Profiles.FirstOrDefault(p => next.JustConnected(p.Monitor, monitors));
+        monitors = next;
+        monitors.Bind(state);
+        monitors.AnchorPlan(playing);
+        Save();
+        if (current == planIndex || current == mapIndex || (current == profileIndex && !body.IsKeyboardFocusWithin))
+            Navigate(current);
+        if (chosen != null) LaunchProfile(chosen.Id);
+        else if (playing != null) Play(playing);
     }
 
     partial void ProfileShortcuts(List<(string id, string name)> entries)
@@ -242,17 +260,18 @@ internal sealed partial class Shell
                 state.Profiles.Add(new Profile { Name = name.Text.Trim(), Plan = Draft.Freeze(state.Library), Pause = state.Paused });
                 Save(); Navigate(current);
             }, true))));
+        var topology = Connected();
         foreach (var p in state.Profiles)
         {
             var hour = Entry(p.Schedule ?? "", 92);
-            var screenNames = Connected().Concat(new[] { p.Monitor }).Where(x => !string.IsNullOrEmpty(x)).Distinct().ToList();
-            var layout = p.Layout; var display = p.Monitor;
+            var devices = topology.Choices(new[] { p.Monitor });
+            var layout = p.Layout; var display = topology.Anchor(p.Monitor);
             bool capture = p.Appearance.Count != 0, pause = p.Pause;
             Add(Card(Label(ProfileName(p), 17, true),
                 Label(p.Plan == null ? L("Uses active wallpaper", "Текущие обои") : L("Saved groups: ", "Сохранено групп: ") + p.Plan.Groups.Count),
                 Wrap(Label(L("Daily · HH:mm", "Ежедневно · ЧЧ:мм")), hour,
-                    Choice(new[] { L("No monitor trigger", "Без подключения") }.Concat(screenNames),
-                        screenNames.IndexOf(display) + 1, i => display = i == 0 ? null : screenNames[i - 1]),
+                    Choice(new[] { L("No monitor trigger", "Без подключения") }.Concat(devices.Select(id => DisplayText(topology, id))),
+                        Array.IndexOf(devices, display) + 1, i => display = i == 0 ? null : devices[i - 1], 300),
                     Choice(new[] { L("No layout", "Без раскладки") }.Concat(state.Layouts.Select(x => x.Name)),
                         state.Layouts.FindIndex(x => x.Id == layout) + 1, i => layout = i == 0 ? null : state.Layouts[i - 1].Id)),
                 Wrap(Toggle(L("Pause wallpaper", "Пауза обоев"), pause, v => pause = v),

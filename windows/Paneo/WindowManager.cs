@@ -68,7 +68,7 @@ internal sealed partial class Shell
 
     IntPtr OnMessage(IntPtr hwnd, int message, IntPtr wparam, IntPtr lparam, ref bool handled)
     {
-        if (message == 0x007e) DisplayChanged();
+        if (message == 0x007e || (message == 0x0219 && wparam.ToInt64() == 7)) DisplayChanged();
         if (message == 0x0312 && shortcuts.TryGetValue(wparam.ToInt32(), out var id))
         {
             handled = true;
@@ -184,12 +184,14 @@ internal sealed partial class Shell
     void ApplyLayout(Layout layout)
     {
         var windows = Windows.List();
+        var topology = Connected();
         var targets = new List<Item>();
         foreach (var entry in layout.Items)
         {
             var w = windows.FirstOrDefault(x => x.App == entry.App && x.Ordinal == entry.Ordinal);
             if (w == null) continue;
-            var display = Screen.AllScreens.FirstOrDefault(s => s.DeviceName == entry.Display) ?? Source(w);
+            var name = topology.Find(entry.Display)?.DeviceName;
+            var display = Screen.AllScreens.FirstOrDefault(s => s.DeviceName == name) ?? Source(w);
             targets.Add(Target(w, entry.Bounds.Transfer(entry.Area, Windows.Area(display)), entry.Maximized));
         }
         Move(targets);

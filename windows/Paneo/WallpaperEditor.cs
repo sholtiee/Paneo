@@ -203,6 +203,8 @@ internal sealed partial class Shell
 
     void DisplaysPage()
     {
+        var topology = Connected();
+        topology.AnchorPlan(Draft);
         Add(Card(Label(L("Choose distinct monitors for each group. An empty selection uses all displays. Panorama spans one scene across the selected monitors.",
             "Для каждой группы выберите отдельные мониторы. Пустой список означает все экраны. Панорама растягивает одну сцену на выбранные экраны.")),
             Wrap(Btn(L("Apply groups", "Применить группы"), ApplyPlan, true),
@@ -233,9 +235,9 @@ internal sealed partial class Shell
             var modes = new[] { "duplicate", "single", "panorama" };
             row.Children.Add(Choice(new[] { L("Duplicate", "Дублировать"), L("One display", "Один монитор"), L("Panorama", "Панорама") },
                 Array.IndexOf(modes, g.Mode), i => { g.Mode = modes[i]; Save(); }));
-            foreach (var device in Connected().Concat(g.Displays).Distinct())
+            foreach (var device in topology.Choices(g.Displays))
             {
-                string title = device + (Connected().Contains(device) ? "" : L(" (offline)", " (отключён)"));
+                string title = DisplayText(topology, device);
                 row.Children.Add(Toggle(title, g.Displays.Contains(device), v =>
                 {
                     if (v) g.Displays.Add(device); else g.Displays.Remove(device);

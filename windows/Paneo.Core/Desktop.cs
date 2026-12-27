@@ -55,16 +55,18 @@ public sealed class DesktopPlan
     public List<WallpaperGroup> Groups = new List<WallpaperGroup>();
     public Dictionary<string, Effects> Styles = new Dictionary<string, Effects>();
 
-    public object Config(IReadOnlyList<Media> library, bool paused, IEnumerable<string> connected, bool preview = false)
+    public object Config(IReadOnlyList<Media> library, bool paused, DisplayTopology connected, bool preview = false)
     {
         var groups = new List<object>();
-        var displays = new HashSet<string>(connected, StringComparer.OrdinalIgnoreCase);
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var group in Groups)
         {
             var item = library.FirstOrDefault(x => x.Id == group.Selected);
             if (item == null) throw new InvalidDataException("Playlist");
-            var target = group.Displays.Count == 0 ? displays.ToList() : group.Displays.Where(displays.Contains).ToList();
+            var target = group.Displays.Count == 0
+                ? connected.Items.Select(m => m.DeviceName).ToList()
+                : group.Displays.Select(id => connected.Find(id)?.DeviceName).Where(name => name != null)
+                    .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (!preview && target.Count == 0) continue;
             if (!preview && (target.Any(id => !used.Add(id)) || (group.Mode == "single" && target.Count != 1)))
                 throw new InvalidDataException("Display");

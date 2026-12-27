@@ -15,6 +15,7 @@ internal sealed partial class Shell
     {
         var windows = Windows.List();
         var displays = Screen.AllScreens;
+        var topology = Connected();
         var canvas = new Canvas { Width = 680, Height = 190, ClipToBounds = true };
         var view = new Viewbox { Child = canvas, MaxHeight = 230, Margin = new Thickness(0, 10, 0, 0) };
         var search = Entry("", 235);
@@ -30,8 +31,8 @@ internal sealed partial class Shell
             Save();
             Filter(cmd);
         });
-        var displayChoice = Choice(new[] { L("Current monitor", "Текущий монитор") }.Concat(displays.Select(d => d.DeviceName)), 0,
-            i => { picked = i == 0 ? null : displays[i - 1]; Preview(); });
+        var displayChoice = Choice(new[] { L("Current monitor", "Текущий монитор") }.Concat(displays.Select(d => DisplayText(topology, d.DeviceName))), 0,
+            i => { picked = i == 0 ? null : displays[i - 1]; Preview(); }, 305);
         var windowChoice = Choice(windows.Select(w => w.ToString()), 0, i => { active = windows[i]; Preview(); }, 330);
 
         Named(windowChoice, L("Window", "Окно"));
@@ -59,7 +60,7 @@ internal sealed partial class Shell
                 Canvas.SetTop(block, (area.Y - top) * scale + 6);
                 canvas.Children.Add(block);
             }
-            foreach (var display in displays) Shape(Windows.Area(display), "Map", "Outline", display.DeviceName);
+            foreach (var display in displays) Shape(Windows.Area(display), "Map", "Outline", DisplayText(topology, display.DeviceName));
             if (active == null || cmd == null) return;
             active.Bounds = Windows.Read(active.Handle, active.Pid)?.Bounds ?? active.Bounds;
             Shape(active.Bounds, "Card", "Ink", "");
@@ -146,9 +147,10 @@ internal sealed partial class Shell
             {
                 var layout = new Layout { Name = field.Text.Trim() };
                 if (layout.Name == "") return;
+                var topology = Connected();
                 foreach (var w in Windows.List())
                     layout.Items.Add(new LayoutItem { App = w.App, Ordinal = w.Ordinal, Bounds = w.Bounds, Maximized = w.Maximized,
-                        Area = Windows.Area(Source(w)), Display = Source(w).DeviceName });
+                        Area = Windows.Area(Source(w)), Display = topology.Anchor(Source(w).DeviceName) });
                 state.Layouts.Add(layout); Save(); Navigate(current);
             }, true))));
         foreach (var layout in state.Layouts)
