@@ -27,6 +27,7 @@ partial class Tests
             Check(!Files.Load<Settings>(path).Russian, "Atomic replacement");
             Themes(temp);
             Windows();
+            Displays();
             Personalization();
             Wallpapers(temp);
             Console.WriteLine($"Passed {checks} synthetic assertions");
