@@ -1,0 +1,23 @@
+{
+  "originHash" : "78b19b41ba921118d83812c850291731e82cf35c6d68f7fa7db9125167e488e5",
+  "pins" : [
+    {
+      "identity" : "masshortcut",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rxhanson/MASShortcut",
+      "state" : {
+        "revision" : "30e95b68937745394bebcdf4f72fa4ce2d90cdb5"
+      }
+    },
+    {
+      "identity" : "sparkle",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sparkle-project/Sparkle",
+      "state" : {
+        "revision" : "7653e0fd5fedeac1951de8059ca891396f8b808c",
+        "version" : "2.11.1"
+      }
+    }
+  ],
+  "version" : 3
+}

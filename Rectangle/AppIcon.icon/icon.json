@@ -1,0 +1,36 @@
+{
+  "color-space-for-untagged-svg-colors": "display-p3",
+  "features": [
+    "specular-location"
+  ],
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.03,0.18,0.93,1.00000",
+      "srgb:0.02,0.03,0.44,1.00000"
+    ]
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "Paneo.png",
+          "name": "Paneo"
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 1
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
