@@ -1,11 +1,11 @@
 name: Ошибка в Paneo
-description: Окно переместилось не туда, команда не сработала или приложение завершилось.
+description: Ошибка окон, обоев, оформления или запуска Paneo.
 body:
   - type: input
     id: version
     attributes:
-      label: Версии Paneo и macOS
-      placeholder: "Paneo 0.1.0, Debug, macOS 27.3, Apple Silicon"
+      label: Версии Paneo и ОС
+      placeholder: "Paneo 0.2.0-alpha.1, Windows 11 25H2 x64 или macOS 27.3 arm64"
     validations:
       required: true
   - type: textarea
@@ -28,4 +28,4 @@ body:
     id: environment
     attributes:
       label: Условия
-      description: Укажите расположение экранов, масштаб, положение Dock и доступ Paneo к приложению. Перед публикацией скройте личные данные на скриншотах и в логах.
+      description: Укажите расположение экранов, масштаб, положение Dock или панели задач, GPU и формат обоев. Перед публикацией скройте личные данные на скриншотах и в логах.
