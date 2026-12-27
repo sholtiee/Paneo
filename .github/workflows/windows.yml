@@ -26,6 +26,6 @@ jobs:
         with:
           name: Paneo-Windows-x64
           path: |
-            dist/Paneo-0.2.0-win-x64.zip
+            dist/Paneo-0.2.0-Windows-x64.zip
             dist/SHA256SUMS.windows
           if-no-files-found: error

@@ -25,8 +25,13 @@ mkdir -p dist
 stage="$(mktemp -d "$PWD/.build/package.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 ditto .build/DerivedData/Build/Products/Release/Paneo.app "$stage/Paneo.app"
-architectures="$(lipo -archs "$stage/Paneo.app/Contents/MacOS/Paneo")"
-[[ " $architectures " == *" arm64 "* && " $architectures " == *" x86_64 "* ]] || exit 65
+helper="$stage/Paneo.app/Contents/XPCServices/PaneoScene.xpc/Contents/MacOS/PaneoScene"
+for executable in "$stage/Paneo.app/Contents/MacOS/Paneo" "$helper"; do
+    architectures="$(lipo -archs "$executable")"
+    [[ " $architectures " == *" arm64 "* && " $architectures " == *" x86_64 "* ]] || exit 65
+done
+codesign --verify --strict "$helper"
+[[ -s "$stage/Paneo.app/Contents/Resources/Scenes/Examples/Orbits/scene.js" ]] || exit 65
 if [[ "$mode" == --release ]]; then
     plist="$stage/Paneo.app/Contents/Info.plist"
     plutil -insert SUFeedURL -string "$PANEO_FEED_URL" "$plist"

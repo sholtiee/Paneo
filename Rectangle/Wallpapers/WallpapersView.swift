@@ -148,7 +148,7 @@ struct WallpapersView: View {
     private var collection: some View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
-                TextField(paneText("Search", "Поиск"), text: $query)
+                TextField(paneText("Find wallpaper", "Поиск обоев"), text: $query)
                 Button { favorites.toggle() } label: {
                     Image(systemName: favorites ? "star.fill" : "star")
                 }.help(paneText("Show favorites", "Только избранные"))

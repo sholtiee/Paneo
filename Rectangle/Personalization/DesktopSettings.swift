@@ -190,7 +190,7 @@ struct DesktopJournal: Codable {
         var next = self
         for (key,entry) in trial {
             let previous = original[key]
-            let initial = previous?.written == entry.before ? previous!.before : entry.before
+            let initial = previous.flatMap { $0.written == entry.before ? $0.before : nil } ?? entry.before
             next.original[key] = Entry(before: initial, written: entry.written)
         }
         next.trial = [:]

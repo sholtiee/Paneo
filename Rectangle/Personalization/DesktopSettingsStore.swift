@@ -106,11 +106,11 @@ final class DesktopSettingsStore: ObservableObject {
         timer?.invalidate()
         timer = nil
         if let alert {
+            self.alert = nil
             if let parent = alert.window.sheetParent { parent.endSheet(alert.window, returnCode: .abort) }
             if NSApp.modalWindow === alert.window { NSApp.abortModal() }
             alert.window.orderOut(nil)
         }
-        alert = nil
         seconds = 0
     }
 
