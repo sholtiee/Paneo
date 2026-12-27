@@ -51,15 +51,38 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         conflict = otherRunning
         if changed { NotificationCenter.default.post(name:.paneoStatus,object:nil) }
         if !waitingForAccess && (!trusted || otherRunning) {
+            waitingForAccess = true
             PaneCommands.shared.stop()
-            shortcutManager?.unbindShortcuts()
-            // Clean process shutdown also disposes the inherited event monitors.
-            NSApp.terminate(nil)
+            WindowAnimator.shared.cancel()
+            MapPanel.shared.dismiss()
+            shortcutManager?.setWindowControlPaused(true)
+            applicationToggle?.paused = true
+            snappingManager?.paused = true
+            greenButtonManager?.paused = true
+            titleBarManager?.paused = true
+            stackBadgeManager?.paused = true
+            newWindowActionManager = nil
+            LayoutHelperManager.setPaused(true)
+            TodoManager.stopDisplayReflow()
+            statusItem.statusMenu = unauthorizedMenu
             return
         }
         guard trusted, !otherRunning, waitingForAccess else { return }
         waitingForAccess = false
-        accessibilityTrusted()
+        if let shortcutManager {
+            applicationToggle.paused = false
+            applicationToggle.reloadFromDefaults()
+            shortcutManager.setWindowControlPaused(false)
+            snappingManager.paused = false
+            greenButtonManager.paused = false
+            titleBarManager.paused = false
+            stackBadgeManager.paused = false
+            newWindowActionManager = NewWindowActionManager()
+            LayoutHelperManager.setPaused(false)
+            TodoManager.startReflowOnDisplayChanges()
+        } else {
+            accessibilityTrusted()
+        }
         PaneCommands.shared.start()
         self.statusItem.statusMenu = mainStatusMenu
         NotificationCenter.default.post(name:.paneoStatus,object:nil)
@@ -175,7 +198,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         })
 
         Notification.Name.todoMenuToggled.onPost(using: { _ in
-            self.initializeTodo(false)
+            if !self.waitingForAccess { self.initializeTodo(false) }
         })
 
         prevActiveAppObservation = NSWorkspace.shared.observe(\.frontmostApplication, options: .old) { workspace, change in
@@ -237,7 +260,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func reloadWindowManagementAfterImport() {
         // Preferences can import before Accessibility is granted. The managers
         // will read those settings when accessibilityTrusted() creates them.
-        guard let applicationToggle, let shortcutManager, let snappingManager else { return }
+        guard !waitingForAccess, let applicationToggle, let shortcutManager, let snappingManager else { return }
         applicationToggle.reloadFromDefaults()
         shortcutManager.reloadFromDefaults()
         snappingManager.reloadFromDefaults()

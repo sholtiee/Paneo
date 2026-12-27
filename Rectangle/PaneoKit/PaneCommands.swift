@@ -112,6 +112,7 @@ final class PaneCommands: NSObject {
         running = false
         subscriptions.removeAll()
         refreshBindings()
+        WorkspaceStore.shared.suspendWindowControl()
         PaneGestures.shared.stop()
         PaneExtras.shared.stop()
     }

@@ -57,6 +57,13 @@ final class WorkspaceStore: ObservableObject {
         displays = Self.connectedDisplays()
     }
 
+    func suspendWindowControl() {
+        observations.removeAll()
+        triggerTimer?.cancel()
+        pendingTriggers.removeAll()
+        busy = false
+    }
+
     func start() {
         guard !started else { observeWindows(); return }
         started = true

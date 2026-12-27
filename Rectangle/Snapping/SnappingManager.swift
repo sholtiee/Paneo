@@ -215,8 +215,14 @@ class SnappingManager {
         else { toggleListening() }
     }
 
+    var paused = false {
+        didSet {
+            if paused { disableSnapping() } else { reloadFromDefaults(); checkFullScreen() }
+        }
+    }
+
     func toggleListening() {
-        if allowListening, !fullScreenGate.suspendsListening, !Defaults.windowSnapping.userDisabled {
+        if !paused, allowListening, !fullScreenGate.suspendsListening, !Defaults.windowSnapping.userDisabled {
             enableSnapping()
         } else {
             disableSnapping()
@@ -229,6 +235,7 @@ class SnappingManager {
     }
 
     func checkFullScreen() {
+        guard !paused else { return }
         let frontWindow = AccessibilityElement.getFrontWindowElement()
         let isFullScreen = frontWindow?.isFullScreen == true
         fullScreenGate = FullScreenSnapGate(isFullScreen: isFullScreen,
