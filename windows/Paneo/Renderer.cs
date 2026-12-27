@@ -16,6 +16,7 @@ internal sealed class Renderer
     readonly string config;
     Process process;
     DateTime lastRead;
+    string revision;
     public string State { get; private set; }
     public string Error { get; private set; }
     public Renderer(string file) { config = file; }
@@ -30,7 +31,7 @@ internal sealed class Renderer
         lastRead = File.GetLastWriteTimeUtc(status);
         // A fresh revision makes even an unchanged Apply observable to a polling renderer.
         var request = JObject.Parse(Files.Json(settings));
-        request["revision"] = Guid.NewGuid().ToString("N");
+        request["revision"] = revision = Guid.NewGuid().ToString("N");
         Files.Save(config, request);
         State = "loading";
         Error = "";
@@ -54,9 +55,10 @@ internal sealed class Renderer
             if (File.Exists(path) && lastRead != time)
             {
                 var response = JObject.Parse(File.ReadAllText(path));
+                lastRead = time;
+                if ((string)response["revision"] != revision) return false;
                 State = (string)response["state"];
                 Error = (string)response["error"];
-                lastRead = time;
                 return true;
             }
         }

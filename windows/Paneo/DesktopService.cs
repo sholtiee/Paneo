@@ -22,6 +22,9 @@ internal sealed partial class Shell
     string[] monitors;
     TextBlock previewStatus;
     PreviewSurface previewSurface;
+    SceneDraft draft;
+    Action refreshDraft, beginEditing;
+    bool draftInPreview;
     bool awaitingResult;
     PlaybackRecovery recovery;
     static string[] Connected() => Forms.Screen.AllScreens.Select(s => s.DeviceName).ToArray();
@@ -78,10 +81,14 @@ internal sealed partial class Shell
         }
     }
 
-    partial void StopDesktop() { preview.Stop(); renderer.Stop(); }
+    partial void StopDesktop() { preview.Stop(); renderer.Stop(); draft?.Dispose(); }
     partial void LeaveDesktop()
     {
         preview.Stop();
+        draft?.Dispose();
+        draft = null;
+        refreshDraft = beginEditing = null;
+        draftInPreview = false;
         previewSurface?.Dispose();
         previewSurface = null;
         previewStatus = null;
@@ -137,8 +144,14 @@ internal sealed partial class Shell
     void DesktopTick()
     {
         if (preview.Poll() && previewStatus != null)
+        {
+            if (draftInPreview && preview.State == "playing") draft?.Presented();
             previewStatus.Text = preview.State == "error" ? L("Preview error: ", "Ошибка просмотра: ") + preview.Error :
-                preview.State == "paused" ? L("Paused", "Пауза") : L("Preview · muted", "Предпросмотр · без звука");
+                preview.State == "loading" ? L("Loading…", "Загрузка…") :
+                preview.State == "paused" ? L("Paused", "Пауза") :
+                draftInPreview ? L("Draft · preview only", "Черновик · только предпросмотр") : L("Preview · muted", "Предпросмотр · без звука");
+        }
+        if (IsVisible && draft != null && draft.Stamp != draft.LastSeen) refreshDraft?.Invoke();
 
         if (renderer.Poll())
         {

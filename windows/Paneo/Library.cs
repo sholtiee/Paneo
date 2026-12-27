@@ -87,7 +87,14 @@ internal sealed partial class Shell
             0, i => { kind = i; Populate(); }, 144);
         Add(Card(Label(L("Drop a local video, GIF, scene folder or .paneowallpaper archive here. Video formats depend on installed Windows codecs.",
             "Перетащите сюда видео, GIF, папку сцены или архив .paneowallpaper. Форматы видео зависят от кодеков Windows.")),
-            Wrap(import, folder, Btn(state.Paused ? L("Resume", "Продолжить") : L("Pause", "Пауза"), PauseDesktop),
+            Wrap(import, folder, Btn(L("New scene", "Создать сцену"), () =>
+            {
+                var item = Import(Path.Combine(Assets, "Template"));
+                selectedMedia = item.Id;
+                Save();
+                Navigate(editorIndex);
+                beginEditing?.Invoke();
+            }), Btn(state.Paused ? L("Resume", "Продолжить") : L("Pause", "Пауза"), PauseDesktop),
                 Btn(L("Restore Windows background", "Вернуть фон Windows"), StopWallpaper)),
             Wrap(Label(L("Search", "Поиск")), query, filter, Toggle(L("★ Favorites", "★ Избранное"), false, v => { onlyFavorites = v; Populate(); }))),
             summary, collection);
@@ -121,19 +128,27 @@ internal sealed partial class Shell
         Populate();
     }
 
-    void EditSource(Media item)
+    void OpenEditor()
     {
-        // Work on a copy: the running scene remains intact until a fresh import succeeds.
-        var target = Path.Combine(Root, "Edits", item.Id);
-        if (!Directory.Exists(target))
+        Process.Start("notepad.exe", "\"" + draft.Entry + "\"");
+        Process.Start("explorer.exe", "\"" + draft.Folder + "\"");
+    }
+
+    void PublishDraft()
+    {
+        var checkedVersion = draft?.Confirmed();
+        if (checkedVersion == null)
         {
-            Directory.CreateDirectory(target);
-            foreach (var file in new[] { "scene.js", "manifest.json", "preview.png" })
-                File.Copy(Path.Combine(Path.GetDirectoryName(item.Path), file), Path.Combine(target, file));
+            Notify(L("Wait until this edit plays in preview.", "Дождитесь успешного просмотра этой версии."));
+            return;
         }
-        Process.Start("notepad.exe", "\"" + Path.Combine(target, "scene.js") + "\"");
-        Process.Start("explorer.exe", "\"" + target + "\"");
-        Notify(L("Import the edited folder as a new version.", "Импортируйте изменённую папку как новую версию."));
+        var copy = Media.FromScene(checkedVersion.Install(ScenesFolder), checkedVersion.Manifest);
+        state.Library.Add(copy);
+        selectedMedia = copy.Id;
+        Save();
+        Navigate(editorIndex);
+        Notify(L("Saved a new library item. The desktop has not changed.",
+            "Новая версия сохранена в библиотеке. Обои рабочего стола не изменены."));
     }
 
     void RemoveMedia(Media item)

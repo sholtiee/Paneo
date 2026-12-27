@@ -53,7 +53,7 @@ HWND desktopLayer() {
             "No safe desktop layer; use preview");
     return layer;
 }
-struct Display { std::wstring name; Box bounds; };
+struct Display { std::wstring name; Box bounds; double refresh=60; };
 std::vector<Display> displays(HWND preview) {
     std::vector<Display> list;
     if(preview) {
@@ -65,8 +65,11 @@ std::vector<Display> displays(HWND preview) {
             MONITORINFOEXW info{}; info.cbSize=sizeof info;
             if(GetMonitorInfoW(id,&info)){
                 auto r=info.rcMonitor;
+                DEVMODEW mode{}; mode.dmSize=sizeof mode;
+                double hz=EnumDisplaySettingsW(info.szDevice,ENUM_CURRENT_SETTINGS,&mode) && mode.dmDisplayFrequency>1
+                    ? double(mode.dmDisplayFrequency) : 60.;
                 reinterpret_cast<std::vector<Display>*>(p)->push_back({info.szDevice,
-                    {double(r.left),double(r.top),double(r.right-r.left),double(r.bottom-r.top)}});
+                    {double(r.left),double(r.top),double(r.right-r.left),double(r.bottom-r.top)},hz});
             }
             return TRUE;
         },reinterpret_cast<LPARAM>(&list));
@@ -116,14 +119,18 @@ struct Surface {
     ComPtr<IDXGISwapChain1> chain;
     ComPtr<ID2D1Bitmap1> back;
     bool visible=false;
-    Surface(GPU& gpu,Box b,HWND parent,bool preview):box(b){
+    float scaleX=1,scaleY=1;
+    Surface(GPU& gpu,Box b,HWND parent,bool preview,double scale):box(b){
         POINT position{LONG(b.x),LONG(b.y)};
         if(!preview) MapWindowPoints(nullptr,parent,&position,1);
         window.handle=CreateWindowExW(WS_EX_NOPARENTNOTIFY|WS_EX_NOACTIVATE|WS_EX_TRANSPARENT|WS_EX_TOOLWINDOW,L"PaneoBackground",L"",
             WS_CHILD|WS_CLIPSIBLINGS,position.x,position.y,int(b.w),int(b.h),parent,nullptr,GetModuleHandleW(nullptr),nullptr);
         winrt::check_bool(window.handle!=nullptr);
         DXGI_SWAP_CHAIN_DESC1 desc{};
-        desc.Width=UINT(b.w);desc.Height=UINT(b.h);desc.SampleDesc.Count=1;
+        desc.Width=std::max(1u,UINT(std::round(b.w*scale)));
+        desc.Height=std::max(1u,UINT(std::round(b.h*scale)));
+        desc.SampleDesc.Count=1; desc.Scaling=DXGI_SCALING_STRETCH;
+        scaleX=float(desc.Width/b.w); scaleY=float(desc.Height/b.h);
         desc.Format=DXGI_FORMAT_B8G8R8A8_UNORM;
         desc.BufferUsage=DXGI_USAGE_RENDER_TARGET_OUTPUT;
         desc.BufferCount=2; desc.SwapEffect=DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL;
@@ -152,9 +159,10 @@ double num(const JsonObject& o,const wchar_t* key,double fallback,double low,dou
     auto v=o.GetNamedNumber(key,fallback);
     return std::isfinite(v)?std::clamp(v,low,high):fallback;
 }
-D2D1_COLOR_F color(const hstring& code,float alpha=1) {
+D2D1_COLOR_F color(const hstring& code,double alpha=1) {
     require(code.size()==7 && code[0]=='#' && wcsspn(code.c_str()+1,L"0123456789abcdefABCDEF")==6,"RGB");
-    return D2D1::ColorF(UINT(wcstoul(code.c_str()+1,nullptr,16)),std::clamp(alpha,0.f,1.f));
+    require(validOpacity(alpha),"Scene opacity outside 0..1");
+    return D2D1::ColorF(UINT(wcstoul(code.c_str()+1,nullptr,16)),float(alpha));
 }
 void drawScene(ID2D1DeviceContext* ctx,const JsonObject& packet){
     auto commands=packet.GetNamedArray(L"commands");
@@ -168,7 +176,9 @@ void drawScene(ID2D1DeviceContext* ctx,const JsonObject& packet){
         auto kind=a.GetStringAt(0);
         require((kind==L"circle" && a.Size()==6) || (kind==L"rect" && a.Size()==7) ||
                 (kind==L"line" && a.Size()==8),"Scene opcode");
-        brush->SetColor(color(a.GetStringAt(a.Size()-2),n(a.Size()-1)));
+        require(validExtent(a.GetNumberAt(kind==L"line" ? 5 : 3)) &&
+                (kind!=L"rect" || validExtent(a.GetNumberAt(4))),"Invalid scene radius, extent or stroke");
+        brush->SetColor(color(a.GetStringAt(a.Size()-2),a.GetNumberAt(a.Size()-1)));
         auto x=n(1),y=n(2);
         if(kind==L"circle") ctx->FillEllipse(D2D1::Ellipse({x,y},n(3),n(3)),brush.Get());
         else if(kind==L"rect") ctx->FillRectangle(D2D1::RectF(x,y,x+n(3),y+n(4)),brush.Get());
@@ -180,7 +190,8 @@ struct Group {
     JsonObject options;
     Box world{};
     bool panorama,preview,loop;
-    double fps,speed,fade,last=-1;
+    double fps,speed,fade,last=-1,refresh=120;
+    bool automaticFps=false,automaticScale=false;
     std::wstring fit;
     Clock clock;
     std::vector<std::unique_ptr<Surface>> targets;
@@ -189,22 +200,28 @@ struct Group {
     std::unique_ptr<Video> video;
     ComPtr<ID2D1Bitmap1> bitmap;
     JsonObject packet{nullptr};
-    Group(GPU& g,JsonObject o,HWND parent,bool inPreview,const std::vector<Display>& monitors):gpu(g),options(o),
+    Group(GPU& g,JsonObject o,HWND parent,bool inPreview,const std::vector<Display>& monitors,bool battery):gpu(g),options(o),
         panorama(o.GetNamedString(L"mode",L"single")==L"panorama"),preview(inPreview),loop(o.GetNamedBoolean(L"loop",true)),
         fps(num(o,L"fps",30,1,120)),speed(num(o,L"speed",1,.25,4)),fade(num(o,L"fade",0,0,3)),fit(o.GetNamedString(L"fit",L"cover").c_str()){
+        automaticFps=o.GetNamedBoolean(L"autoFps",false);
+        const double requestedScale=num(o,L"resolutionScale",1,0,1);
+        automaticScale=requestedScale==0;
         auto ids=o.GetNamedArray(L"displays",JsonArray{});
         for(auto& d:monitors) {
             if(!preview && ids.Size() && std::none_of(ids.begin(),ids.end(),[&](const auto& id){return id.GetString()==d.name.c_str();})) continue;
             if(targets.empty()) world=d.bounds;
             else if(panorama) world=unite(world,d.bounds);
-            targets.push_back(std::make_unique<Surface>(gpu,d.bounds,parent,preview));
+            refresh=std::min(refresh,d.refresh);
+            targets.push_back(std::make_unique<Surface>(gpu,d.bounds,parent,preview,
+                renderScale(requestedScale,d.bounds.w,d.bounds.h,battery)));
         }
         if(targets.empty()) return;
         auto type=o.GetNamedString(L"type");
         fs::path file(o.GetNamedString(L"path").c_str());
         require(file.is_absolute() && file.wstring().rfind(L"\\",0)!=0 && fs::is_regular_file(file),"Media unavailable");
         if(type==L"video") video=std::make_unique<Video>(g.device.Get(),file,num(o,L"start",0,0,1e8),num(o,L"end",0,0,1e8),speed,num(o,L"volume",0,0,1),loop);
-        else if(type==L"gif") gif=std::make_unique<Gif>(g.ctx.Get(),file);
+        else if(type==L"gif") gif=std::make_unique<Gif>(g.ctx.Get(),file,
+            num(o,L"start",0,0,1e8),num(o,L"end",0,0,1e8));
         else if(type==L"scene") scene=std::make_unique<SceneHost>(file,winrt::to_string(o.GetNamedObject(L"parameters",JsonObject{}).Stringify()));
         else throw std::runtime_error("Source type");
     }
@@ -218,7 +235,8 @@ struct Group {
         ctx->SetTransform(D2D1::Matrix3x2F::Identity());
         ctx->Clear(D2D1::ColorF(0u));
         ctx->SetTransform(D2D1::Matrix3x2F::Scale(float(dst.w/w),float(dst.h/h))*
-                          D2D1::Matrix3x2F::Translation(float(dst.x),float(dst.y)));
+                          D2D1::Matrix3x2F::Translation(float(dst.x),float(dst.y))*
+                          D2D1::Matrix3x2F::Scale(target.scaleX,target.scaleY));
         if(scene) drawScene(ctx,packet);
         else {
             float gain=float(num(options,L"brightness",1,0,2));
@@ -263,7 +281,7 @@ struct Group {
         clock.tick(now,paused,speed);
         if(paused){ if(video) video->pause();return false; }
         require(displayed() || clock.elapsed < speed*20,"No wallpaper frame after 20 seconds");
-        if(last>=0 && now-last<1./fps) return true;
+        if(last>=0 && now-last<1./effectiveFps(fps,automaticFps,battery,refresh)) return true;
         last=now;
         if(scene){
             POINT p{};
@@ -286,15 +304,16 @@ struct Group {
             if(!bitmap) bitmap=gpu.bitmap(video->texture.Get());
         } else {
             bool changed=gif->update(clock.elapsed,loop);
-            if(!changed && displayed() && clock.elapsed>=fade*speed) return true;
+            if(!changed && (!bitmap || (displayed() && clock.elapsed>=fade*speed))) return true;
             bitmap=gif->bitmap;
         }
         for(auto& target:targets) paint(*target);
         return true;
     }
 };
-void status(const fs::path& path,const wchar_t* state,const hstring& error=L"") {
+void status(const fs::path& path,const hstring& revision,const wchar_t* state,const hstring& error=L"") {
     JsonObject obj;
+    obj.Insert(L"revision",JsonValue::CreateStringValue(revision));
     obj.Insert(L"state",JsonValue::CreateStringValue(state));
     obj.Insert(L"error",JsonValue::CreateStringValue(error));
     auto dest=path.wstring()+L".status.json",tmp=dest+L".tmp";
@@ -321,6 +340,7 @@ int run(int argc,wchar_t** argv){
     std::unique_ptr<GPU> gpu;
     std::vector<std::unique_ptr<Group>> groups;
     std::string source;
+    hstring revision;
     bool paused=false,battery=false,failed=false;
     int playing=-1;
     double next=0;
@@ -333,7 +353,10 @@ int run(int argc,wchar_t** argv){
             if(now>=next) {
                 next=now+.5;
                 SYSTEM_POWER_STATUS power{};
-                battery=GetSystemPowerStatus(&power) && power.ACLineStatus==0;
+                const bool onBattery=GetSystemPowerStatus(&power) && power.ACLineStatus==0;
+                if(onBattery!=battery && std::any_of(groups.begin(),groups.end(),[](auto& group){return group->automaticScale;}))
+                    rebuild=true;
+                battery=onBattery;
                 if(preview){RECT r{}; GetClientRect(preview,&r);if(!EqualRect(&r,&old)){old=r;rebuild=true;}}
                 auto update=readBounded(config,2*1024*1024);
                 if(failed && source==update) {
@@ -346,6 +369,7 @@ int run(int argc,wchar_t** argv){
                     source=update;
                     failed=false;
                     auto cfg=JsonObject::Parse(winrt::to_hstring(update));
+                    revision=cfg.GetNamedString(L"revision",L"");
                     if(cfg.GetNamedBoolean(L"stop",false)) break;
                     auto specs=cfg.GetNamedArray(L"groups");
                     require(specs.Size()<=32,"Too many groups");
@@ -356,7 +380,7 @@ int run(int argc,wchar_t** argv){
                         layer=preview?preview:desktopLayer();
                         if(!gpu) gpu=std::make_unique<GPU>();
                         auto screens=displays(preview);
-                        for(auto const& spec:specs) groups.push_back(std::make_unique<Group>(*gpu,spec.GetObject(),layer,preview!=nullptr,screens));
+                        for(auto const& spec:specs) groups.push_back(std::make_unique<Group>(*gpu,spec.GetObject(),layer,preview!=nullptr,screens,battery));
                         rebuild=false;
                         playing=-1;
                     }
@@ -372,20 +396,20 @@ int run(int argc,wchar_t** argv){
                 auto current=result.state();
                 if(playing!=int(current)){
                     playing=int(current);
-                    status(config,current==Playback::stopped?L"stopped":current==Playback::playing?L"playing":
+                    status(config,revision,current==Playback::stopped?L"stopped":current==Playback::playing?L"playing":
                         current==Playback::loading?L"loading":L"paused");
                 }
             }
         } catch(...) {
             auto message=winrt::to_message();
             groups.clear();gpu.reset();playing=-1;rebuild=true;failed=true;
-            status(config,L"error",message);
+            status(config,revision,L"error",message);
             next=now+.25;
         }
         MsgWaitForMultipleObjects(0,nullptr,FALSE,(playing==int(Playback::playing) || playing==int(Playback::loading))?4:100,QS_ALLINPUT);
     }
     groups.clear();
-    status(config,L"stopped");
+    status(config,revision,L"stopped");
     WTSUnRegisterSessionNotification(listener.handle);
     return 0;
 }
